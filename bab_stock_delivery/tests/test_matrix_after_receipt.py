@@ -732,3 +732,30 @@ class TestMatrixAfterReceipt(TransactionCase):
         _receipt, action = self._receive([(self.shirt, 'S', 1)])
         self.assertEqual(action['tag'], 'do_multi_print')
         self.assertEqual(action['params']['anotherAction'], {'type': 'ir.actions.client', 'tag': 'soft_reload'})
+
+    def test_31_size_not_received_gets_an_empty_column(self):
+        """A size on the purchase order that did not come in with the receipt
+        still gets its column on the overview of that receipt, without figures."""
+        self.receipt_type.auto_print_matrix_after_receipt = True
+        order = self.env['purchase.order'].create({
+            'partner_id': self.env['res.partner'].create({'name': 'Leverancier (test)'}).id,
+            'picking_type_id': self.receipt_type.id,
+            'order_line': [(0, 0, {
+                'product_id': self._variant(self.shirt, size).id,
+                'product_qty': qty,
+            }) for size, qty in (('S', 5), ('M', 1))],
+        })
+        order.button_confirm()
+        receipt = order.picking_ids
+        for move in receipt.move_ids:
+            move.quantity = move.product_uom_qty if move.product_id == self._variant(self.shirt, 'S') else 0
+            move.picked = True
+        receipt.with_context(skip_backorder=True).button_validate()
+        self.assertEqual(receipt.state, 'done')
+        self.assertTrue(receipt.backorder_ids, "M waits on the backorder")
+
+        blocks = receipt._get_matrix_report_pickings()._get_reservation_matrix_blocks()
+        self.assertEqual([size['name'] for size in blocks[0]['sizes']], ['S', 'M'])
+        cells = blocks[0]['rows'][0]['cells']
+        self.assertEqual(cells[0]['received'], 5)
+        self.assertIsNone(cells[1], "M did not come in: empty column")

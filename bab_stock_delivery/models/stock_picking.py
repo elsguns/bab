@@ -689,11 +689,26 @@ class StockPicking(models.Model):
                 reserved_from_receipt[move.product_id.id] = \
                     reserved_from_receipt.get(move.product_id.id, 0) + move.matrix_reserved_qty
 
+        if receipt_ids:
+            # Printed for a receipt, a size that is on its purchase order but did
+            # not come in with it still gets its column, without figures: an
+            # absent column goes unnoticed, an empty one shows that size is short.
+            ordered_lines = self.browse(receipt_ids).move_ids.purchase_line_id.order_id.order_line
+            for line in ordered_lines:
+                bucket = buckets.get(line.product_id.product_tmpl_id.id)
+                if not bucket or line.state == 'cancel' or not line.product_qty:
+                    continue
+                size_ptav, _colour_ptavs = self._split_size_colour(
+                    bucket['template'], line.product_id.product_template_attribute_value_ids)
+                if size_ptav:
+                    bucket['sizes'] |= size_ptav
+
         blocks = []
         for bucket in buckets.values():
             template = bucket['template']
-            # Columns: only sizes that occur on the transfers, kept in the
-            # template's own size order (the size attribute's value sequence).
+            # Columns: only sizes that occur on the transfers (for a receipt also
+            # on its purchase order, see above), kept in the template's own size
+            # order (the size attribute's value sequence).
             size_line = template.valid_product_template_attribute_line_ids[0]
             ordered_sizes = size_line.product_template_value_ids._only_active()
             sizes = [s for s in ordered_sizes if s in bucket['sizes']]
@@ -705,7 +720,8 @@ class StockPicking(models.Model):
                     cell = row['cells'].get(s.id)
                     if not cell:
                         # This colour was not ordered in this size on the
-                        # selected transfers -> empty matrix cell.
+                        # selected transfers, or (for a receipt) the size did
+                        # not come in -> empty matrix cell.
                         cells.append(None)
                         continue
                     reserved = cell['reserved']
