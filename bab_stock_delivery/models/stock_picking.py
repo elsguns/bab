@@ -601,7 +601,14 @@ class StockPicking(models.Model):
             ordered_variants = self.browse(receipt_ids).move_ids.purchase_line_id.order_id.order_line.filtered(
                 lambda line: line.state != 'cancel' and line.product_qty
                 and line.product_id.product_tmpl_id in received_templates).product_id
-        for move in self.move_ids:
+        moves = self.move_ids
+        if ordered_variants:
+            # A pick that only waits for sizes that did not come in holds none of
+            # the received variants, so it is not among the selected transfers:
+            # add it, or the shortage of those sizes would come out too small.
+            receipts = self.browse(receipt_ids)
+            moves |= (receipts._get_fed_picks(ordered_variants, reserved_only=False) - self).move_ids
+        for move in moves:
             if move.state == 'cancel':
                 continue
             if product_filter and move.product_id.id not in product_filter \

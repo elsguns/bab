@@ -762,3 +762,10 @@ class TestMatrixAfterReceipt(TransactionCase):
         # M did not come in: A still waits for its 1 M, 1 M is on the backorder.
         self.assertEqual((cells[1]['received'], cells[1]['reserved'], cells[1]['shortage'],
                           cells[1]['incoming']), (0, 0, 1, 1))
+
+        # A customer waiting only for M (no S on its pick) counts in the shortage too.
+        order_c = self._create_order(self.env['res.partner'].create({'name': 'Klant C (test)'}),
+                                     [(self.shirt, 'M', 2)])
+        self.assertFalse(order_c.picking_ids & receipt._get_matrix_report_pickings())
+        blocks = receipt._get_matrix_report_pickings()._get_reservation_matrix_blocks()
+        self.assertEqual(blocks[0]['rows'][0]['cells'][1]['shortage'], 3)
