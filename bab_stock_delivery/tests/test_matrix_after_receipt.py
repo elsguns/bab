@@ -733,9 +733,10 @@ class TestMatrixAfterReceipt(TransactionCase):
         self.assertEqual(action['tag'], 'do_multi_print')
         self.assertEqual(action['params']['anotherAction'], {'type': 'ir.actions.client', 'tag': 'soft_reload'})
 
-    def test_31_size_not_received_gets_an_empty_column(self):
+    def test_31_size_not_received_keeps_its_column(self):
         """A size on the purchase order that did not come in with the receipt
-        still gets its column on the overview of that receipt, without figures."""
+        still gets its column on the overview of that receipt: nothing as
+        received, the other figures as for every size."""
         self.receipt_type.auto_print_matrix_after_receipt = True
         order = self.env['purchase.order'].create({
             'partner_id': self.env['res.partner'].create({'name': 'Leverancier (test)'}).id,
@@ -758,4 +759,6 @@ class TestMatrixAfterReceipt(TransactionCase):
         self.assertEqual([size['name'] for size in blocks[0]['sizes']], ['S', 'M'])
         cells = blocks[0]['rows'][0]['cells']
         self.assertEqual(cells[0]['received'], 5)
-        self.assertIsNone(cells[1], "M did not come in: empty column")
+        # M did not come in: A still waits for its 1 M, 1 M is on the backorder.
+        self.assertEqual((cells[1]['received'], cells[1]['reserved'], cells[1]['shortage'],
+                          cells[1]['incoming']), (0, 0, 1, 1))

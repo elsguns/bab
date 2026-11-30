@@ -589,10 +589,23 @@ class StockPicking(models.Model):
         # The overview printed after a receipt only covers that receipt's
         # variants (see _print_reservation_matrix_after_receipt).
         product_filter = self.env.context.get('matrix_product_ids')
+        receipt_ids = self.env.context.get('matrix_receipt_ids')
+        # Printed for a receipt, every variant on its purchase order of a
+        # hoofdproduct it brought in counts too, also a size that did not come
+        # in: it gets its column with received left empty and the other figures
+        # as for every size, so a short delivery shows and what is still to
+        # come (i) stays visible.
+        ordered_variants = self.env['product.product']
+        if receipt_ids and product_filter:
+            received_templates = self.env['product.product'].browse(product_filter).product_tmpl_id
+            ordered_variants = self.browse(receipt_ids).move_ids.purchase_line_id.order_id.order_line.filtered(
+                lambda line: line.state != 'cancel' and line.product_qty
+                and line.product_id.product_tmpl_id in received_templates).product_id
         for move in self.move_ids:
             if move.state == 'cancel':
                 continue
-            if product_filter and move.product_id.id not in product_filter:
+            if product_filter and move.product_id.id not in product_filter \
+                    and move.product_id not in ordered_variants:
                 continue
             variant = move.product_id
             template = variant.product_tmpl_id
@@ -609,6 +622,21 @@ class StockPicking(models.Model):
                 'variant': variant, 'reserved': 0, 'demand': 0})
             cell['reserved'] += move.quantity
             cell['demand'] += move.product_uom_qty
+
+        # An ordered size that no selected transfer holds still gets its cell
+        # (no demand, nothing reserved), in the colours already on the overview.
+        for variant in ordered_variants:
+            bucket = buckets.get(variant.product_tmpl_id.id)
+            if not bucket:
+                continue
+            size_ptav, colour_ptavs = self._split_size_colour(
+                bucket['template'], variant.product_template_attribute_value_ids)
+            row = size_ptav and bucket['rows'].get(tuple(colour_ptavs.ids))
+            if not row:
+                continue
+            bucket['sizes'] |= size_ptav
+            row['cells'].setdefault(size_ptav.id, {
+                'variant': variant, 'reserved': 0, 'demand': 0})
 
         # Warm the free/incoming stock caches for every variant in one batch so the
         # per-cell reads below don't each trigger a separate stock compute.
@@ -653,7 +681,6 @@ class StockPicking(models.Model):
         # Printed for a receipt (at validation or from Print on it) only that
         # receipt counts: o is what it brought in, r how much of it was reserved
         # for the customers at validation (stock.move.matrix_reserved_qty).
-        receipt_ids = self.env.context.get('matrix_receipt_ids')
         purchase_lines = self.env['purchase.order.line'] if receipt_ids else self.env['purchase.order.line'].search([
             ('product_id', 'in', variants.ids),
             ('state', 'in', ('purchase', 'done')),
@@ -689,26 +716,12 @@ class StockPicking(models.Model):
                 reserved_from_receipt[move.product_id.id] = \
                     reserved_from_receipt.get(move.product_id.id, 0) + move.matrix_reserved_qty
 
-        if receipt_ids:
-            # Printed for a receipt, a size that is on its purchase order but did
-            # not come in with it still gets its column, without figures: an
-            # absent column goes unnoticed, an empty one shows that size is short.
-            ordered_lines = self.browse(receipt_ids).move_ids.purchase_line_id.order_id.order_line
-            for line in ordered_lines:
-                bucket = buckets.get(line.product_id.product_tmpl_id.id)
-                if not bucket or line.state == 'cancel' or not line.product_qty:
-                    continue
-                size_ptav, _colour_ptavs = self._split_size_colour(
-                    bucket['template'], line.product_id.product_template_attribute_value_ids)
-                if size_ptav:
-                    bucket['sizes'] |= size_ptav
-
         blocks = []
         for bucket in buckets.values():
             template = bucket['template']
             # Columns: only sizes that occur on the transfers (for a receipt also
-            # on its purchase order, see above), kept in the template's own size
-            # order (the size attribute's value sequence).
+            # on its purchase order, see ordered_variants), kept in the
+            # template's own size order (the size attribute's value sequence).
             size_line = template.valid_product_template_attribute_line_ids[0]
             ordered_sizes = size_line.product_template_value_ids._only_active()
             sizes = [s for s in ordered_sizes if s in bucket['sizes']]
@@ -720,8 +733,7 @@ class StockPicking(models.Model):
                     cell = row['cells'].get(s.id)
                     if not cell:
                         # This colour was not ordered in this size on the
-                        # selected transfers, or (for a receipt) the size did
-                        # not come in -> empty matrix cell.
+                        # selected transfers -> empty matrix cell.
                         cells.append(None)
                         continue
                     reserved = cell['reserved']
