@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bab18: Klantnummer op documenten</title>
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; color: #1d2433; }
+  h1 { font-size: 1.6rem; margin-bottom: .3rem; }
+  h1 .bestand { font-size: .55em; font-weight: normal; color: #8a93a5; white-space: nowrap; }
+  h2 { font-size: 1.15rem; margin-top: 2rem; padding-top: .8rem; border-top: 1px solid #e3e6ed; }
+  h3 { font-size: 1rem; margin: 1.4rem 0 .3rem; }
+  h2, h3 { scroll-margin-top: 1rem; }
+  p.intro { color: #5b6478; }
+  table { border-collapse: collapse; width: 100%; font-size: .9rem; margin: .5rem 0 .8rem; }
+  th, td { border: 1px solid #e3e6ed; padding: .3rem .5rem; text-align: left; vertical-align: top; }
+  th { background: #f4f5f7; }
+  td.leeg { min-width: 7rem; }
+  .kader { background: #fff7e6; border-left: 4px solid #f0c36d; padding: .6rem .9rem; margin: .8rem 0; }
+  .klaar { background: #eaf6ec; border-left: 4px solid #7ac142; padding: .6rem .9rem; margin: .8rem 0; }
+  .stand { background: #f1f3f6; border-left: 4px solid #8a93a5; padding: .6rem .9rem; margin: .8rem 0; }
+  .vraag { background: #eef4fd; border-left: 4px solid #4a7bd0; padding: .6rem .9rem; margin: .8rem 0; }
+  .nieuw { background: #e6f0fb; padding: .4rem .6rem; border-radius: 4px; }
+  div.nieuw > :first-child { margin-top: 0; } div.nieuw > :last-child { margin-bottom: 0; }
+  .bron { color: #5b6478; font-size: .9rem; }
+  nav.toc { background: #f9fafb; border: 1px solid #e3e6ed; border-radius: 6px; padding: .8rem 1rem .9rem; margin: 1.6rem 0 .5rem; }
+  nav.toc h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: #5b6478; margin: 0 0 .4rem; padding: 0; border: 0; }
+  nav.toc ol { margin: 0; padding-left: 1.3rem; }
+  nav.toc ol.sub { list-style: none; padding-left: 1rem; margin: .1rem 0 .2rem; font-size: .95em; }
+  nav.toc li { margin: .15rem 0; }
+  nav.toc a { color: #1d2433; text-decoration: none; }
+  nav.toc a:hover { text-decoration: underline; }
+  @media screen and (min-width: 1200px) {
+    body { margin-left: 300px; }
+    nav.toc { position: fixed; left: 1rem; top: 1rem; width: 260px; max-height: calc(100vh - 2rem); overflow-y: auto; margin: 0; box-sizing: border-box; }
+  }
+  @media print {
+    body { width: 186mm; max-width: 186mm; margin: 0; padding: 0; font-size: 10pt; line-height: 1.45; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    h1, h2 { break-after: avoid; }
+    table, tr, .kader, .klaar, .stand, .vraag, nav.toc { break-inside: avoid; }
+    table { max-width: 100%; font-size: .93em; }
+    th, td { padding: .3rem .45rem; overflow-wrap: anywhere; }
+    th { white-space: nowrap; }
+  }
+</style>
+</head>
+<body>
+
+<h1>Klantnummer op documenten <span class="bestand">(20261119_klantnummer_op_documenten.html)</span></h1>
+<p class="intro">Babimex, 19/11/2026. Overzicht van de documenten in Odoo 18 waarop het klantnummer al staat en van de documenten waar het nog kan bijkomen, om samen te overlopen. <span class="nieuw">Wat nieuw is tegenover de versie van 19/11/2026, staat op deze achtergrond.</span></p>
+
+<nav class="toc">
+  <h2>Inhoud</h2>
+  <ol>
+    <li><a href="#s1">Waar het klantnummer vandaan komt</a></li>
+    <li><a href="#s2">Waar het klantnummer nu al staat</a></li>
+    <li><a href="#s3">Documenten voor de klant</a>
+      <ol class="sub">
+        <li><a href="#s3-1">3.1 Verkoop</a></li>
+        <li><a href="#s3-2">3.2 Voorraad</a></li>
+        <li><a href="#s3-3">3.3 Boekhouding</a></li>
+        <li><a href="#s3-4">3.4 Plaats op het document</a></li>
+      </ol>
+    </li>
+    <li><a href="#s4">Interne documenten</a></li>
+    <li><a href="#s5">Mails en klantenportaal</a></li>
+  </ol>
+</nav>
+
+<h2 id="s1">1. Waar het klantnummer vandaan komt</h2>
+<p>In Odoo is het klantnummer het veld <strong>Referentie</strong> op de contactfiche, tabblad <em>Verkoop &amp; Inkoop</em>. Elk document dat het klantnummer toont, haalt het daar op. Is het veld leeg, dan blijft het vak op het document ook leeg en wordt het niet afgedrukt.</p>
+<p>Bij een contactpersoon of leveringsadres onder een bedrijf geldt het nummer van het bedrijf zelf.</p>
+<div class="stand"><strong>Stand:</strong> een deel van de klanten heeft een Referentie, een ander deel nog niet. Op de documenten van die klanten verschijnt dus nog geen klantnummer.</div>
+<div class="vraag" id="v1"><strong>Vraag 1.</strong> Moet elke klant een klantnummer krijgen? Zo ja: volgt het een vaste nummering (bijvoorbeeld doorlopend) en moet Odoo het bij een nieuwe klant automatisch toekennen, of wordt het met de hand ingevuld?</div>
+
+<h2 id="s2">2. Waar het klantnummer nu al staat</h2>
+<p>Op de <strong>factuur</strong> en de <strong>creditnota</strong>. Dat is standaard Odoo: in het blok met de gegevens onder het adres (naast factuurdatum, vervaldatum en bron) staat <em>Klantcode</em>, gevolgd door de Referentie van de klant.</p>
+<p class="nieuw">Standaard Odoo kijkt daarvoor alleen naar de klant die op de factuur zelf staat, niet naar het bedrijf erboven. Staat de factuur op naam van een contactpersoon of een apart factuuradres, dan blijft de Klantcode weg, ook al heeft het bedrijf een Referentie.</p>
+<p class="nieuw">De <strong>Betalingsherinneringsbrief</strong> toont op dezelfde manier <em>Klantreferentie</em> onder de datum: alleen als het factuuradres van de klant zelf een Referentie heeft.</p>
+<div class="stand"><strong>Stand:</strong> de factuur en de creditnota tonen <em>Klantcode</em>, maar alleen <span class="nieuw">als de factuur op naam van het bedrijf zelf staat en</span> de Referentie ingevuld is. <span class="nieuw">De Betalingsherinneringsbrief toont <em>Klantreferentie</em> onder dezelfde voorwaarde.</span> Op geen enkel ander document staat het klantnummer.</div>
+
+<h2 id="s3">3. Documenten voor de klant</h2>
+<p>Deze documenten gaan naar de klant, op papier of als bijlage bij een mail. <span class="nieuw">De laatste kolom toont waar het klantnummer komt.</span></p>
+
+<h3 id="s3-1">3.1 Verkoop</h3>
+<table>
+  <tr><th>Document</th><th>Waar af te drukken</th><th>Klantnummer nu</th><th class="nieuw">Klantnummer straks</th></tr>
+  <tr><td>Offerte / Order</td><td>Verkooporder, knop <em>Afdrukken</em></td><td>nee</td><td class="nieuw">In het adresblok, onder de naam</td></tr>
+  <tr><td>PRO-FORMA Factuur</td><td>Verkooporder, knop <em>Afdrukken</em></td><td>nee</td><td class="nieuw">In het adresblok, onder de naam</td></tr>
+</table>
+
+<h3 id="s3-2">3.2 Voorraad</h3>
+<table>
+  <tr><th>Document</th><th>Waar af te drukken</th><th>Klantnummer nu</th><th class="nieuw">Klantnummer straks</th></tr>
+  <tr><td>Leveringsbon</td><td>Levering, knop <em>Afdrukken</em></td><td>nee</td><td class="nieuw">In het blok <em>Afleveradres</em>, onder de naam</td></tr>
+  <tr><td>Retourbon</td><td>Klantretour, knop <em>Afdrukken</em></td><td>nee</td><td class="nieuw">Onder de titel, als aparte regel</td></tr>
+</table>
+
+<h3 id="s3-3">3.3 Boekhouding</h3>
+<table>
+  <tr><th>Document</th><th>Waar af te drukken</th><th>Klantnummer nu</th><th class="nieuw">Klantnummer straks</th></tr>
+  <tr><td>Factuur en creditnota</td><td>Factuur, knop <em>Afdrukken</em> of <em>Verzenden</em></td><td>soms, als <em>Klantcode</em> (<a href="#s2">hoofdstuk 2</a>)</td><td class="nieuw">In het adresblok, onder de naam</td></tr>
+  <tr><td>Betalingsbewijs</td><td>Betaling, knop <em>Afdrukken</em></td><td>nee</td><td class="nieuw">Onder de naam van de klant</td></tr>
+  <tr><td>Betalingsherinneringsbrief</td><td>Betalingsherinneringen, bij de klant</td><td class="nieuw">soms, als <em>Klantreferentie</em> onder de datum</td><td class="nieuw">In het adresblok, onder de naam</td></tr>
+</table>
+<div class="nieuw">
+<h3 id="s3-4">3.4 Plaats op het document</h3>
+<p>Waar het document een adresblok van de klant heeft, komt het klantnummer daarin, onder de naam, als <em>Klantcode</em> in de taal van de klant. Zo staat het op elk document op dezelfde plaats. Het Betalingsbewijs en de Retourbon hebben geen adresblok van de klant en krijgen een aparte regel.</p>
+<p>Het getoonde nummer is altijd dat van het bedrijf. Is de klant op het document een contactpersoon of een apart factuur- of leveringsadres, dan verschijnt dus toch het klantnummer van het bedrijf. Bij een klant zonder Referentie verschijnt er niets.</p>
+<p>Op een leveranciersfactuur komt geen klantnummer.</p>
+</div>
+<div class="vraag nieuw" id="v2"><strong>Vraag 2.</strong> Op de factuur en de Betalingsherinneringsbrief staat het klantnummer soms al op een tweede plaats: <em>Klantcode</em> op de factuur, <em>Klantreferentie</em> op de brief (<a href="#s2">hoofdstuk 2</a>). Op een document op naam van het bedrijf zelf staat het dan twee keer. Mogen die standaardregels weg?</div>
+
+<h2 id="s4">4. Interne documenten</h2>
+<p>Deze documenten blijven in het magazijn en gaan niet naar de klant. Het klantnummer helpt er om een levering of pakket snel aan de juiste klant te koppelen.</p>
+<table>
+  <tr><th>Document</th><th>Waar af te drukken</th><th>Klantnummer nu</th><th class="nieuw">Klantnummer straks</th></tr>
+  <tr><td>Pickbewerkingen</td><td>Levering of pick, knop <em>Afdrukken</em></td><td>nee</td><td class="nieuw">In het blok <em>Afleveradres</em>, onder de naam</td></tr>
+  <tr><td>Batchverplaatsingen</td><td>Batchpicking, knop <em>Afdrukken</em></td><td>nee</td><td class="nieuw">Per overdracht de klant met het klantnummer tussen haakjes</td></tr>
+  <tr><td>Productenmatrix (briefjes)</td><td>Leveringen, actie <em>Afdrukken</em></td><td>nee</td><td class="nieuw">Achter de klantnaam, tussen haakjes</td></tr>
+  <tr><td>Productenmatrix met reservaties per kleur en klant</td><td>Leveringen, actie <em>Afdrukken</em></td><td>nee</td><td class="nieuw">Achter de klantnaam, tussen haakjes</td></tr>
+  <tr><td>Productenmatrix met reservaties</td><td>Leveringen, actie <em>Afdrukken</em></td><td>nee</td><td class="nieuw">geen: het document toont geen klant</td></tr>
+  <tr><td>Pakketten / pakketbarcode</td><td>Levering of pakket, knop <em>Afdrukken</em></td><td>nee</td><td class="nieuw">geen: het document toont geen klant</td></tr>
+</table>
+
+<h2 id="s5">5. Mails en klantenportaal</h2>
+<p>Buiten de PDF's verschijnt de klant ook in de mails die Odoo verstuurt (offerte, orderbevestiging, factuur) en in het klantenportaal op de webshop, onder <em>Mijn account</em> (offertes, orders, facturen). Op geen van beide staat nu een klantnummer.</p>
+<div class="vraag" id="v3"><strong>Vraag 3.</strong> Moet het klantnummer ook in de tekst van die mails of in <em>Mijn account</em> op de webshop komen, zodat de klant het bij een vraag of een betaling kan vermelden?</div>
+
+</body>
+</html>

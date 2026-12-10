@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bab18: Defecte retours apart houden</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; color: #1d2433; }
+  html { scroll-behavior: smooth; }
+  h1 { font-size: 1.6rem; margin-bottom: .3rem; }
+  h1 .bestand { font-size: .55em; font-weight: normal; color: #8a93a5; white-space: nowrap; }
+  h3 { font-size: 1rem; margin: 1.4rem 0 .3rem; }
+  h2 { font-size: 1.15rem; margin-top: 2rem; padding-top: .8rem; border-top: 1px solid #e3e6ed; }
+  h2, h3 { scroll-margin-top: 1rem; }
+  p.intro { color: #5b6478; }
+  table { border-collapse: collapse; width: 100%; font-size: .9rem; margin: .5rem 0 .8rem; }
+  th, td { border: 1px solid #e3e6ed; padding: .3rem .5rem; text-align: left; vertical-align: top; }
+  th { background: #f4f5f7; }
+  td.n, th.n { text-align: right; white-space: nowrap; }
+  ul, ol { margin: .3rem 0; }
+  .kader { background: #fff7e6; border-left: 4px solid #f0c36d; padding: .6rem .9rem; margin: .8rem 0; }
+  .klaar { background: #eaf6ec; border-left: 4px solid #7ac142; padding: .6rem .9rem; margin: .8rem 0; }
+  .bron { color: #5b6478; font-size: .9rem; }
+  .ja { color: #2e7d32; font-weight: 600; }
+  .nee { color: #b3261e; font-weight: 600; }
+  nav.toc { background: #f9fafb; border: 1px solid #e3e6ed; border-radius: 6px; padding: .8rem 1rem .9rem; margin: 1.6rem 0 .5rem; }
+  nav.toc h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: #5b6478; margin: 0 0 .4rem; padding: 0; border: 0; }
+  nav.toc ol { margin: 0; padding-left: 1.3rem; }
+  nav.toc ol.sub { list-style: none; padding-left: 1rem; margin: .1rem 0 .2rem; font-size: .95em; }
+  nav.toc li { margin: .15rem 0; }
+  nav.toc a { color: #1d2433; text-decoration: none; }
+  nav.toc a:hover { text-decoration: underline; }
+  @media screen and (min-width: 1100px) {
+    nav.toc { position: fixed; top: 0; left: 0; bottom: 0; width: 280px; margin: 0; border-radius: 0; border: 0; border-right: 1px solid #e3e6ed; overflow-y: auto; box-sizing: border-box; padding: 1rem 1rem 1.5rem; font-size: .9rem; z-index: 10; }
+    body { margin-left: 320px; margin-right: 1.5rem; }
+  }
+  @media print {
+    body { width: 186mm; max-width: 186mm; margin: 0; padding: 0; font-size: 10pt; line-height: 1.45; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    h1, h2 { break-after: avoid; }
+    table, tr, .kader, .klaar, nav.toc { break-inside: avoid; }
+    table { max-width: 100%; font-size: .93em; }
+    th, td { padding: .3rem .45rem; overflow-wrap: anywhere; }
+    th { white-space: nowrap; }
+  }
+</style>
+</head>
+<body>
+
+<h1>Defecte retours apart houden <span class="bestand">(20261009_defecte_retours_apart_houden.html)</span></h1>
+<p class="intro">Babimex, 9 oktober 2026. Een klant stuurt een defect stuk terug, en dat stuk moet
+later terug naar de leverancier. Deze nota zet drie manieren naast elkaar om zo'n stuk in Odoo 18 bij te
+houden, met wat elke manier doet met de voorraad, de webshop en de waardering.</p>
+
+<nav class="toc">
+<h2>Inhoud</h2>
+<ol>
+  <li><a href="#s1">Het probleem</a></li>
+  <li><a href="#s2">Drie mogelijkheden</a>
+    <ol class="sub">
+      <li><a href="#s2a">A. Terugnemen en afkeuren</a></li>
+      <li><a href="#s2b">B. Een apart retourmagazijn (RMA)</a></li>
+      <li><a href="#s2c">C. Eén aparte locatie buiten het magazijn</a></li>
+    </ol>
+  </li>
+  <li><a href="#s3">Naast elkaar</a></li>
+  <li><a href="#s4">Wat voor alle drie geldt</a></li>
+  <li><a href="#s5">Voorstel</a></li>
+  <li><a href="#s6">Open vragen</a></li>
+</ol>
+</nav>
+
+<h2 id="s1">1. Het probleem</h2>
+<p>Een retour van een klant komt in Odoo 18 automatisch in de gewone voorraad terecht
+(<code>WH/Stock</code>). Voor een stuk dat in orde is, klopt dat. Voor een defect stuk niet: Odoo
+beschouwt het dan als verkoopbaar, reserveert het voor de volgende order en toont het als beschikbaar
+op de webshop.</p>
+<p>Op productie bestaat vandaag geen aparte plek voor zulke stukken. In juni heb ik in een testkopie
+een apart retourmagazijn uitgewerkt (mogelijkheid B), maar dat is nooit op productie gezet. Bij het
+nakijken van dat ontwerp bleek één punt anders uit te vallen dan verwacht (zie
+<a href="#s2b">2b</a>), en er is een lichtere variant die hetzelfde bereikt (<a href="#s2c">2c</a>).</p>
+
+<h2 id="s2">2. Drie mogelijkheden</h2>
+
+<h3 id="s2a">2a. A. Terugnemen en afkeuren</h3>
+<p>Het stuk komt met een gewone retour binnen en wordt daarna meteen afgekeurd (Actie → Afkeuren op
+de ontvangstbon). Het verdwijnt uit de voorraad en uit de waardering.</p>
+<p><strong>Voordelen.</strong> Er is niets in te stellen. Er is geen risico dat het stuk nog verkocht
+wordt. De verkooporder en de creditnota aan de klant kloppen.</p>
+<p><strong>Nadelen.</strong> Odoo weet niet meer dat het stuk nog fysiek in het magazijn ligt en
+terug moet. Er is geen lijst van wat nog naar welke leverancier moet. De terugzending zelf is geen
+document in Odoo, dus de creditnota van de leverancier hangt nergens aan vast. Krijgt Babimex het stuk
+vervangen of hersteld terug, dan moet het opnieuw ingeboekt worden.</p>
+
+<h3 id="s2b">2b. B. Een apart retourmagazijn (RMA)</h3>
+<p>Een tweede magazijn, bijvoorbeeld "Babimex Retouren", met een eigen bewerkingssoort
+"Retour naar leverancier" (<code>RET/RTV/…</code>). Bij de retour wordt de bestemming op dat magazijn
+gezet. Van daaruit vertrekt het stuk naar de leverancier.</p>
+<p><strong>Voordelen.</strong></p>
+<ol>
+  <li>Een klantorder reserveert er nooit uit, want een levering neemt alleen uit de voorraad van
+  haar eigen magazijn.</li>
+  <li>Het stuk blijft eigendom van Babimex en telt mee in de voorraadwaarde tot het vertrekt.</li>
+  <li>Eén overzicht van alles wat nog terug moet, met een eigen nummering voor de terugzendingen.</li>
+</ol>
+<p><strong>Nadelen.</strong></p>
+<ol start="4">
+  <li><strong>Het stuk telt mee als "Op voorraad" op de productfiche en als beschikbaar op de
+  webshop.</strong> Dat had ik in juni anders ingeschat. Odoo telt zonder verdere instelling de voorraad
+  van álle magazijnen van het bedrijf op. Op de webshops van Babimex is geen magazijn ingesteld, dus ook
+  daar telt elk magazijn mee. Nagespeeld: 7 stuks in het retourmagazijn gaven 7 stuks "Op voorraad" én
+  7 stuks beschikbaar op de webshop. Dat is net wat vermeden moest worden.</li>
+  <li>Dat is op te lossen door op de webshop het magazijn Babimex in te stellen. Dan telt de webshop
+  ook de voorraad van het magazijn bol.com niet meer mee, en dat moet eerst bekeken worden. De
+  productfiche blijft de defecte stuks hoe dan ook meetellen.</li>
+  <li>Een volledig magazijn brengt veel mee: een extra keuze in elke magazijnlijst, zes locaties en
+  negen bewerkingssoorten, waarvan er vier actief staan.</li>
+  <li>Het geldt alleen voor Babimex. Vasa International is een apart bedrijf en heeft een eigen
+  retourmagazijn nodig.</li>
+</ol>
+
+<h3 id="s2c">2c. C. Eén aparte locatie buiten het magazijn</h3>
+<p>Eén interne locatie, bijvoorbeeld "Defect – terug naar leverancier", die niet onder een magazijn
+hangt. Daarnaast komt één bewerkingssoort "Retour naar leverancier" in het magazijn Babimex, met die
+locatie als bron. Verder verandert er niets.</p>
+<p><strong>Voordelen.</strong></p>
+<ol>
+  <li>Een klantorder reserveert er nooit uit.</li>
+  <li>Het stuk telt <strong>niet</strong> mee als "Op voorraad" en niet op de webshop, want Odoo telt
+  alleen locaties die onder een magazijn hangen. Nagespeeld: 5 stuks op die locatie gaven 0 stuks "Op
+  voorraad".</li>
+  <li>Het stuk blijft wel eigendom en telt mee in de voorraadwaarde. Odoo waardeert elke interne
+  locatie, of ze nu onder een magazijn hangt of niet.</li>
+  <li>Het blijft licht: één locatie en één bewerkingssoort, zonder extra magazijn in de lijsten.</li>
+  <li>Een tweede locatie voor Vasa International volgt hetzelfde patroon.</li>
+</ol>
+<p><strong>Nadelen.</strong></p>
+<ol start="6">
+  <li>Omdat het stuk niet als "Op voorraad" telt, ziet niemand het op de productfiche staan. Het overzicht
+  komt uit het voorraadrapport, gefilterd op die locatie. Ik maak daar een opgeslagen filter voor.</li>
+  <li>De bestemming moet bij elke retour met de hand gekozen worden, net als bij B (zie
+  <a href="#s4">4</a>).</li>
+</ol>
+
+<h2 id="s3">3. Naast elkaar</h2>
+<table>
+  <tr><th></th><th>A. Afkeuren</th><th>B. Retourmagazijn</th><th>C. Aparte locatie</th></tr>
+  <tr><td>Gereserveerd voor een klantorder</td><td class="ja">nee</td><td class="ja">nee</td><td class="ja">nee</td></tr>
+  <tr><td>Beschikbaar op de webshop</td><td class="ja">nee</td><td class="nee">ja</td><td class="ja">nee</td></tr>
+  <tr><td>"Op voorraad" op de productfiche</td><td class="ja">nee</td><td class="nee">ja</td><td class="ja">nee</td></tr>
+  <tr><td>Telt mee in de voorraadwaarde</td><td>nee, afgeschreven</td><td>ja</td><td>ja</td></tr>
+  <tr><td>Lijst van wat nog terug moet</td><td class="nee">nee</td><td class="ja">ja</td><td class="ja">ja, via filter</td></tr>
+  <tr><td>Terugzending als document</td><td class="nee">nee</td><td class="ja">ja</td><td class="ja">ja</td></tr>
+  <tr><td>Wat er in te stellen is</td><td>niets</td><td>een volledig magazijn</td><td>één locatie en één bewerkingssoort</td></tr>
+</table>
+
+<h2 id="s4">4. Wat voor alle drie geldt</h2>
+<p><strong>De bestemming kiezen bij de retour.</strong> In Odoo 18 vraagt de retourknop niet meer naar
+een locatie. Elke retour van een klant gaat standaard naar de gewone voorraad. Voor B en C moet
+iemand op de retourbon, vóór het valideren, de bestemming wijzigen naar de aparte plek. Wordt dat
+vergeten, dan staat het defecte stuk in de gewone voorraad. Dat is te corrigeren met een interne
+overdracht, maar intussen kan het al gereserveerd zijn.</p>
+<p>Dat risico is weg te nemen met een kleine aanpassing in de code die de keuze terugbrengt in het
+retourvenster: "terug in voorraad" of "defect". Dat is een keuze voor later, als blijkt dat het met de
+hand vaak misloopt.</p>
+<p><strong>De creditnota van de leverancier.</strong> Een terugzending naar de leverancier maakt in Odoo
+niet vanzelf een creditnota. Er zijn twee mogelijkheden: de creditnota met de hand maken, of de
+terugzending vertrekken als retour op de oorspronkelijke ontvangstbon van de inkooporder. Dan zakt het
+ontvangen aantal op de inkooporder, en de creditnota volgt uit de inkooporder. In dat geval moet de
+bron van de retour op de aparte plek gezet worden.</p>
+
+<h2 id="s5">5. Voorstel</h2>
+<p>Ik stel <strong>C</strong> voor. Het doet wat met het retourmagazijn bedoeld was: defecte stukken
+blijven in de waardering, maar niemand kan ze verkopen. En het vermijdt het belangrijkste nadeel van B,
+namelijk dat ze toch als voorraad op de productfiche en de webshop verschijnen. Het is ook de kleinste
+ingreep.</p>
+<p>A blijft de juiste weg voor een stuk dat nergens meer heen gaat.</p>
+<p>Inrichten gebeurt eerst op de testkopie. Ik speel er een retour en een terugzending op na en zet het
+pas daarna op productie.</p>
+
+<h2 id="s6">6. Open vragen</h2>
+<ol>
+  <li>Hoe vaak komt een defect stuk terug dat naar de leverancier moet? Bij een paar keer per jaar volstaat
+  A misschien.</li>
+  <li>Gaan defecte stukken per stuk terug, of verzameld per leverancier?</li>
+  <li>Geldt dit alleen voor Babimex, of ook voor Vasa International?</li>
+  <li>Moet de creditnota van de leverancier via de inkooporder lopen (zie <a href="#s4">4</a>), of
+  volstaat een creditnota met de hand?</li>
+</ol>
+
+</body>
+</html>

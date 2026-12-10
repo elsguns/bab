@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bab18: Verschilbriefje, technische uitwerking</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; color: #1d2433; }
+  html { scroll-behavior: smooth; }
+  h1 { font-size: 1.6rem; margin-bottom: .3rem; }
+  h1 .bestand { font-size: .55em; font-weight: normal; color: #8a93a5; white-space: nowrap; }
+  h4 { font-size: .95rem; margin: 1.2rem 0 .3rem; }
+  h5 { font-size: .9rem; font-style: italic; margin: 1rem 0 .3rem; }
+  h2, h3, h4, h5 { scroll-margin-top: 1rem; }
+  nav.toc ol.sub2 { padding-left: 1rem; }
+  h3 { font-size: 1.05rem; margin: 1.4rem 0 .3rem; }
+  h2 { font-size: 1.15rem; margin-top: 2rem; padding-top: .8rem; border-top: 1px solid #e3e6ed; }
+  h2, h3 { scroll-margin-top: 1rem; }
+  p.intro { color: #5b6478; }
+  table { border-collapse: collapse; width: 100%; font-size: .9rem; margin: .5rem 0 .8rem; }
+  th, td { border: 1px solid #e3e6ed; padding: .3rem .5rem; text-align: left; vertical-align: top; }
+  th { background: #f4f5f7; }
+  td.n, th.n { text-align: right; white-space: nowrap; }
+  ul, ol { margin: .3rem 0; }
+  .kader { background: #fff7e6; border-left: 4px solid #f0c36d; padding: .6rem .9rem; margin: .8rem 0; }
+  .klaar { background: #eaf6ec; border-left: 4px solid #7ac142; padding: .6rem .9rem; margin: .8rem 0; }
+  .bron { color: #5b6478; font-size: .9rem; }
+  .ja { color: #2e7d32; font-weight: 600; }
+  .nee { color: #b3261e; font-weight: 600; }
+  nav.toc { background: #f9fafb; border: 1px solid #e3e6ed; border-radius: 6px; padding: .8rem 1rem .9rem; margin: 1.6rem 0 .5rem; }
+  nav.toc h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: #5b6478; margin: 0 0 .4rem; padding: 0; border: 0; }
+  nav.toc ol { margin: 0; padding-left: 1.3rem; }
+  nav.toc ol.sub { list-style: none; padding-left: 1rem; margin: .1rem 0 .2rem; font-size: .95em; }
+  nav.toc li { margin: .15rem 0; }
+  nav.toc p.toc0 { margin: 0 0 .2rem; }
+  nav.toc p.toc0 a { color: #1d2433; text-decoration: none; }
+  nav.toc a { color: #1d2433; text-decoration: none; }
+  nav.toc a:hover { text-decoration: underline; }
+  @media screen and (min-width: 1100px) {
+    nav.toc { position: fixed; top: 0; left: 0; bottom: 0; width: 280px; margin: 0; border-radius: 0; border: 0; border-right: 1px solid #e3e6ed; overflow-y: auto; box-sizing: border-box; padding: 1rem 1rem 1.5rem; font-size: .9rem; z-index: 10; }
+    body { margin-left: 320px; margin-right: 1.5rem; }
+  }
+  @media print {
+    body { width: 186mm; max-width: 186mm; margin: 0; padding: 0; font-size: 10pt; line-height: 1.45; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    h1, h2 { break-after: avoid; }
+    table, tr, .kader, .klaar, nav.toc { break-inside: avoid; }
+    table { max-width: 100%; font-size: .93em; }
+    th, td { padding: .3rem .45rem; overflow-wrap: anywhere; }
+    th { white-space: nowrap; }
+  }
+  td:first-child > a[href^="#s"] { white-space: nowrap; }
+  figure { margin: .8rem 0 1.2rem; }
+  figure img { width: 100%; height: auto; border: 1px solid #e3e6ed; border-radius: 4px; }
+  figcaption { color: #5b6478; font-size: .9rem; margin-top: .3rem; }
+  @media print { figure { break-inside: avoid; } table.breek { break-inside: auto; } table.breek tr { break-inside: avoid; } table.breek td, table.breek th { overflow-wrap: normal; white-space: normal; } }
+
+  .vraag { background: #eef4fd; border-left: 4px solid #4a7bd0; padding: .6rem .9rem; margin: .8rem 0; }
+  @media print { .vraag { break-inside: avoid; } }
+  figure.schema svg { width: 100%; height: auto; display: block; }
+  figure.schema { border: 1px solid #e3e6ed; border-radius: 6px; padding: .6rem; }
+  td.neg { color: #b3261e; font-weight: 600; }
+  code { font-size: .9em; }
+</style>
+</head>
+<body>
+<h1>Verschilbriefje, technische uitwerking <span class="bestand">(20261119_verschilbriefje_technisch.html)</span></h1>
+<p class="intro">Babimex · Vasa International · Odoo 18 · 19/11/2026. Uitwerking van aanpak 4.2 uit
+<a href="20261119_levering_vasa_een_of_twee_stappen.html">20261119_levering_vasa_een_of_twee_stappen.html</a>: de uitgaande beweging in
+één stap, met een briefje op de open leveringsbon dat enkel toont wat nieuw is sinds de vorige afdruk. Dit is een ontwerp: er is nog
+niets van gebouwd.</p>
+
+<div class="kader"><strong>In één zin.</strong> Er komt één getal bij op de verkooporderregel: hoeveel stuks er al op een briefje
+stonden. Een nieuwe afdruk toont het verschil met wat Odoo nu voor de klant klaarzet, en de PDF komt in de chatter van de leveringsbon
+zodat een herdruk gewoon die PDF is.</div>
+
+<nav class="toc">
+<h2>Inhoud</h2>
+<ol>
+  <li><a href="#s1">Hoe het werkt</a></li>
+  <li><a href="#s2">Wat er in de databank bijkomt</a></li>
+  <li><a href="#s3">De berekening</a></li>
+  <li><a href="#s4">Voorbeeld stap voor stap</a></li>
+  <li><a href="#s5">Wat er gebeurt bij een afdruk</a></li>
+  <li><a href="#s6">Herdruk en nazicht</a></li>
+  <li><a href="#s7">Bijzondere gevallen</a></li>
+  <li><a href="#s8">Omschakeling</a></li>
+  <li><a href="#s9">Wat er in de module verandert</a></li>
+</ol>
+</nav>
+
+<h2 id="s1">1. Hoe het werkt</h2>
+<figure class="schema">
+<svg viewBox="0 0 1100 250" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif" font-size="13">
+  <defs><marker id="pa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b6478"/></marker></defs>
+  <g fill="#f4f5f7" stroke="#5b6478">
+    <rect x="10" y="20" width="180" height="70" rx="6"/><rect x="250" y="20" width="230" height="70" rx="6"/>
+    <rect x="540" y="20" width="250" height="70" rx="6"/><rect x="850" y="20" width="240" height="70" rx="6"/>
+  </g>
+  <g text-anchor="middle" fill="#1d2433">
+    <text x="100" y="45" font-weight="600">Ontvangst</text><text x="100" y="63" fill="#5b6478">VAS/IN gevalideerd</text>
+    <text x="365" y="45" font-weight="600">Leveringsbon (open)</text><text x="365" y="63" fill="#5b6478">Aantal = gereserveerd</text><text x="365" y="80" fill="#5b6478"><tspan font-family="monospace">stock.move.quantity</tspan></text>
+    <text x="665" y="45" font-weight="600">Afdruk: verschil</text><text x="665" y="63" fill="#5b6478">klaar − al geprint</text><text x="665" y="80" fill="#5b6478">per verkooporderregel</text>
+    <text x="970" y="45" font-weight="600">Briefje</text><text x="970" y="63" fill="#5b6478">+ neerleggen, − weghalen</text><text x="970" y="80" fill="#5b6478">PDF in de chatter</text>
+  </g>
+  <g stroke="#5b6478" stroke-width="2" marker-end="url(#pa)"><line x1="192" y1="55" x2="247" y2="55"/><line x1="482" y1="55" x2="537" y2="55"/><line x1="792" y1="55" x2="847" y2="55"/></g>
+  <rect x="540" y="150" width="250" height="70" rx="6" fill="#eef4fd" stroke="#4a7bd0"/>
+  <g text-anchor="middle"><text x="665" y="175" font-weight="600">Teller op de verkooporderregel</text><text x="665" y="193" font-family="monospace" fill="#5b6478">sale.order.line</text><text x="665" y="210" font-family="monospace" fill="#5b6478">.matrix_printed_qty</text></g>
+  <path d="M630,148 L630,92" stroke="#4a7bd0" stroke-width="2" marker-end="url(#pa)"/>
+  <path d="M700,92 L700,148" stroke="#4a7bd0" stroke-width="2" marker-end="url(#pa)"/>
+  <g fill="#4a7bd0" font-size="12"><text x="510" y="125">leest "al geprint"</text><text x="710" y="125">zet na de afdruk "klaar"</text></g>
+</svg>
+</figure>
+<p>De ontvangst reserveert de goederen op de open leveringsbon. Bij een afdruk vergelijkt Odoo per verkooporderregel wat er nu klaarligt
+met wat er al op een briefje stond. Het briefje toont enkel dat verschil, en daarna onthoudt de verkooporderregel het nieuwe getal.</p>
+
+<h2 id="s2">2. Wat er in de databank bijkomt</h2>
+<table>
+  <tr><th>Model</th><th>Veld</th><th>Type</th><th>Betekenis</th></tr>
+  <tr><td><code>sale.order.line</code></td><td><code>matrix_printed_qty</code><br>"Geprint op briefje"</td><td>getal, opgeslagen, start
+      op 0, niet kopiëren, alleen-lezen</td><td>hoeveel stuks van deze regel samen op alle briefjes stonden</td></tr>
+  <tr><td><code>stock.picking</code></td><td><code>matrix_printed</code></td><td>bestaat al</td><td>blijft: "deze leveringsbon kreeg al
+      een briefje"</td></tr>
+  <tr><td><code>ir.attachment</code> + <code>mail.message</code></td><td>(standaard)</td><td>standaard</td><td>de PDF van elke afdruk, als
+      bericht in de chatter van elke leveringsbon in de afdruk</td></tr>
+</table>
+<p>Dat is alles: één nieuw veld. Er komt geen apart logboekmodel. De chatter doet dienst als logboek, met datum, gebruiker en de PDF.</p>
+<p class="bron">Waarom op de verkooporderregel en niet op de verplaatsing (<code>stock.move</code>): bij een backorder splitst Odoo de
+verplaatsing, en een nieuwe verplaatsing zou opnieuw bij 0 beginnen. De verkooporderregel blijft dezelfde over alle leveringsbonnen en
+backorders heen.</p>
+
+<h2 id="s3">3. De berekening</h2>
+<p>Per verkooporderregel, bij elke afdruk:</p>
+<table>
+  <tr><th>Getal</th><th>Hoe</th></tr>
+  <tr><td><strong>klaar</strong></td><td>som van <code>quantity</code> over de verplaatsingen van die regel (<code>sale_line_id</code>) die
+      naar de klant gaan (bestemming = klantlocatie) en niet geannuleerd zijn. Voor een open verplaatsing is dat wat gereserveerd is, voor
+      een verplaatsing op Gereed wat vertrokken is.</td></tr>
+  <tr><td><strong>al geprint</strong></td><td><code>matrix_printed_qty</code></td></tr>
+  <tr><td><strong>op het briefje</strong></td><td>klaar − al geprint. Positief: neerleggen. Negatief: weghalen. Nul: de regel komt niet op het
+      briefje.</td></tr>
+  <tr><td><strong>na de afdruk</strong></td><td><code>matrix_printed_qty</code> = klaar</td></tr>
+</table>
+<p>Verplaatsingen die Gereed zijn tellen mee, anders zou na een vertrek "−" verschijnen voor stuks die gewoon vertrokken zijn. Klantretouren
+(van de klant naar VAS/Voorraad) tellen niet mee, want hun bestemming is geen klantlocatie.</p>
+
+<h2 id="s4">4. Voorbeeld stap voor stap</h2>
+<p>Verkooporderregel 104/110, Hoeveelheid 4, op leveringsbon VAS/OUT/… (één stap).</p>
+<table>
+  <tr><th>Stap</th><th><code>quantity</code> op de verplaatsing(en)</th><th class="n">klaar</th><th class="n">al geprint vóór</th><th class="n">briefje</th><th class="n">al geprint na</th></tr>
+  <tr><td>1. Verkooporder bevestigd</td><td>open: 0</td><td class="n">0</td><td class="n">0</td><td class="n">—</td><td class="n">0</td></tr>
+  <tr><td>2. Ontvangst 1 brengt 2</td><td>open: 2</td><td class="n">2</td><td class="n">0</td><td class="n">+2</td><td class="n">2</td></tr>
+  <tr><td>3. Ontvangst 2 brengt 2</td><td>open: 4</td><td class="n">4</td><td class="n">2</td><td class="n">+2</td><td class="n">4</td></tr>
+  <tr><td>4. Iemand klikt <em>Reservering annuleren</em></td><td>open: 0</td><td class="n">0</td><td class="n">4</td><td class="n neg">−4</td><td class="n">0</td></tr>
+  <tr><td>5. <em>Controleer beschikbaarheid</em></td><td>open: 4</td><td class="n">4</td><td class="n">0</td><td class="n">+4</td><td class="n">4</td></tr>
+  <tr><td>6. Hoeveelheid op de verkooporder 4 → 3</td><td>open: 3</td><td class="n">3</td><td class="n">4</td><td class="n neg">−1</td><td class="n">3</td></tr>
+  <tr><td>7. Vertrek: 3 gevalideerd</td><td>Gereed: 3</td><td class="n">3</td><td class="n">3</td><td class="n">—</td><td class="n">3</td></tr>
+</table>
+<p>In de databank ziet dat er bij stap 3 zo uit:</p>
+<table>
+  <tr><th>Tabel</th><th>Rij</th><th>Velden</th></tr>
+  <tr><td><code>sale_order_line</code></td><td>regel 104/110</td><td><code>product_uom_qty</code> 4 · <code>matrix_printed_qty</code> 4</td></tr>
+  <tr><td><code>stock_move</code></td><td>verplaatsing op VAS/OUT/…</td><td><code>sale_line_id</code> = die regel · <code>product_uom_qty</code> 4 ·
+      <code>quantity</code> 4 · <code>state</code> assigned</td></tr>
+  <tr><td><code>mail_message</code></td><td>2 berichten op VAS/OUT/…</td><td>"Briefje geprint" met de PDF van stap 2 en die van stap 3</td></tr>
+</table>
+<div class="kader">Stap 4 en 5 tonen het enige nadeel: het papier volgt Odoo, ook als Odoo heen en weer gaat. Een geannuleerde en
+daarna opnieuw gemaakte reservatie geeft "−4" en dan "+4", terwijl de stuks gewoon blijven liggen. Daarom staat er bij een negatief
+aantal "weghalen", zodat het magazijn het ziet en kan nakijken.</div>
+
+<h2 id="s5">5. Wat er gebeurt bij een afdruk</h2>
+<ol>
+  <li><strong>Selectie.</strong> Eén of meer open leveringsbonnen, via de bestaande actie <em>* Productenmatrix (briefjes)</em>.</li>
+  <li><strong>Controle.</strong> Elke bon moet een leveringsbon zijn van een magazijn dat in één stap levert, en mag niet Gereed of
+      geannuleerd zijn. Dat vervangt de huidige controle "enkel een pickbon die Gereed is".</li>
+  <li><strong>Vergrendelen.</strong> De betrokken verkooporderregels worden vergrendeld in de databank. Print iemand anders tegelijk
+      hetzelfde order, dan krijgt die de melding dat er al geprint wordt, in plaats van een tweede keer "+2".</li>
+  <li><strong>Berekenen.</strong> Per verkooporderregel het verschil uit <a href="#s3">3</a>.</li>
+  <li><strong>Afdrukken.</strong> Het briefje toont de verschillen in plaats van de reservatie. Negatieve aantallen in het rood, met
+      "weghalen" in de kop. Een hoofdproduct zonder verschil komt niet op het briefje.</li>
+  <li><strong>Teller bijwerken.</strong> <code>matrix_printed_qty</code> = klaar, voor elke verkooporderregel op het briefje.</li>
+  <li><strong>Bewaren.</strong> De PDF komt als bericht in de chatter van elke leveringsbon in de afdruk.</li>
+</ol>
+<p>Stap 3 tot 7 lopen in één transactie. Mislukt het afdrukken, dan verandert de teller niet.</p>
+<div class="vraag" id="v1"><strong>Vraag 1.</strong> Moet het afdrukken ook vanuit de ontvangst kunnen? Dan zoekt Odoo de leveringsbonnen
+die deze ontvangst bevoorraadt, via de koppeling tussen de verplaatsingen, en print voor die bonnen. De berekening blijft dezelfde.</div>
+
+<h2 id="s6">6. Herdruk en nazicht</h2>
+<ol>
+  <li><strong>Een briefje kwijt</strong>: de PDF openen in de chatter van de leveringsbon. Er wordt niets opnieuw berekend en de teller
+      verandert niet.</li>
+  <li><strong>Opnieuw afdrukken via de actie</strong> toont enkel wat er sinds de vorige afdruk veranderde, vaak niets. De huidige vraag
+      "al geprint, toch opnieuw?" wordt een verwijzing naar de PDF in de chatter.</li>
+  <li><strong>Nazicht</strong>: op de leveringsbon kan per regel een kolom <em>Geprint op briefje</em> getoond worden, naast Gevraagd en
+      Aantal. Verschilt Aantal van Geprint, dan geeft de volgende afdruk een verschil.</li>
+</ol>
+
+<h2 id="s7">7. Bijzondere gevallen</h2>
+<table>
+  <tr><th>Geval</th><th>Wat de berekening doet</th></tr>
+  <tr><td>Backorder bij het vertrek</td><td>De vertrokken verplaatsing (Gereed) en de nieuwe open verplaatsing horen bij dezelfde
+      verkooporderregel en tellen samen. Er komt geen dubbel.</td></tr>
+  <tr><td>Vertrek met <em>Geen backorder</em></td><td>Het restant wordt geannuleerd en telt niet meer mee. Bij het valideren wordt de
+      teller gelijkgezet met wat vertrok, zodat er na het vertrek geen "−" opduikt.</td></tr>
+  <tr><td>Afkeuren op de leveringsbon</td><td>Odoo neemt een ander vrij stuk, de reservatie blijft gelijk (nagespeeld), en het verschil
+      is 0. Is er geen vrij stuk, dan daalt de reservatie en volgt "−1".</td></tr>
+  <tr><td>Hoeveelheid op de verkooporder verlaagd</td><td>De reservatie daalt en de volgende afdruk toont "−".</td></tr>
+  <tr><td>Verkooporderregel verwijderd of order geannuleerd</td><td>De verplaatsingen worden geannuleerd. Eén laatste afdruk toont alles
+      als "weghalen".</td></tr>
+  <tr><td>Regel op de leveringsbon zonder verkooporderregel</td><td>Telt niet mee, zoals vandaag al: het briefje is per verkooporder.</td></tr>
+  <tr><td>Meerdere orders op één leveringsbon</td><td>Elke verkooporderregel heeft zijn eigen teller. Het briefje telt per hoofdproduct de
+      verschillen van alle orders samen.</td></tr>
+</table>
+
+<h2 id="s8">8. Omschakeling</h2>
+<ol>
+  <li><strong>VAS/Uitgaand moet leeg zijn.</strong> Odoo weigert het magazijn naar één stap om te zetten zolang daar goederen staan
+      (nagespeeld). Alle lopende pickbonnen en hun leveringsbonnen moeten eerst afgewerkt zijn.</li>
+  <li><strong>De teller vullen voor lopende orders.</strong> Wat al verdeeld is, staat fysiek op de klantlocatie. Bij de omschakeling wordt
+      <code>matrix_printed_qty</code> eenmalig gelijkgezet met "klaar", zodat de eerste afdruk niet alles opnieuw toont.</li>
+  <li><strong>Pickretour bij Vasa</strong> wordt overbodig. <em>Klantretour</em> blijft.</li>
+</ol>
+
+<h2 id="s9">9. Wat er in de module verandert</h2>
+<table>
+  <tr><th>Bestand in <code>bab_stock_delivery</code></th><th>Wijziging</th></tr>
+  <tr><td><code>models/sale_order.py</code></td><td>veld <code>matrix_printed_qty</code> en de berekening van "klaar"</td></tr>
+  <tr><td><code>models/report_delivery_matrix.py</code></td><td>nieuwe controle (open leveringsbon, één stap), vergrendelen, verschil
+      berekenen, teller bijwerken, PDF in de chatter</td></tr>
+  <tr><td><code>models/stock_picking.py</code></td><td>bij het valideren de teller gelijkzetten (<a href="#s7">7</a>), de herdrukvraag
+      vervangen door de verwijzing naar de chatter</td></tr>
+  <tr><td><code>report/delivery_report_matrix.xml</code></td><td>verschil in plaats van reservatie, negatief in het rood, "weghalen" in
+      de kop, regels zonder verschil weglaten</td></tr>
+  <tr><td><code>views/stock_picking_views.xml</code></td><td>kolom <em>Geprint op briefje</em> op de regels van de leveringsbon</td></tr>
+  <tr><td><code>migrations/</code></td><td>eenmalig de teller vullen voor lopende orders</td></tr>
+  <tr><td><code>tests/</code></td><td>de zeven stappen uit <a href="#s4">4</a> en de gevallen uit <a href="#s7">7</a> als automatische
+      test</td></tr>
+</table>
+<div class="vraag" id="v2"><strong>Vraag 2.</strong> Moet de twee-stappenwerking blijven bestaan naast de nieuwe, bijvoorbeeld voor
+Babimex en bol.com? Dan kiest de module per magazijn: briefje op een pickbon die Gereed is (twee stappen) of verschilbriefje op de open
+leveringsbon (één stap).</div>
+</body>
+</html>

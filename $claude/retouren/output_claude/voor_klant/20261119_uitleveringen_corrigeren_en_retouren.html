@@ -1,0 +1,834 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bab18: Uitleveringen corrigeren en retouren</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; color: #1d2433; }
+  html { scroll-behavior: smooth; }
+  h1 { font-size: 1.6rem; margin-bottom: .3rem; }
+  h1 .bestand { font-size: .55em; font-weight: normal; color: #8a93a5; white-space: nowrap; }
+  h4 { font-size: .95rem; margin: 1.2rem 0 .3rem; }
+  h5 { font-size: .9rem; font-style: italic; margin: 1rem 0 .3rem; }
+  h2, h3, h4, h5 { scroll-margin-top: 1rem; }
+  nav.toc ol.sub2 { padding-left: 1rem; }
+  h3 { font-size: 1.05rem; margin: 1.4rem 0 .3rem; }
+  h2 { font-size: 1.15rem; margin-top: 2rem; padding-top: .8rem; border-top: 1px solid #e3e6ed; }
+  h2, h3 { scroll-margin-top: 1rem; }
+  p.intro { color: #5b6478; }
+  table { border-collapse: collapse; width: 100%; font-size: .9rem; margin: .5rem 0 .8rem; }
+  th, td { border: 1px solid #e3e6ed; padding: .3rem .5rem; text-align: left; vertical-align: top; }
+  th { background: #f4f5f7; }
+  td.n, th.n { text-align: right; white-space: nowrap; }
+  ul, ol { margin: .3rem 0; }
+  .kader { background: #fff7e6; border-left: 4px solid #f0c36d; padding: .6rem .9rem; margin: .8rem 0; }
+  .klaar { background: #eaf6ec; border-left: 4px solid #7ac142; padding: .6rem .9rem; margin: .8rem 0; }
+  .bron { color: #5b6478; font-size: .9rem; }
+  .ja { color: #2e7d32; font-weight: 600; }
+  .nee { color: #b3261e; font-weight: 600; }
+  nav.toc { background: #f9fafb; border: 1px solid #e3e6ed; border-radius: 6px; padding: .8rem 1rem .9rem; margin: 1.6rem 0 .5rem; }
+  nav.toc h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: #5b6478; margin: 0 0 .4rem; padding: 0; border: 0; }
+  nav.toc ol { margin: 0; padding-left: 1.3rem; }
+  nav.toc ol.sub { list-style: none; padding-left: 1rem; margin: .1rem 0 .2rem; font-size: .95em; }
+  nav.toc li { margin: .15rem 0; }
+  nav.toc p.toc0 { margin: 0 0 .2rem; }
+  nav.toc p.toc0 a { color: #1d2433; text-decoration: none; }
+  nav.toc a { color: #1d2433; text-decoration: none; }
+  nav.toc a:hover { text-decoration: underline; }
+  @media screen and (min-width: 1100px) {
+    nav.toc { position: fixed; top: 0; left: 0; bottom: 0; width: 280px; margin: 0; border-radius: 0; border: 0; border-right: 1px solid #e3e6ed; overflow-y: auto; box-sizing: border-box; padding: 1rem 1rem 1.5rem; font-size: .9rem; z-index: 10; }
+    body { margin-left: 320px; margin-right: 1.5rem; }
+  }
+  @media print {
+    body { width: 186mm; max-width: 186mm; margin: 0; padding: 0; font-size: 10pt; line-height: 1.45; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    h1, h2 { break-after: avoid; }
+    table, tr, .kader, .klaar, nav.toc { break-inside: avoid; }
+    table { max-width: 100%; font-size: .93em; }
+    th, td { padding: .3rem .45rem; overflow-wrap: anywhere; }
+    th { white-space: nowrap; }
+  }
+  td:first-child > a[href^="#s"] { white-space: nowrap; }
+  figure { margin: .8rem 0 1.2rem; }
+  figure img { width: 100%; height: auto; border: 1px solid #e3e6ed; border-radius: 4px; }
+  figcaption { color: #5b6478; font-size: .9rem; margin-top: .3rem; }
+  @media print { figure { break-inside: avoid; } table.breek { break-inside: auto; } table.breek tr { break-inside: avoid; } table.breek td, table.breek th { overflow-wrap: normal; white-space: normal; } }
+
+  figure.schema svg { width: 100%; height: auto; display: block; }
+  figure.schema a.vak:hover rect { stroke-width: 2.5; }
+  figure.schema a.lnk text { text-decoration: underline; }
+  figure.schema a.lnk:hover text { fill: #5a3a52; }
+</style>
+
+</head>
+<body>
+
+<h1>Uitleveringen corrigeren en retouren <span class="bestand">(20261119_uitleveringen_corrigeren_en_retouren.html)</span></h1>
+<p class="intro">Babimex (met bol.com) en Vasa International, 19 november 2026. Handleiding voor kantoor en magazijn: wat te doen
+als er bij een uitlevering iets misloopt, zoals een verkeerd aantal, een verkeerd product, een afgezegd order of een
+retour van de klant. De gevallen zijn nagespeeld in een kopie van de productiedatabank (Odoo 18). De voorbeelden
+zijn echte orders van Babimex.</p>
+
+<nav class="toc">
+<h2>Inhoud</h2>
+<p class="toc0"><a href="#s0">Verschillen per bedrijf</a></p>
+<ol>
+  <li><a href="#s1">De normale keten</a></li>
+  <li><a href="#s2">De gouden regel</a></li>
+  <li><a href="#s3">Twee soorten retour</a></li>
+  <li><a href="#s4">Het retourvenster</a></li>
+  <li><a href="#scen">Scenario's</a>
+  <ol class="sub">
+    <li><a href="#t1">5.1 Pickbon nog niet bevestigd: goederen in stock</a>
+    <ol class="sub">
+      <li><a href="#s5v1">5.1.1 Te veel gepickt</a></li>
+      <li><a href="#s5w1">5.1.2 Te weinig gepickt</a></li>
+      <li><a href="#s6n">5.1.3 Verkeerd product</a></li>
+      <li><a href="#s7c">5.1.4 Volledig order afgezegd</a></li>
+      <li><a href="#s7n">5.1.5 Een deel van het order afgezegd</a></li>
+    </ol></li>
+    <li><a href="#t2">5.2 Pickbon bevestigd, leveringsbon nog niet: goederen in output</a>
+    <ol class="sub">
+      <li><a href="#s5v2">5.2.1 Te veel gepickt</a></li>
+      <li><a href="#s5w2">5.2.2 Te weinig gepickt</a></li>
+      <li><a href="#s6a">5.2.3 Verkeerd product</a></li>
+      <li><a href="#s7a">5.2.4 Volledig order afgezegd</a></li>
+      <li><a href="#s7b">5.2.5 Een deel van het order afgezegd</a></li>
+      <li><a href="#s7r">5.2.6 Klant wil de rest niet meer: deel in output, deel nog niet binnen</a></li>
+      <li><a href="#s9n">5.2.7 Te veel gescand op de leveringsbon</a></li>
+    </ol></li>
+    <li><a href="#t3">5.3 Leveringsbon bevestigd: goederen bij de klant</a>
+    <ol class="sub">
+      <li><a href="#s8a">5.3.1 Goederen in orde</a></li>
+      <li><a href="#s6b">5.3.2 Verkeerd product: omruilen</a></li>
+      <li><a href="#s8b">5.3.3 Defect, terug naar de leverancier</a></li>
+      <li><a href="#s8c">5.3.4 Defect, gaat nergens meer heen</a></li>
+      <li><a href="#s9b">5.3.5 Te veel gescand op de leveringsbon</a></li>
+    </ol></li>
+    <li><a href="#t4">5.4 Leveringsbon bevestigd: goederen nog niet vertrokken</a>
+    <ol class="sub">
+      <li><a href="#t4-1">5.4.1 Klant zegt af</a></li>
+      <li><a href="#t4-2">5.4.2 Verkeerd of defect product in het pakket</a></li>
+      <li><a href="#t4-3">5.4.3 Te veel in het pakket</a></li>
+      <li><a href="#t4-4">5.4.4 Pakket vertrekt later</a></li>
+    </ol></li>
+  </ol></li>
+  <li><a href="#s10">Samenvattende tabel</a></li>
+  <li><a href="#s11">Valkuilen</a></li>
+  <li><a href="#s12">Namen per bedrijf</a></li>
+</ol>
+</nav>
+
+<p>Deze handleiding gaat uit van drie eigen aanpassingen. De schermafdrukken tonen ze alle drie.</p>
+
+<div class="klaar"><strong>Op productie (sinds 16 november 2026)</strong>
+<ol>
+  <li><strong>Eigen soorten retour:</strong> <em>Pickretour</em> (<code>WH/PICKRET/…</code>, <code>BOL/PICKRET/…</code>,
+  <code>VAS/PICKRET/…</code>) en <em>Klantretour</em> (<code>WH/KLNTRET/…</code>, <code>BOL/KLNTRET/…</code>,
+  <code>VAS/KLNTRET/…</code>). Retours van vóór 16 november 2026 hebben een gewoon <code>WH/PICK/…</code>- of
+  <code>WH/IN/…</code>-nummer. De handelingen blijven dezelfde.
+  Waarom aparte soorten:
+  <ol type="a" style="margin-top:.2rem">
+    <li><strong>Een retour is herkenbaar aan zijn nummer.</strong> Een pickretour staat niet meer tussen de echte
+    pickbonnen, waar hij eruitziet als iets dat nog gepickt moet worden. Een klantretour staat niet meer tussen de
+    ontvangsten van leveranciers.</li>
+    <li><strong>Eigen tegel in het overzicht.</strong> Openstaande retours, die nog bevestigd moeten worden zodra de
+    goederen terug in het rek liggen, zijn in één oogopslag te zien.</li>
+    <li><strong>Zuivere lijsten en cijfers.</strong> Het aantal retours per periode is apart te tellen, en de
+    ontvangsten van leveranciers worden niet vertekend door goederen die van klanten terugkomen.</li>
+    <li><strong>Eigen instellingen per soort.</strong> Een retour kan later een andere standaardbestemming krijgen,
+    bijvoorbeeld een aparte plaats voor defecte stuks, zonder dat de gewone ontvangsten of picks veranderen.</li>
+  </ol></li>
+</ol></div>
+
+<div class="kader"><strong>Nog niet op productie</strong>
+<ol start="2">
+  <li><strong>De knop Retour alleen op een bon met status Gereed.</strong> Vandaag staat de knop altijd zichtbaar,
+  en een retour op een bon die nooit vertrokken is, brengt goederen terug die er nog liggen (zie
+  <a href="#s2">hoofdstuk 2</a>).</li>
+  <li><strong>Barcode-app: meer scannen dan gevraagd weigeren</strong>, op Picken en Leveringen (zie het overzicht
+  hieronder en <a href="#s9b">5.3.5</a>).</li>
+</ol>
+Beide zijn aanpassingen in de programmacode. Ze worden op productie gezet na de overdracht van het
+odoo.sh-project.</div>
+
+<h2 id="s0">Verschillen per bedrijf</h2>
+<p>Babimex, bol.com en Vasa International werken alle drie in twee stappen (stock → output → klant) met dezelfde
+handelingen. Een paar instellingen verschillen, en die bepalen wat er bij een correctie gebeurt. Stand van productie
+op 8 oktober 2026; de retoursoorten op 16 november 2026.</p>
+<table class="breek">
+  <colgroup><col style="width:22%"><col style="width:12%"><col style="width:12%"><col style="width:13%"><col></colgroup>
+  <tr><th>Instelling</th><th>Babimex</th><th>bol.com</th><th>Vasa</th><th>Gevolg</th></tr>
+  <tr><td>Backorder bij te weinig gepickt of geleverd</td><td>automatisch</td><td>automatisch</td><td>Odoo vraagt het</td>
+  <td>Bij Babimex en bol.com komt er zonder vraag een nieuwe bon voor wat ontbreekt. Moet dat niet meer komen, dan
+  die backorder annuleren (<a href="#s5w1">5.1.2</a>, <a href="#s5v2">5.2.1</a>). Bij Vasa kiezen: backorder of
+  <em>Geen backorder</em>.</td></tr>
+  <tr><td>Eigen retoursoorten Pickretour en Klantretour</td><td>ja</td><td>ja</td><td>ja</td>
+  <td>Geen verschil. Overal krijgt een retour een eigen nummer (<code>…/PICKRET/…</code>, <code>…/KLNTRET/…</code>).
+  Retours van vóór 16 november 2026 hebben nog een gewoon PICK- of IN-nummer.</td></tr>
+  <tr><td>Vaste vakken in stock</td><td>ja, 161 vakken</td><td>ja, 161 vakken</td><td>nee, alles in VAS/Voorraad</td>
+  <td>Bij Babimex en bol.com landt een klantretour in het vaste vak van het artikel. Afkeuren gebeurt vanuit dat vak
+  (<a href="#s8c">5.3.4</a>). Bij Vasa vanuit <code>VAS/Voorraad</code>.</td></tr>
+  <tr><td>Barcode, pickbon: ander artikel scannen dan op de bon</td><td>geweigerd</td><td>toegelaten</td><td>toegelaten</td>
+  <td>Bij bol.com en Vasa kan een verkeerd artikel zonder waarschuwing mee op de pickbon en in output belanden
+  (<a href="#s6a">5.2.3</a>). Bij Babimex weigert de scanner het.<br><strong>Vraag:</strong> zetten we dit bij bol.com en
+  Vasa ook op "geweigerd", zoals bij Babimex?</td></tr>
+  <tr><td>Barcode, pickbon en leveringsbon: meer scannen dan gevraagd</td><td>geweigerd**</td><td>toegelaten</td><td>geweigerd**</td>
+  <td>Standaard houdt Odoo niemand tegen die meer scant dan gevraagd: het teveel komt stilzwijgend op een extra regel.
+  Een eigen aanpassing aan de barcode-app weigert die scan, met een foutgeluid en een melding. Ze voorkomt te veel
+  gepickt (<a href="#s5v2">5.2.1</a>) en te veel gescand op de leveringsbon (<a href="#s9b">5.3.5</a>).<br>
+  <strong>Vraag:</strong> zetten we dit bij bol.com ook aan?</td></tr>
+  <tr><td>Barcode, pickbon: bevestigen zonder alles te scannen</td><td>nee</td><td>ja</td><td>ja</td>
+  <td>Bij bol.com en Vasa kan een pickbon in één klik bevestigd worden zonder iets te scannen. Odoo neemt dan aan
+  dat alles wat gevraagd was, ook echt gepickt is. Ontbreekt er iets, dan staat dat stuk in Odoo toch in output,
+  terwijl het fysiek nog in het rek ligt of er niet is. De leveringsbon rekent dan op een stuk dat niet klaarstaat.
+  Bij Babimex moet elk stuk gescand zijn.<br><strong>Vraag:</strong> zetten we dit bij bol.com en Vasa ook op "nee",
+  zoals bij Babimex?</td></tr>
+  <tr><td>Barcode, pickbon: locatie scannen</td><td>niet nodig</td><td>niet nodig</td><td>verplicht</td>
+  <td>Bij Vasa begint elke pick met het scannen van de locatie.</td></tr>
+  <tr><td>Automatische batches voor picken en leveren</td><td>ja</td><td>nee</td><td>ja</td>
+  <td>Bij Babimex en Vasa worden pickbonnen en leveringsbonnen vanzelf in een batch gebundeld. Een correctie of
+  retour gebeurt niet op de batch maar op de bon zelf: open de bon vanuit de batch. Bij bol.com werk je rechtstreeks
+  op de bon.</td></tr>
+  <tr><td>Namen van locaties en bonnen</td><td><code>WH/…</code></td><td><code>BOL/…</code></td><td><code>VAS/…</code></td>
+  <td>Volledige lijst in <a href="#s12">hoofdstuk 8</a>.</td></tr>
+</table>
+<p class="bron">** Eigen aanpassing aan de barcode-app: klaar, wordt op productie gezet na de overdracht van het odoo.sh-project (zie het kader bovenaan). Na de invoering wordt ze aangezet op Picken en Leveringen; op Ontvangsten niet, want een leverancier die meer stuurt dan besteld moet inboekbaar blijven.</p>
+
+<h2 id="s1">1. De normale keten</h2>
+<p>Een verkocht artikel gaat in twee stappen de deur uit. Elke stap is een aparte bon die iemand bevestigt.</p>
+<figure class="schema"><svg viewBox="0 0 900 190" role="img" aria-label="Stock naar output met de pickbon, output naar klant met de leveringsbon" font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif"><defs><marker id="k1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5b6478"/></marker></defs><rect x="30" y="50" width="180" height="70" rx="8" fill="#f3e8ee" stroke="#875a7b" stroke-width="1.5"/><text x="120" y="81" text-anchor="middle" font-size="18" font-weight="600" fill="#1d2433">stock</text><text x="120" y="103" text-anchor="middle" font-size="12" fill="#5b6478">het rek</text><rect x="360" y="50" width="180" height="70" rx="8" fill="#f3e8ee" stroke="#875a7b" stroke-width="1.5"/><text x="450" y="81" text-anchor="middle" font-size="18" font-weight="600" fill="#1d2433">output</text><text x="450" y="103" text-anchor="middle" font-size="12" fill="#5b6478">klaargezet in dozen</text><rect x="690" y="50" width="180" height="70" rx="8" fill="#eef4fb" stroke="#b8d0eb" stroke-width="1.5"/><text x="780" y="81" text-anchor="middle" font-size="18" font-weight="600" fill="#1d2433">klant</text><text x="780" y="103" text-anchor="middle" font-size="12" fill="#5b6478">buiten huis</text><line x1="212" y1="85" x2="352" y2="85" stroke="#5b6478" stroke-width="2" marker-end="url(#k1)"/><line x1="542" y1="85" x2="682" y2="85" stroke="#5b6478" stroke-width="2" marker-end="url(#k1)"/><text x="282" y="38" text-anchor="middle" font-size="14" font-weight="600" fill="#1d2433">PICKBON</text><text x="282" y="112" text-anchor="middle" font-size="11.5" fill="#5b6478">WH/PICK/…</text><text x="612" y="38" text-anchor="middle" font-size="14" font-weight="600" fill="#1d2433">LEVERINGSBON</text><text x="612" y="112" text-anchor="middle" font-size="11.5" fill="#5b6478">WH/OUT/…</text><text x="612" y="130" text-anchor="middle" font-size="11.5" font-weight="600" fill="#875a7b">ontstaat pas na de pick</text><text x="120" y="158" text-anchor="middle" font-size="12" fill="#5b6478">verkoopbaar</text><text x="450" y="158" text-anchor="middle" font-size="12" fill="#5b6478">nog in voorraad,</text><text x="450" y="175" text-anchor="middle" font-size="12" fill="#5b6478">niet meer verkoopbaar</text><text x="780" y="158" text-anchor="middle" font-size="12" fill="#5b6478">geleverd op het order</text></svg></figure>
+
+
+
+
+
+
+
+
+
+
+
+
+<table>
+  <tr><th>Stap</th><th>Bon</th><th>Van → naar</th><th>Betekenis</th></tr>
+  <tr><td>1. Picken</td><td>pickbon <code>WH/PICK/…</code></td><td>stock → output</td><td>uit het rek, klaargezet om te verzenden</td></tr>
+  <tr><td>2. Leveren</td><td>leveringsbon <code>WH/OUT/…</code></td><td>output → klant</td><td>de deur uit, telt als geleverd op het order</td></tr>
+</table>
+<p><strong>De leveringsbon bestaat pas na de pick.</strong> Na het bevestigen van een order is er alleen een
+pickbon. Pas wanneer die bevestigd wordt, maakt Odoo de leveringsbon aan, voor precies wat er gepickt is.</p>
+<figure><img src="img/s1_01_order.jpg" alt=""><figcaption>S03234 (Hip Hoi) na het bevestigen: de knop
+<em>Levering</em> telt 1, en dat is de pickbon.</figcaption></figure>
+<figure><img src="img/s1_02_pick_beschikbaar.jpg" alt=""><figcaption>De pickbon WH/PICK/02443: van WH/Stock naar
+WH/Output, status Beschikbaar. De knop <em>Bevestigen</em> verplaatst de goederen.</figcaption></figure>
+<p>Een bon doorloopt deze statussen. Ze staan rechtsboven op elke bon:</p>
+<table>
+  <tr><th>Status</th><th>Betekenis</th><th>Is er iets verplaatst?</th></tr>
+  <tr><td>Concept</td><td>Nog niet in gebruik. Komt bijna alleen voor bij een bon die met de hand is aangemaakt.</td><td class="nee">nee</td></tr>
+  <tr><td>In afwachting van een andere bewerking</td><td>De bon wacht op een vorige stap die nog niet bevestigd is,
+  bijvoorbeeld een ontvangst van de leverancier.</td><td class="nee">nee</td></tr>
+  <tr><td>In afwachting</td><td>Er is niet genoeg om te reserveren. Bij een pickbon: te weinig in stock. Bij een
+  leveringsbon: niets of te weinig gereserveerd in output, bijvoorbeeld na een pickretour (zie <a href="#s5v2">5.2.1</a>).
+  <em>Controleer beschikbaarheid</em> probeert opnieuw te reserveren.</td><td class="nee">nee</td></tr>
+  <tr><td>Beschikbaar</td><td>De goederen zijn gereserveerd. De bon kan bevestigd worden.</td><td class="nee">nee</td></tr>
+  <tr><td>Gereed</td><td>Bevestigd. De goederen zijn echt verplaatst.</td><td class="ja">ja</td></tr>
+  <tr><td>Geannuleerd</td><td>Afgesloten zonder iets te verplaatsen.</td><td class="nee">nee</td></tr>
+</table>
+<p>Alleen bij <strong>Gereed</strong> is er iets verplaatst. Daarop steunt de <a href="#s2">gouden regel</a>.</p>
+<figure><img src="img/s1_04_order_na_pick.jpg" alt=""><figcaption>Na de pick telt <em>Levering</em> 2: de
+leveringsbon WH/OUT/02260 is erbij gekomen. "Geleverd" staat nog op 0.</figcaption></figure>
+
+<h2 id="s2">2. De gouden regel</h2>
+<ol>
+  <li><strong>Een bon die nog niet op Gereed staat</strong>, heeft niets verplaatst. Aantallen aanpassen of de bon
+  annuleren volstaat.</li>
+  <li><strong>Een bon die op Gereed staat</strong>, heeft de goederen echt verplaatst. Alleen een retour draait dat
+  terug.</li>
+</ol>
+<p>Welke bon er moet worden teruggedraaid, hangt af van waar de goederen nu zijn:</p>
+<figure class="schema"><svg viewBox="0 0 960 420" role="img" aria-label="Beslisboom: nog in stock, in output of bij de klant" font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif"><defs><marker id="b1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5b6478"/></marker></defs><rect x="320" y="8" width="320" height="50" rx="8" fill="#875a7b"/><text x="480" y="39" text-anchor="middle" font-size="17" font-weight="600" fill="#ffffff">Waar zijn de goederen nu?</text><path d="M 480 58 L 480 82 M 160 82 L 800 82" stroke="#5b6478" stroke-width="2" fill="none"/><path d="M 160 82 L 160 112" stroke="#5b6478" stroke-width="2" fill="none" marker-end="url(#b1)"/><rect x="15" y="118" width="290" height="62" rx="8" fill="#ffffff" stroke="#2f7d4f" stroke-width="1.5"/><text x="160" y="143" text-anchor="middle" font-size="15" font-weight="600" fill="#1d2433">Nog in stock</text><text x="160" y="164" text-anchor="middle" font-size="12.5" fill="#5b6478">pickbon niet Gereed</text><path d="M 160 180 L 160 204" stroke="#5b6478" stroke-width="2" fill="none" marker-end="url(#b1)"/><rect x="15" y="210" width="290" height="112" rx="8" fill="#ecf8f0" stroke="#9bd4ad" stroke-width="1.5"/><text x="160" y="240" text-anchor="middle" font-size="15" font-weight="700" fill="#2f7d4f">AANPASSEN OF ANNULEREN</text><text x="160" y="266" text-anchor="middle" font-size="12.5" fill="#1d2433">Er is nog niets verplaatst.</text><text x="160" y="286" text-anchor="middle" font-size="12.5" fill="#1d2433">De leveringsbon bestaat</text><text x="160" y="306" text-anchor="middle" font-size="12.5" fill="#1d2433">nog niet.</text><rect x="15" y="330" width="290" height="50" rx="8" fill="#f4f5f7" stroke="#e3e6ed" stroke-width="1"/><text x="160" y="350" text-anchor="middle" font-size="11" fill="#5b6478">NUMMER</text><text x="160" y="370" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1d2433">geen retour</text><a href="#t1" class="lnk"><text x="160" y="405" text-anchor="middle" font-size="12" font-weight="600" fill="#875a7b">gevallen: zie 5.1 ›</text></a><path d="M 480 82 L 480 112" stroke="#5b6478" stroke-width="2" fill="none" marker-end="url(#b1)"/><rect x="335" y="118" width="290" height="62" rx="8" fill="#ffffff" stroke="#b07208" stroke-width="1.5"/><text x="480" y="143" text-anchor="middle" font-size="15" font-weight="600" fill="#1d2433">In output</text><text x="480" y="164" text-anchor="middle" font-size="12.5" fill="#5b6478">pickbon Gereed, levering niet</text><path d="M 480 180 L 480 204" stroke="#5b6478" stroke-width="2" fill="none" marker-end="url(#b1)"/><rect x="335" y="210" width="290" height="112" rx="8" fill="#fff7e6" stroke="#f0c36d" stroke-width="1.5"/><text x="480" y="240" text-anchor="middle" font-size="15" font-weight="700" fill="#b07208">RETOUR OP DE PICKBON</text><text x="480" y="266" text-anchor="middle" font-size="12.5" fill="#1d2433">Pickretour:</text><text x="480" y="286" text-anchor="middle" font-size="12.5" fill="#1d2433">output → stock</text><rect x="335" y="330" width="290" height="50" rx="8" fill="#f4f5f7" stroke="#e3e6ed" stroke-width="1"/><text x="480" y="350" text-anchor="middle" font-size="11" fill="#5b6478">NUMMER</text><text x="480" y="370" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1d2433">WH/PICKRET/…</text><a href="#t2" class="lnk"><text x="480" y="405" text-anchor="middle" font-size="12" font-weight="600" fill="#875a7b">gevallen: zie 5.2 ›</text></a><path d="M 800 82 L 800 112" stroke="#5b6478" stroke-width="2" fill="none" marker-end="url(#b1)"/><rect x="655" y="118" width="290" height="62" rx="8" fill="#ffffff" stroke="#b03a3a" stroke-width="1.5"/><text x="800" y="143" text-anchor="middle" font-size="15" font-weight="600" fill="#1d2433">Bij de klant</text><text x="800" y="164" text-anchor="middle" font-size="12.5" fill="#5b6478">leveringsbon Gereed</text><path d="M 800 180 L 800 204" stroke="#5b6478" stroke-width="2" fill="none" marker-end="url(#b1)"/><rect x="655" y="210" width="290" height="112" rx="8" fill="#fbeeee" stroke="#e6b0b0" stroke-width="1.5"/><text x="800" y="240" text-anchor="middle" font-size="15" font-weight="700" fill="#b03a3a">RETOUR OP DE LEVERING</text><text x="800" y="266" text-anchor="middle" font-size="12.5" fill="#1d2433">Klantretour:</text><text x="800" y="286" text-anchor="middle" font-size="12.5" fill="#1d2433">klant → stock</text><rect x="655" y="330" width="290" height="50" rx="8" fill="#f4f5f7" stroke="#e3e6ed" stroke-width="1"/><text x="800" y="350" text-anchor="middle" font-size="11" fill="#5b6478">NUMMER</text><text x="800" y="370" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1d2433">WH/KLNTRET/…</text><a href="#t3" class="lnk"><text x="800" y="405" text-anchor="middle" font-size="12" font-weight="600" fill="#875a7b">gevallen: zie 5.3 ›</text></a></svg></figure>
+
+
+
+
+
+
+
+
+
+
+
+
+<table>
+  <tr><th>De goederen staan…</th><th>Status van de bonnen</th><th>Wat te doen</th></tr>
+  <tr><td>nog in stock</td><td>pickbon niet Gereed</td><td>aanpassen of annuleren</td></tr>
+  <tr><td>in output</td><td>pickbon Gereed, leveringsbon niet</td><td>retour op de <strong>pickbon</strong> (output → stock)</td></tr>
+  <tr><td>bij de klant</td><td>leveringsbon Gereed</td><td>retour op de <strong>leveringsbon</strong> (klant → stock)</td></tr>
+  <tr><td>nog in huis, in een pakket dat nog niet vertrokken is</td><td>leveringsbon Gereed</td><td>retour op de <strong>leveringsbon</strong>, zoals bij de klant (<a href="#t4">5.4</a>)</td></tr>
+</table>
+<div class="kader"><strong>Let op: de knop Retour staat vandaag altijd zichtbaar</strong>, ook op een bon die nog
+niet bevestigd is (zie de pickbon hierboven). Dat is standaard in Odoo 18: op een bon van een verkooporder laat Odoo
+een retour toe, ook als die bon nog niet op Gereed staat. Zo'n retour brengt goederen terug die nooit vertrokken zijn
+(zie <a href="#s11">valkuil 1</a>).<br>
+<strong>Dat wordt rechtgezet</strong> na de overdracht van het odoo.sh-project (zie het kader bovenaan): na de aanpassing verschijnt de knop alleen nog op
+een bon met status Gereed, en weigert Odoo een retour op elke andere bon. Tot dan: gebruik <em>Retour</em> alleen op
+een bon met status <strong>Gereed</strong>.</div>
+
+<h2 id="s3">3. Twee soorten retour</h2>
+<figure class="schema"><svg viewBox="0 0 900 280" role="img" aria-label="Pickretour van output naar stock; klantretour van klant naar stock, of in 5.3.5 naar output" font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif"><defs><marker id="r0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#c9ccd6"/></marker><marker id="rO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#b07208"/></marker><marker id="rR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#b03a3a"/></marker></defs><rect x="30" y="30" width="180" height="70" rx="8" fill="#f3e8ee" stroke="#875a7b" stroke-width="1.5"/><text x="120" y="61" text-anchor="middle" font-size="18" font-weight="600" fill="#1d2433">stock</text><text x="120" y="83" text-anchor="middle" font-size="12" fill="#5b6478">het rek</text><rect x="360" y="30" width="180" height="70" rx="8" fill="#f3e8ee" stroke="#875a7b" stroke-width="1.5"/><text x="450" y="61" text-anchor="middle" font-size="18" font-weight="600" fill="#1d2433">output</text><text x="450" y="83" text-anchor="middle" font-size="12" fill="#5b6478">klaargezet in dozen</text><rect x="690" y="30" width="180" height="70" rx="8" fill="#eef4fb" stroke="#b8d0eb" stroke-width="1.5"/><text x="780" y="61" text-anchor="middle" font-size="18" font-weight="600" fill="#1d2433">klant</text><text x="780" y="83" text-anchor="middle" font-size="12" fill="#5b6478">buiten huis</text><line x1="212" y1="65" x2="352" y2="65" stroke="#c9ccd6" stroke-width="2" marker-end="url(#r0)"/><line x1="542" y1="65" x2="682" y2="65" stroke="#c9ccd6" stroke-width="2" marker-end="url(#r0)"/><text x="282" y="22" text-anchor="middle" font-size="11.5" fill="#9aa1b0">pickbon</text><text x="612" y="22" text-anchor="middle" font-size="11.5" fill="#9aa1b0">leveringsbon</text><path d="M 450 100 C 450 165, 120 165, 120 104" stroke="#b07208" stroke-width="2.5" fill="none" marker-end="url(#rO)"/><a href="#s5v2" class="lnk"><text x="285" y="160" text-anchor="middle" font-size="13.5" font-weight="600" fill="#b07208">PICKRETOUR</text></a><text x="285" y="177" text-anchor="middle" font-size="11.5" fill="#5b6478">WH/PICKRET/… · output → stock</text><path d="M 780 100 C 780 255, 120 255, 120 104" stroke="#b03a3a" stroke-width="2.5" fill="none" marker-end="url(#rR)"/><a href="#s8a" class="lnk"><text x="450" y="240" text-anchor="middle" font-size="13.5" font-weight="600" fill="#b03a3a">KLANTRETOUR</text></a><text x="450" y="257" text-anchor="middle" font-size="11.5" fill="#5b6478">WH/KLNTRET/… · klant → stock, in het vaste vak</text><path d="M 760 100 C 760 140, 470 140, 470 104" stroke="#b03a3a" stroke-width="1.8" stroke-dasharray="6 5" fill="none" marker-end="url(#rR)"/><a href="#s9b" class="lnk"><text x="615" y="150" text-anchor="middle" font-size="11.5" font-weight="600" fill="#b03a3a">alleen bij 5.3.5 ›</text><text x="615" y="166" text-anchor="middle" font-size="11.5" fill="#b03a3a">bestemming met de hand op output</text></a></svg></figure>
+
+
+
+
+
+
+
+
+
+
+
+
+<table>
+  <tr><th>Retour van…</th><th>Nummer</th><th>Van → naar</th><th>Te vinden onder</th></tr>
+  <tr><td>een pickbon</td><td><code>WH/PICKRET/…</code></td><td>output → stock</td><td>Voorraad → Overzicht → <em>Pickretour</em></td></tr>
+  <tr><td>een leveringsbon</td><td><code>WH/KLNTRET/…</code></td><td>klant → stock</td><td>Voorraad → Overzicht → <em>Klantretour</em></td></tr>
+</table>
+<p>Een klantretour gaat rechtstreeks naar stock, niet via output. In stock legt Odoo het artikel in zijn vaste
+vak (bijvoorbeeld <code>WH/Stock/F 11</code>), net zoals bij een ontvangst van een leverancier.</p>
+<p>Een retourbon wordt aangemaakt met status Beschikbaar. Er beweegt pas iets wanneer iemand op
+<em>Bevestigen</em> klikt. Bevestig de retourbon dus pas wanneer de goederen fysiek terug in het rek liggen.</p>
+
+<h2 id="s4">4. Het retourvenster</h2>
+<p>Open een bon die op Gereed staat en klik op <em>Retour</em>. Er opent een venster met één regel per product.</p>
+<figure><img src="img/d1_02_retourvenster_1.jpg" alt=""><figcaption>Het retourvenster op WH/OUT/02260. Het aantal
+staat standaard op 0 en is hier op 1 gezet.</figcaption></figure>
+<ol>
+  <li><strong>Het aantal staat standaard op 0.</strong> Vul per regel in wat er terugkomt. Een deelretour mag,
+  en later kan er nog een tweede retour op dezelfde bon.</li>
+  <li><strong>Retour</strong> maakt de retourbon voor de ingevulde aantallen.</li>
+  <li><strong>Return All</strong> neemt alles terug, zonder aantallen in te vullen.</li>
+  <li><strong>Terugsturen voor omruiling</strong> neemt terug en zet meteen een nieuwe levering klaar (zie
+  <a href="#s6b">5.3.2</a>).</li>
+  <li>Bij een retour van een leveringsbon zakt het aantal "Geleverd" op het order <strong>altijd</strong> mee. Dat
+  is nodig om te kunnen crediteren.</li>
+</ol>
+
+<h2 id="scen">5. Scenario's</h2>
+
+<p>De scenario's volgen de <a href="#s2">gouden regel</a>: eerst waar de goederen nu zijn, dan wat er misliep.
+Het schema wijst het juiste geval aan; elk vakje is aanklikbaar. De voorbeelden zijn echte orders; waar geen
+voorbeeld staat, gaat het om een gewone aanpassing van een aantal op een bon die nog niet bevestigd is.</p>
+<!--scenarioboom-->
+<figure class="schema"><svg viewBox="0 0 960 800" role="img" aria-label="Scenario's per plaats van de goederen" font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif"><defs><marker id="s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5b6478"/></marker></defs><rect x="320" y="6" width="320" height="46" rx="8" fill="#875a7b"/><text x="480" y="35" text-anchor="middle" font-size="16" font-weight="600" fill="#ffffff">Waar zijn de goederen nu?</text><path d="M 480 52 L 480 72 M 160 72 L 800 72" stroke="#5b6478" stroke-width="2" fill="none"/><path d="M 160 72 L 160 92" stroke="#5b6478" stroke-width="2" fill="none" marker-end="url(#s1)"/><a href="#t1" class="vak"><rect x="15" y="98" width="290" height="56" rx="8" fill="#ffffff" stroke="#2f7d4f" stroke-width="1.5"/><text x="160" y="121" text-anchor="middle" font-size="15" font-weight="700" fill="#1d2433">5.1 Nog in stock</text><text x="160" y="142" text-anchor="middle" font-size="12" fill="#5b6478">pickbon niet bevestigd</text></a><a href="#s5v1" class="vak"><rect x="15" y="166" width="290" height="50" rx="8" fill="#ecf8f0" stroke="#2f7d4f" stroke-width="1"/><text x="29" y="187" text-anchor="start" font-size="12.5" font-weight="600" fill="#1d2433">5.1.1 Te veel gepickt ›</text><text x="29" y="205" text-anchor="start" font-size="11.5" fill="#5b6478">teveel terugleggen, aantal aanpassen</text></a><a href="#s5w1" class="vak"><rect x="15" y="224" width="290" height="50" rx="8" fill="#ecf8f0" stroke="#2f7d4f" stroke-width="1"/><text x="29" y="245" text-anchor="start" font-size="12.5" font-weight="600" fill="#1d2433">5.1.2 Te weinig gepickt ›</text><text x="29" y="263" text-anchor="start" font-size="11.5" fill="#5b6478">bevestigen; rest via backorder-pick*</text></a><a href="#s6n" class="vak"><rect x="15" y="282" width="290" height="50" rx="8" fill="#ecf8f0" stroke="#2f7d4f" stroke-width="1"/><text x="29" y="303" text-anchor="start" font-size="12.5" font-weight="600" fill="#1d2433">5.1.3 Verkeerd product ›</text><text x="29" y="321" text-anchor="start" font-size="11.5" fill="#5b6478">fout artikel op 0, juist picken</text></a><a href="#s7c" class="vak"><rect x="15" y="340" width="290" height="50" rx="8" fill="#ecf8f0" stroke="#2f7d4f" stroke-width="1"/><text x="29" y="361" text-anchor="start" font-size="12.5" font-weight="600" fill="#1d2433">5.1.4 Volledig order afgezegd ›</text><text x="29" y="379" text-anchor="start" font-size="11.5" fill="#5b6478">order annuleren</text></a><a href="#s7n" class="vak"><rect x="15" y="398" width="290" height="50" rx="8" fill="#ecf8f0" stroke="#2f7d4f" stroke-width="1"/><text x="29" y="419" text-anchor="start" font-size="12.5" font-weight="600" fill="#1d2433">5.1.5 Deel afgezegd ›</text><text x="29" y="437" text-anchor="start" font-size="11.5" fill="#5b6478">aantal op het order verlagen</text></a><path d="M 480 72 L 480 92" stroke="#5b6478" stroke-width="2" fill="none" marker-end="url(#s1)"/><a href="#t2" class="vak"><rect x="335" y="98" width="290" height="56" rx="8" fill="#ffffff" stroke="#b07208" stroke-width="1.5"/><text x="480" y="121" text-anchor="middle" font-size="15" font-weight="700" fill="#1d2433">5.2 In output</text><text x="480" y="142" text-anchor="middle" font-size="12" fill="#5b6478">pickbon bevestigd, levering niet</text></a><a href="#s5v2" class="vak"><rect x="335" y="166" width="290" height="50" rx="8" fill="#fff7e6" stroke="#b07208" stroke-width="1"/><text x="349" y="187" text-anchor="start" font-size="12.5" font-weight="600" fill="#1d2433">5.2.1 Te veel gepickt ›</text><text x="349" y="205" text-anchor="start" font-size="11.5" fill="#5b6478">pickretour teveel, levering nakijken</text></a><a href="#s5w2" class="vak"><rect x="335" y="224" width="290" height="50" rx="8" fill="#fff7e6" stroke="#b07208" stroke-width="1"/><text x="349" y="245" text-anchor="start" font-size="12.5" font-weight="600" fill="#1d2433">5.2.2 Te weinig gepickt ›</text><text x="349" y="263" text-anchor="start" font-size="11.5" fill="#5b6478">in rek: naar output; weg: pickretour*</text></a><a href="#s6a" class="vak"><rect x="335" y="282" width="290" height="50" rx="8" fill="#fff7e6" stroke="#b07208" stroke-width="1"/><text x="349" y="303" text-anchor="start" font-size="12.5" font-weight="600" fill="#1d2433">5.2.3 Verkeerd product ›</text><text x="349" y="321" text-anchor="start" font-size="11.5" fill="#5b6478">pickretour fout artikel, juist picken</text></a><a href="#s7a" class="vak"><rect x="335" y="340" width="290" height="50" rx="8" fill="#fff7e6" stroke="#b07208" stroke-width="1"/><text x="349" y="361" text-anchor="start" font-size="12.5" font-weight="600" fill="#1d2433">5.2.4 Volledig order afgezegd ›</text><text x="349" y="379" text-anchor="start" font-size="11.5" fill="#5b6478">order annuleren + pickretour</text></a><a href="#s7b" class="vak"><rect x="335" y="398" width="290" height="50" rx="8" fill="#fff7e6" stroke="#b07208" stroke-width="1"/><text x="349" y="419" text-anchor="start" font-size="12.5" font-weight="600" fill="#1d2433">5.2.5 Deel afgezegd ›</text><text x="349" y="437" text-anchor="start" font-size="11.5" fill="#5b6478">order verlagen, pickretour vanzelf</text></a><a href="#s7r" class="vak"><rect x="335" y="456" width="290" height="50" rx="8" fill="#fff7e6" stroke="#b07208" stroke-width="1"/><text x="349" y="477" text-anchor="start" font-size="12.5" font-weight="600" fill="#1d2433">5.2.6 Rest niet meer, deel nog niet binnen ›</text><text x="349" y="495" text-anchor="start" font-size="11.5" fill="#5b6478">bonnen annuleren + pickretour*</text></a><a href="#s9n" class="vak"><rect x="335" y="514" width="290" height="50" rx="8" fill="#fff7e6" stroke="#b07208" stroke-width="1"/><text x="349" y="535" text-anchor="start" font-size="12.5" font-weight="600" fill="#1d2433">5.2.7 Te veel gescand ›</text><text x="349" y="553" text-anchor="start" font-size="11.5" fill="#5b6478">aantal op de leveringsbon terugzetten</text></a><path d="M 800 72 L 800 92" stroke="#5b6478" stroke-width="2" fill="none" marker-end="url(#s1)"/><a href="#t3" class="vak"><rect x="655" y="98" width="290" height="56" rx="8" fill="#ffffff" stroke="#b03a3a" stroke-width="1.5"/><text x="800" y="121" text-anchor="middle" font-size="15" font-weight="700" fill="#1d2433">5.3 Bij de klant</text><text x="800" y="142" text-anchor="middle" font-size="12" fill="#5b6478">leveringsbon bevestigd</text></a><a href="#s8a" class="vak"><rect x="655" y="166" width="290" height="50" rx="8" fill="#fbeeee" stroke="#b03a3a" stroke-width="1"/><text x="669" y="187" text-anchor="start" font-size="12.5" font-weight="600" fill="#1d2433">5.3.1 Goederen in orde ›</text><text x="669" y="205" text-anchor="start" font-size="11.5" fill="#5b6478">klantretour, order verlagen*</text></a><a href="#s6b" class="vak"><rect x="655" y="224" width="290" height="50" rx="8" fill="#fbeeee" stroke="#b03a3a" stroke-width="1"/><text x="669" y="245" text-anchor="start" font-size="12.5" font-weight="600" fill="#1d2433">5.3.2 Verkeerd product ›</text><text x="669" y="263" text-anchor="start" font-size="11.5" fill="#5b6478">omruilen</text></a><a href="#s8b" class="vak"><rect x="655" y="282" width="290" height="50" rx="8" fill="#fbeeee" stroke="#b03a3a" stroke-width="1"/><text x="669" y="303" text-anchor="start" font-size="12.5" font-weight="600" fill="#1d2433">5.3.3 Defect, naar leverancier ›</text><text x="669" y="321" text-anchor="start" font-size="11.5" fill="#5b6478">nog te kiezen; tot dan afkeuren</text></a><a href="#s8c" class="vak"><rect x="655" y="340" width="290" height="50" rx="8" fill="#fbeeee" stroke="#b03a3a" stroke-width="1"/><text x="669" y="361" text-anchor="start" font-size="12.5" font-weight="600" fill="#1d2433">5.3.4 Defect, gaat weg ›</text><text x="669" y="379" text-anchor="start" font-size="11.5" fill="#5b6478">klantretour + afkeuren, order verlagen*</text></a><a href="#s9b" class="vak"><rect x="655" y="398" width="290" height="50" rx="8" fill="#fbeeee" stroke="#b03a3a" stroke-width="1"/><text x="669" y="419" text-anchor="start" font-size="12.5" font-weight="600" fill="#1d2433">5.3.5 Te veel gescand ›</text><text x="669" y="437" text-anchor="start" font-size="11.5" fill="#5b6478">klantretour naar output</text></a><path d="M 800 72 L 952 72 L 952 494 L 947 494" stroke="#5b6478" stroke-width="2" fill="none" marker-end="url(#s1)"/><a href="#t4" class="vak"><rect x="655" y="466" width="290" height="56" rx="8" fill="#ffffff" stroke="#b03a3a" stroke-width="1.5"/><text x="800" y="489" text-anchor="middle" font-size="15" font-weight="700" fill="#1d2433">5.4 Nog niet vertrokken</text><text x="800" y="510" text-anchor="middle" font-size="12" fill="#5b6478">leveringsbon bevestigd, pakket in huis</text></a><a href="#t4-1" class="vak"><rect x="655" y="534" width="290" height="50" rx="8" fill="#fbeeee" stroke="#b03a3a" stroke-width="1"/><text x="669" y="555" text-anchor="start" font-size="12.5" font-weight="600" fill="#1d2433">5.4.1 Klant zegt af ›</text><text x="669" y="573" text-anchor="start" font-size="11.5" fill="#5b6478">klantretour, meteen bevestigen, order verlagen*</text></a><a href="#t4-2" class="vak"><rect x="655" y="592" width="290" height="50" rx="8" fill="#fbeeee" stroke="#b03a3a" stroke-width="1"/><text x="669" y="613" text-anchor="start" font-size="12.5" font-weight="600" fill="#1d2433">5.4.2 Verkeerd of defect product ›</text><text x="669" y="631" text-anchor="start" font-size="11.5" fill="#5b6478">omruilen; defect: ook afkeuren</text></a><a href="#t4-3" class="vak"><rect x="655" y="650" width="290" height="50" rx="8" fill="#fbeeee" stroke="#b03a3a" stroke-width="1"/><text x="669" y="671" text-anchor="start" font-size="12.5" font-weight="600" fill="#1d2433">5.4.3 Te veel in het pakket ›</text><text x="669" y="689" text-anchor="start" font-size="11.5" fill="#5b6478">klantretour voor het teveel</text></a><a href="#t4-4" class="vak"><rect x="655" y="708" width="290" height="50" rx="8" fill="#fbeeee" stroke="#b03a3a" stroke-width="1"/><text x="669" y="729" text-anchor="start" font-size="12.5" font-weight="600" fill="#1d2433">5.4.4 Pakket vertrekt later ›</text><text x="669" y="747" text-anchor="start" font-size="11.5" fill="#5b6478">niets doen</text></a><text x="15" y="790" text-anchor="start" font-size="11.5" fill="#5b6478">* daarna het order afsluiten als de klant minder krijgt dan besteld</text></svg></figure>
+
+
+<div class="kader"><strong>Het order afsluiten.</strong> Odoo verlaagt het bestelde aantal op het order nooit zelf.
+Komt er na een correctie minder bij de klant dan besteld, dan blijft het order op bijvoorbeeld "besteld 2, geleverd
+1" staan, ook al staat de levering op volledig geleverd. Dat vertekent de verkoopcijfers, en de leveringsbon met
+variantenmatrix drukt het oude bestelde aantal af. Bij die gevallen staat daarom een laatste stap
+<strong>order afsluiten</strong>: het aantal op het order verlagen tot wat de klant echt krijgt. Dat maakt geen nieuwe
+bonnen aan. Welke gevallen het zijn, staat ook in de <a href="#s10">samenvattende tabel</a>.</div>
+
+<h3 id="t1">5.1 Pickbon nog niet bevestigd: goederen in stock</h3>
+
+<p>Er is nog niets verplaatst en de leveringsbon bestaat nog niet. Een fout herstel je door aantallen aan te
+passen of te annuleren. Een retour is nooit nodig.</p>
+
+<h4 id="s5v1">5.1.1 Te veel gepickt</h4>
+
+<p>Leg het teveel terug in het rek, zet de kolom <em>Aantal</em> op de pickbon op het gevraagde aantal en klik op
+<em>Bevestigen</em>.</p>
+
+<h4 id="s5w1">5.1.2 Te weinig gepickt</h4>
+
+<p>Vul het aantal in dat er echt is en bevestig.</p>
+<ol>
+  <li><strong>Babimex:</strong> Odoo vraagt niets en maakt zelf een backorder voor de rest. Voorbeeld S03136
+  (Dreambaby): 8 van 10 gepickt, de backorder WH/PICK/02547 staat klaar voor de 2 andere.</li>
+  <li><strong>Vasa International:</strong> Odoo vraagt "Backorder maken?". Kies <em>Backorder maken</em> als de rest
+  later volgt, en <em>Geen backorder</em> als de klant de rest niet meer krijgt.</li>
+</ol>
+<figure><img src="img/a3_02_na_validatie.jpg" alt=""><figcaption>WH/PICK/02308 met 8 bevestigd. Onderaan staat de
+melding van de backorder WH/PICK/02547.</figcaption></figure>
+<p>De leveringsbon wordt alleen voor de 8 gepickte stuks aangemaakt. De backorder krijgt na zijn eigen pick ook een
+eigen leveringsbon.</p>
+<p><strong>Order afsluiten:</strong> krijgt de klant de rest niet meer, annuleer dan bij Babimex de
+backorder-pickbon (bij Vasa: <em>Geen backorder</em>) en verlaag het aantal op het order tot wat er geleverd wordt.</p>
+
+<h4 id="s6n">5.1.3 Verkeerd product</h4>
+
+<p>Zet op de pickbon het aantal van het foute artikel op 0 (of verwijder de regel als die er bij het scannen bijkwam),
+leg het terug in het rek en pick het juiste artikel. Daarna <em>Bevestigen</em>.</p>
+
+<h4 id="s7c">5.1.4 Volledig order afgezegd</h4>
+
+<p>Annuleer het order. Er bestaat alleen een pickbon, en die wordt mee geannuleerd. Voorbeeld S03059 (Le Temps De Rêver): WH/PICK/02273 staat daarna op Geannuleerd.</p>
+<figure><img src="img/c2_02_annuleren_venster.jpg" alt=""><figcaption>Bij het annuleren stelt Odoo een mail aan de
+klant voor. <em>Verzenden en annuleren</em> stuurt die mail, <em>Annuleren</em> annuleert zonder mail.</figcaption></figure>
+
+<h4 id="s7n">5.1.5 Een deel van het order afgezegd</h4>
+
+<p>Verlaag het aantal op het order en sla op. Odoo verlaagt het aantal op de pickbon vanzelf mee. Nagespeeld met S03136 (Dreambaby): order van 10 naar 9, de openstaande pickbon zakte van 2 naar 1.</p>
+<p>Uitzondering: bij Vasa-orders die al liepen vóór de overschakeling naar 2 stappen eerst de pickbon aanpassen of
+annuleren, dan het order (<a href="#s7r">5.2.6</a>).</p>
+
+<h3 id="t2">5.2 Pickbon bevestigd, leveringsbon nog niet: goederen in output</h3>
+
+<p>Alleen een retour op de pickbon brengt goederen terug van output naar stock. Die gaat altijd zo:</p>
+<ol>
+  <li>Open de pickbon (Gereed) → <em>Retour</em> → per artikel het aantal invullen dat terug moet, de andere regels
+  op 0 laten → <em>Retour</em>.</li>
+  <li>Er ontstaat een pickretour <code>WH/PICKRET/…</code> (output → stock). Bevestig die wanneer de stuks terug in
+  het rek liggen.</li>
+</ol>
+<p>Daarna <strong>de leveringsbon nakijken</strong>, behalve wanneer het order geannuleerd of verlaagd werd
+(<a href="#s7a">5.2.4</a>, <a href="#s7b">5.2.5</a>), want dan past Odoo de leveringsbon zelf aan:</p>
+<ol>
+  <li><strong>Controleer beschikbaarheid.</strong> Na een pickretour is op de leveringsbon niets meer gereserveerd.
+  Met deze knop reserveert hij opnieuw, en alleen wat er echt in output ligt.</li>
+  <li><strong>Bevestigen, en de backorder annuleren.</strong> De leveringsbon vraagt nog wat er oorspronkelijk gepickt
+  was. Bij Babimex maakt Odoo voor het verschil vanzelf een backorder-leveringsbon: annuleer die. Bij Vasa kies
+  <em>Geen backorder</em>.</li>
+</ol>
+
+<h4 id="s5v2">5.2.1 Te veel gepickt</h4>
+
+<p class="bron">Wordt er met de barcode-app gepickt, dan voorkomt de eigen aanpassing uit
+<a href="#s9b">5.3.5</a> dit geval zodra ze op productie staat.</p>
+<p>Voorbeeld S02914 (Meubelen De Coninck): 1 verzorgingstafel 00214-84 besteld, 2 gepickt op WH/PICK/02114.</p>
+<figure><img src="img/a2_01_pick_2_ipv_1.jpg" alt=""><figcaption>Gevraagd 1, maar 2 ingevuld en bevestigd.</figcaption></figure>
+<figure><img src="img/a2_03_levering_gevraagd_2.jpg" alt=""><figcaption>De leveringsbon WH/OUT/02261 vraagt nu
+óók 2. Zonder correctie vertrekken er 2 en worden er 2 gefactureerd. "Gevraagd" is op de leveringsbon niet aan te
+passen.</figcaption></figure>
+<p><strong>Correctie in drie stappen:</strong></p>
+<figure class="schema"><svg viewBox="0 0 900 150" role="img" aria-label="Te veel gepickt: correctie in stappen" font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif"><defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5b6478"/></marker></defs><rect x="1.0" y="1" width="200.5" height="148" rx="8" fill="#ffffff" stroke="#b03a3a" stroke-width="1.5"/><circle cx="24.0" cy="26" r="13" fill="#b03a3a"/><text x="24.0" y="31" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">1</text><text x="46.0" y="31" text-anchor="start" font-size="13.5" font-weight="600" fill="#1d2433">Fout</text><text x="101.25" y="66" text-anchor="middle" font-size="12.5" fill="#1d2433">Gevraagd 1,</text><text x="101.25" y="85" text-anchor="middle" font-size="12.5" fill="#5b6478">2 gepickt</text><text x="101.25" y="104" text-anchor="middle" font-size="12.5" fill="#5b6478">WH/PICK/02114</text><line x1="205.5" y1="75.0" x2="228.5" y2="75.0" stroke="#5b6478" stroke-width="2" marker-end="url(#a2)"/><rect x="233.5" y="1" width="200.5" height="148" rx="8" fill="#ffffff" stroke="#b03a3a" stroke-width="1.5"/><circle cx="256.5" cy="26" r="13" fill="#b03a3a"/><text x="256.5" y="31" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">2</text><text x="278.5" y="31" text-anchor="start" font-size="13.5" font-weight="600" fill="#1d2433">Gevolg</text><text x="333.75" y="66" text-anchor="middle" font-size="12.5" fill="#1d2433">Leveringsbon</text><text x="333.75" y="85" text-anchor="middle" font-size="12.5" fill="#5b6478">vraagt 2</text><text x="333.75" y="104" text-anchor="middle" font-size="12.5" fill="#5b6478">WH/OUT/02261</text><line x1="438.0" y1="75.0" x2="461.0" y2="75.0" stroke="#5b6478" stroke-width="2" marker-end="url(#a2)"/><rect x="466.0" y="1" width="200.5" height="148" rx="8" fill="#ffffff" stroke="#b07208" stroke-width="1.5"/><circle cx="489.0" cy="26" r="13" fill="#b07208"/><text x="489.0" y="31" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">3</text><text x="511.0" y="31" text-anchor="start" font-size="13.5" font-weight="600" fill="#1d2433">Pickretour</text><text x="566.25" y="66" text-anchor="middle" font-size="12.5" fill="#1d2433">1 stuk</text><text x="566.25" y="85" text-anchor="middle" font-size="12.5" fill="#5b6478">output → stock</text><text x="566.25" y="104" text-anchor="middle" font-size="12.5" fill="#5b6478">WH/PICKRET/00007</text><line x1="670.5" y1="75.0" x2="693.5" y2="75.0" stroke="#5b6478" stroke-width="2" marker-end="url(#a2)"/><rect x="698.5" y="1" width="200.5" height="148" rx="8" fill="#ffffff" stroke="#2f7d4f" stroke-width="1.5"/><circle cx="721.5" cy="26" r="13" fill="#2f7d4f"/><text x="721.5" y="31" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">4</text><text x="743.5" y="31" text-anchor="start" font-size="13.5" font-weight="600" fill="#1d2433">Leveringsbon</text><text x="798.75" y="66" text-anchor="middle" font-size="12.5" fill="#1d2433">Controleer beschikb.,</text><text x="798.75" y="85" text-anchor="middle" font-size="12.5" fill="#5b6478">bevestigen met 1,</text><text x="798.75" y="104" text-anchor="middle" font-size="12.5" fill="#5b6478">backorder annuleren</text></svg></figure>
+
+
+
+
+
+
+
+
+
+
+
+
+<ol>
+  <li><strong>Retour op de pickbon, alleen voor het teveel.</strong> Open WH/PICK/02114 → <em>Retour</em>
+  → bij de verzorgingstafel 1 invullen → <em>Retour</em>. Er ontstaat WH/PICKRET/00007 (output → stock).
+  Bevestig die wanneer het stuk terug in het rek ligt.</li>
+</ol>
+<figure><img src="img/a2_06_retourvenster_pick.jpg" alt=""><figcaption>Het retourvenster op de pickbon: alleen
+de regel van het teveel invullen.</figcaption></figure>
+<figure><img src="img/a2_07_pickretour.jpg" alt=""><figcaption>WH/PICKRET/00007: van WH/Output naar WH/Stock.</figcaption></figure>
+<ol start="2">
+  <li><strong>Op de leveringsbon: Controleer beschikbaarheid.</strong> Hij reserveert weer wat er in output ligt: 1 van de 2.</li>
+</ol>
+<figure><img src="img/a2_11_levering_na_controle.jpg" alt=""><figcaption>Gevraagd 2, aantal 1: dat klopt met wat
+er fysiek klaarstaat.</figcaption></figure>
+<ol start="3">
+  <li><strong>Bevestigen, en de backorder annuleren.</strong> Bij Babimex is dat hier WH/OUT/02262.</li>
+</ol>
+<figure><img src="img/a2_13_backorder.jpg" alt=""><figcaption>De overbodige backorder WH/OUT/02262. Annuleren.</figcaption></figure>
+<p>Resultaat: op S02914 staat 1 geleverd en 1 te factureren.</p>
+
+<h4 id="s5w2">5.2.2 Te weinig gepickt</h4>
+<p>De pickbon is bevestigd voor meer dan er echt in output ligt. Odoo denkt dat alles klaarstaat. Dat gebeurt vooral
+bij een pickbon die zonder scannen bevestigd werd.</p>
+<p>Voorbeeld S03222 (Helan Zorgwinkel): 7 opstapjes 04026-10 op WH/PICK/02444, bevestigd voor 7, maar er liggen er
+maar 6 in output.</p>
+<figure><img src="img/a4_01b_pick_gereed.jpg" alt=""><figcaption>WH/PICK/02444 bevestigd voor 7. De leveringsbon WH/OUT/02293 vraagt daardoor ook 7.</figcaption></figure>
+<ol>
+  <li><strong>Ligt het stuk nog in het rek?</strong> Breng het alsnog naar output. Dan klopt Odoo weer en hoeft er
+  niets geboekt te worden.</li>
+  <li><strong>Is het stuk er niet?</strong>
+    <ol type="a">
+      <li><strong>Retour op de pickbon</strong> voor het ontbrekende aantal, en meteen bevestigen: er moet fysiek
+      niets verplaatst worden. Hier WH/PICKRET/00017 voor 1 opstapje.</li>
+    </ol>
+  </li>
+</ol>
+<figure><img src="img/a4_03_retourvenster.jpg" alt=""><figcaption>Het retourvenster op WH/PICK/02444: 1 invullen.</figcaption></figure>
+<ol style="list-style:none;padding-left:2.6rem">
+  <li>b. <strong>De leveringsbon nakijken</strong> zoals hierboven: <em>Controleer beschikbaarheid</em> geeft 6 van
+  de 7, daarna bevestigen.</li>
+</ol>
+<figure><img src="img/a4_06_levering_na_controle.jpg" alt=""><figcaption>WH/OUT/02293 na <em>Controleer beschikbaarheid</em>: gevraagd 7, aantal 6.</figcaption></figure>
+<ol style="list-style:none;padding-left:2.6rem">
+  <li>c. <strong>De backorder annuleren.</strong> Bij Babimex maakt Odoo voor het ontbrekende stuk een
+  backorder-leveringsbon, hier WH/OUT/02294. Die krijgt nooit een pickbon en blijft anders altijd wachten.
+  <em>Annuleren</em> en de vraag "Weet je zeker…" met <em>Ok</em> bevestigen.</li>
+</ol>
+<figure><img src="img/a4_08_backorder.jpg" alt=""><figcaption>WH/OUT/02294: 1 opstapje, In afwachting. Annuleren.</figcaption></figure>
+<ol style="list-style:none;padding-left:2.6rem">
+  <li>d. <strong>Order afsluiten:</strong> krijgt de klant de rest niet meer, verlaag dan het aantal op het order
+  tot wat er geleverd is. Hier van 13 naar 12 (6 waren al eerder geleverd). Lager dan het geleverde aantal weigert
+  Odoo.</li>
+</ol>
+<figure><img src="img/a4_12_order_afgesloten.jpg" alt=""><figcaption>S03222: opstapje 04026-10 besteld 12, geleverd 12.</figcaption></figure>
+<ol style="list-style:none;padding-left:2.6rem">
+  <li>e. Moet de klant de rest later nog krijgen? Dan in plaats van d: <strong>verlaag op het order het
+  aantal</strong> met wat ontbreekt, sla op, en zet het aantal terug. Odoo maakt dan een nieuwe pickbon voor de
+  rest.</li>
+  <li>f. Is het stuk echt kwijt, <strong>corrigeer dan de voorraad</strong> met een telling. Door de pickretour
+  staat het in Odoo weer in stock.</li>
+</ol>
+
+<h4 id="s6a">5.2.3 Verkeerd product</h4>
+<p>Voorbeeld S03186 (The Little Ones): besteld is het hekje Olaf Wide zwart 04790-08, gepickt werd het hekje Ebba
+zwart 04735-08. Na het bevestigen staat op de pickbon WH/PICK/02368 alleen het foute hekje. Het juiste staat op een
+backorder-pickbon, WH/PICK/02572, en de leveringsbon WH/OUT/02291 vraagt het foute hekje.</p>
+<figure><img src="img/b1_01_pick_fout_artikel.jpg" alt=""><figcaption>WH/PICK/02368: het foute hekje 04735-08 gepickt (gevraagd 0, aantal 1).</figcaption></figure>
+<figure><img src="img/b1_02_levering_fout_artikel.jpg" alt=""><figcaption>WH/OUT/02291 vraagt het foute hekje.</figcaption></figure>
+<ol>
+  <li><strong>Retour op de pickbon, alleen voor het foute artikel.</strong> Hier WH/PICKRET/00016. Bevestigen
+  wanneer het foute hekje terug in het rek ligt.</li>
+</ol>
+<figure><img src="img/b1_03_retourvenster.jpg" alt=""><figcaption>Het retourvenster op WH/PICK/02368 met het foute hekje.</figcaption></figure>
+<ol start="2">
+  <li><strong>Het juiste artikel picken</strong> op de backorder-pickbon WH/PICK/02572. Bij Vasa vraagt Odoo bij het
+  bevestigen van de eerste pickbon of er een backorder moet komen: kies dan <em>Backorder maken</em>. Het juiste
+  artikel komt na de pick op dezelfde leveringsbon.</li>
+</ol>
+<figure><img src="img/b1_05_backorder_pick.jpg" alt=""><figcaption>WH/PICK/02572 met het juiste hekje 04790-08, backorder van WH/PICK/02368.</figcaption></figure>
+<ol start="3">
+  <li><strong>De leveringsbon nakijken</strong> zoals hierboven. De regel van het foute hekje blijft erop staan met
+  aantal 0. Bevestigen.</li>
+</ol>
+<figure><img src="img/b1_06_levering_juist_en_fout.jpg" alt=""><figcaption>WH/OUT/02291 na <em>Controleer beschikbaarheid</em>: het foute hekje met 0, het juiste met 1.</figcaption></figure>
+<ol start="4">
+  <li><strong>De backorder annuleren.</strong> Bij Babimex maakt Odoo voor het foute hekje een
+  backorder-leveringsbon, hier WH/OUT/02292. Dat hekje is nooit besteld: <em>Annuleren</em> en met <em>Ok</em>
+  bevestigen. Bij Vasa kies <em>Geen backorder</em>.</li>
+</ol>
+<figure><img src="img/b1_08_backorder_fout.jpg" alt=""><figcaption>WH/OUT/02292: backorder voor het foute hekje. Annuleren.</figcaption></figure>
+<p>Resultaat: op S03186 staat het juiste hekje als geleverd (1 van 1). Het order hoeft niet aangepast te worden.</p>
+
+<h4 id="s7a">5.2.4 Volledig order afgezegd</h4>
+
+<p>Voorbeeld S01175 (Jef &amp; Jeanne): de pick is bevestigd, de klant zegt af.</p>
+<ol>
+  <li><strong>Het order annuleren</strong> (knop <em>Annuleren</em> op het order). Odoo annuleert dan zelf de
+  leveringsbon: aan de leveringsbon hoeft niets gedaan te worden.</li>
+</ol>
+<figure><img src="img/c1_02_order_geannuleerd.jpg" alt=""><figcaption>S01175 geannuleerd.</figcaption></figure>
+<figure><img src="img/c1_05_levering_geannuleerd.jpg" alt=""><figcaption>De bonnen van S01175 na stap 1 en 2.
+1: de leveringsbon WH/OUT/02265. 2: op <em>Geannuleerd</em> gezet door het annuleren van het order.</figcaption></figure>
+<ol start="2">
+  <li><strong>De pickbon blijft op Gereed</strong>, en de goederen staan nog in output. Open de pickbon →
+  <em>Retour</em> → <em>Return All</em>. Er ontstaat WH/PICKRET/00008. Bevestigen wanneer alles terug in het rek
+  ligt.</li>
+</ol>
+<figure><img src="img/c1_03_pick_blijft_gereed.jpg" alt=""><figcaption>WH/PICK/00501 staat nog op Gereed na het
+annuleren van het order.</figcaption></figure>
+<figure><img src="img/c1_04_pickretour.jpg" alt=""><figcaption>WH/PICKRET/00008: van WH/Output terug naar WH/Stock.</figcaption></figure>
+<div class="kader"><strong>Stap 2 niet vergeten.</strong> Zonder de pickretour blijven de stuks in output staan.
+Ze tellen mee als voorraad, maar geen enkel ander order kan ze nemen.</div>
+<div class="kader"><strong>Eerst de pickretour gemaakt?</strong> Dan gaat de leveringsbon van <em>Beschikbaar</em>
+naar <em>In afwachting</em>, en niet naar <em>Geannuleerd</em>: een pickretour annuleert de leveringsbon niet. De
+leveringsbon met de hand annuleren is niet nodig. Het annuleren van het order (stap 1) annuleert elke bon van het
+order die nog niet op <em>Gereed</em> staat, in welke volgorde er ook gewerkt wordt.</div>
+<div class="kader"><strong>Pickbon of leveringsbon in een batch?</strong> Dezelfde stappen, altijd op de bon zelf en
+nooit op de batch.
+<ol>
+  <li><strong>Order annuleren:</strong> de leveringsbon wordt geannuleerd en uit de batch gehaald. De andere bonnen
+  in de batch, bijvoorbeeld van een ander order van dezelfde klant, blijven erin en lopen gewoon verder. Zat de
+  leveringsbon alleen in de batch, dan gaat de batch zelf ook op <em>Geannuleerd</em>, zoals BATCH/02114 bij
+  S01175.</li>
+  <li><strong>Pickretour:</strong> een batch heeft geen knop <em>Retour</em>. Open de batch, open daarin de pickbon
+  van dit order → <em>Retour</em> → <em>Return All</em>. Alleen de regels van die pickbon komen terug, niet die van
+  de andere bonnen in de batch.</li>
+  <li><strong>De pickretour komt niet in een batch.</strong> Ze staat apart onder de tegel <em>Pickretour</em> in
+  het <em>Voorraadoverzicht</em>.</li>
+</ol>
+Is de batch met de pickbon nog niet bevestigd, dan is het geval <a href="#s7c">5.1.4</a>: het order annuleren
+volstaat, en de pickbon gaat vanzelf uit de batch.</div>
+
+<h4 id="s7b">5.2.5 Een deel van het order afgezegd</h4>
+
+<p>Voorbeeld S02633 (Boutique La Marionnette): het verlengstuk 04476-01 is al gepickt (WH/PICK/01876) en de klant
+wil het niet meer.</p>
+<p>Zet het aantal van die regel <strong>op het order</strong> op 0 en sla op. Odoo doet dan zelf twee dingen: de
+leveringsbon voor die regel wordt geannuleerd, en er komt een pickretour <strong>WH/PICKRET/00009</strong> klaar te
+staan (output → stock). Bevestig die wanneer het stuk terug in het rek ligt.</p>
+<figure><img src="img/c1b_03_order_opgeslagen.jpg" alt=""><figcaption>S02633 met het verlengstuk op 0. De pickretour
+staat bij de bonnen van het order (<em>Levering</em> telt 4).</figcaption></figure>
+<p>Hetzelfde geldt als het aantal maar verlaagd wordt, bijvoorbeeld van 6 naar 4: dan komen er 2 terug.</p>
+<p>Uitzondering: bij Vasa-orders die al liepen vóór de overschakeling naar 2 stappen eerst de bonnen annuleren,
+dan het order (<a href="#s7r">5.2.6</a>).</p>
+
+<h4 id="s7r">5.2.6 Klant wil de rest niet meer: deel in output, deel nog niet binnen</h4>
+
+<p>Voorbeeld S01947 (Maison Massez, Vasa). Eén stuk is gepickt en ligt in het bakje: VAS/PICK/00037 staat op
+<em>Gereed</em> en de briefjes zijn gedrukt. Vijftien stuks zijn nog niet binnen: de backorder VAS/PICK/00038 staat
+<em>In afwachting</em>. De leveringsbon VAS/OUT/00262 staat klaar voor het stuk in het bakje.</p>
+<figure><img src="img/c7_01_bonnen.jpg" alt=""><figcaption>De bonnen van S01947 vóór de correctie. De geannuleerde
+VAS/OUT/00087 is de leveringsbon van vóór de overschakeling naar 2 stappen.</figcaption></figure>
+<p>Alleen de backorder annuleren volstaat niet: de leveringsbon blijft klaarstaan, dus het bakje vertrekt alsnog.
+En wat in output ligt, gaat bij geen enkele annulering vanzelf terug naar stock. Factureren en een klantretour
+maken is ook niet nodig: de goederen zijn nooit bij de klant geweest.</p>
+
+<p><strong>Nog niets geleverd van dit order:</strong></p>
+<ol>
+  <li><strong>Het order annuleren.</strong> De backorder-pickbon en de leveringsbon worden mee geannuleerd. Heeft de
+  klant geen e-mailadres, dan opent Odoo eerst de klantenfiche: <em>Negeren</em>, en daarna <em>Annuleren</em>
+  (zonder mail) of <em>Verzenden en annuleren</em>.</li>
+</ol>
+<figure><img src="img/c7_06_annuleren_venster.jpg" alt=""><figcaption>Annuleren bij een klant zonder e-mailadres:
+eerst de klantenfiche wegklikken met Negeren.</figcaption></figure>
+<ol start="2">
+  <li><strong>Pickretour op de bevestigde pickbon:</strong> VAS/PICK/00037 → <em>Retour</em> → <em>Return All</em>.
+  Bevestigen wanneer het bakje terug in het rek ligt, zoals in <a href="#s7a">5.2.4</a>.</li>
+</ol>
+<figure><img src="img/c7_08_bonnen_geannuleerd.jpg" alt=""><figcaption>Na de correctie: de backorder-pickbon en
+de leveringsbon zijn geannuleerd, VAS/PICKRET/00014 bracht het stuk terug naar VAS/Voorraad.</figcaption></figure>
+
+<p><strong>Al een deel geleverd:</strong> dan het order niet annuleren, want het geleverde deel moet nog gefactureerd worden. In deze volgorde:</p>
+<ol>
+  <li>De backorder-pickbon annuleren, en ook de leveringsbon als het bakje niet meer mag vertrekken.</li>
+  <li>Pickretour op de bevestigde pickbon, zoals hierboven.</li>
+  <li>Pas daarna het order afsluiten: de aantallen verlagen tot wat geleverd is.</li>
+</ol>
+<div class="kader"><strong>Waarom die volgorde?</strong> Bij de Vasa-orders die al liepen toen Vasa begin augustus
+naar 2 stappen overging, gaat het verlagen van het aantal op het order mis zolang er nog een open pickbon is. Odoo
+maakt dan een klantretour voor stuks die nooit vertrokken zijn: nagespeeld met S01947, waar een regel op 0 zetten
+een VAS/KLNTRET- en een VAS/PICKRET-bon opleverde in plaats van de backorder-pickbon te verlagen. Zijn de bonnen
+eerst geannuleerd, dan verlaagt Odoo het order zonder nieuwe bonnen. Bij orders die na de overschakeling gemaakt
+zijn, gaat het verlagen wel goed (<a href="#s7n">5.1.5</a>, <a href="#s7b">5.2.5</a>).</div>
+
+<h4 id="s9n">5.2.7 Te veel gescand op de leveringsbon</h4>
+
+<p>Zet het aantal op de leveringsbon terug op het gevraagde aantal, leg het stuk terug bij de juiste doos en
+bevestig.</p>
+
+<h3 id="t3">5.3 Leveringsbon bevestigd: goederen bij de klant</h3>
+
+<p>Alleen een retour op de leveringsbon draait een levering terug. Die gaat altijd zo:</p>
+<ol>
+  <li>Open de leveringsbon (Gereed) → <em>Retour</em> → het aantal invullen → <em>Retour</em>.</li>
+  <li>Er ontstaat een klantretour <code>WH/KLNTRET/…</code> (klant → stock). Bevestig die wanneer het pakket binnen
+  is. "Geleverd" op het order zakt mee.</li>
+  <li><strong>Order afsluiten</strong> (niet bij omruilen of te veel gescand): verlaag het aantal op het order met
+  wat er terugkwam. Was er al gefactureerd, dan maakt <em>Factuur maken</em> op het order een creditnota voor het
+  teruggestuurde.</li>
+</ol>
+<p id="t3-batch"><strong>Leveringsbon in een batch?</strong> Een batch heeft geen knop <em>Retour</em>: open de batch,
+open daarin de leveringsbon van dit order en maak daar de retour. De klantretour komt niet in een batch, en de andere
+bonnen in de batch blijven zoals ze zijn. Nagespeeld met WH/OUT/02238 (S03266) uit BATCH/01918: de klantretour
+WH/KLNTRET/00017 bleef buiten de batch.</p>
+
+<h4 id="s8a">5.3.1 Goederen in orde</h4>
+
+<p>Voorbeeld S03234 (Hip Hoi): 2 puzzeltegels geleverd met WH/OUT/02260, 1 komt terug.</p>
+<p>Retour voor 1 stuk: er ontstaat de klantretour WH/KLNTRET/00005.</p>
+<figure><img src="img/d1_03_klantretour.jpg" alt=""><figcaption>De klantretour WH/KLNTRET/00005, bevestigd.</figcaption></figure>
+<figure><img src="img/d1_05_order_geleverd.jpg" alt=""><figcaption>Op S03234 zakt "Geleverd" van 2 naar 1. De
+creditnota volgt via <em>Factuur maken</em>.</figcaption></figure>
+<p>Zegt een klant af nadat de levering vertrokken is, dan gaat het net zo.</p>
+
+<h4 id="s6b">5.3.2 Verkeerd product: omruilen</h4>
+
+<p>Voorbeeld S03204 (Dreambaby): de muurplaatjes 500182 komen terug en de klant krijgt een nieuw exemplaar.</p>
+<ol>
+  <li>Open de leveringsbon → <em>Retour</em> → het aantal invullen.</li>
+  <li>Klik op <strong>Terugsturen voor omruiling</strong> in plaats van op Retour.</li>
+</ol>
+<figure><img src="img/b2_02_retourvenster_omruiling.jpg" alt=""><figcaption>Het retourvenster op WH/OUT/02264:
+1 stuk 500182, knop <em>Terugsturen voor omruiling</em>.</figcaption></figure>
+<p>Odoo maakt twee bonnen:</p>
+<ol start="3">
+  <li>een <strong>klantretour</strong> WH/KLNTRET/00007 (klant → stock): bevestigen wanneer het pakket terug is, en</li>
+  <li>een gewone nieuwe <strong>pickbon</strong> WH/PICK/02548 (stock → output). Daarna volgt de leveringsbon zoals
+  altijd.</li>
+</ol>
+<figure><img src="img/b2_03_na_omruiling.jpg" alt=""><figcaption>De klantretour WH/KLNTRET/00007. De vervangende
+pickbon staat bij de bonnen van het order.</figcaption></figure>
+<p>Op het order zakt "Geleverd" bij het bevestigen van de klantretour naar 0, en na de vervangende levering (hier WH/OUT/02269) staat het weer op 1. Er is geen creditnota nodig, en het order hoeft niet aangepast te worden.</p>
+
+<h4 id="s8b">5.3.3 Defect, terug naar de leverancier</h4>
+
+<p>Een aparte plek voor defecte stuks die terug moeten naar de leverancier, is op productie nog niet ingericht. De keuze hoe
+die stuks apart gehouden worden, moet nog gemaakt worden. Tot dan werkt <a href="#s8c">5.3.4</a> voor zulke stuks.</p>
+
+<h4 id="s8c">5.3.4 Defect, gaat nergens meer heen</h4>
+
+<ol>
+  <li>Eerst de klantretour zoals hierboven, met het order afsluiten en de creditnota. Krijgt de klant een
+  nieuw exemplaar, gebruik dan <em>Terugsturen voor omruiling</em> (<a href="#s6b">5.3.2</a>); dan blijft het order
+  zoals het is.</li>
+  <li>Daarna op de bevestigde klantretour: <em>Acties</em> (het tandwiel naast het nummer) → <em>Afkeuren</em>.</li>
+  <li>In het venster het product kiezen, en als <strong>bronlocatie het vak waar het stuk ligt</strong>, bijvoorbeeld
+  <code>WH/Stock/F 11</code>. Daarna <em>Producten afkeuren</em>.</li>
+</ol>
+<figure><img src="img/d3_01_actiemenu.jpg" alt=""><figcaption>Het menu Acties op WH/KLNTRET/00006 met <em>Afkeuren</em>.</figcaption></figure>
+<figure><img src="img/d3_02_afkeuren_venster.jpg" alt=""><figcaption>Het afkeurvenster. Bronlocatie staat standaard
+op WH/Stock.</figcaption></figure>
+<figure><img src="img/d3_04_na_afkeuren.jpg" alt=""><figcaption>Met bronlocatie WH/Stock meldt Odoo "onvoldoende
+aantal": het stuk ligt in het vak WH/Stock/F 11. Niet bevestigen, maar het vak als bronlocatie kiezen.</figcaption></figure>
+<p>Meteen afkeuren zonder retour laat het order op "geleverd" staan, en dan klopt de creditnota niet.</p>
+
+<h4 id="s9b">5.3.5 Te veel gescand op de leveringsbon</h4>
+
+<p>Liggen er in output stuks van hetzelfde artikel voor verschillende klanten, dan kan een levering er per vergissing
+één te veel meenemen. Odoo houdt dat niet tegen. Zo gebeurde het in augustus bij Vasa met VAS/OUT/00270 (Textilhaus
+Kaulmann), die het stuk van Aphrodite meenam.</p>
+<p>Nagespeeld met de reistafel 03997-02 voor Club Coucoun (S02769, 5 stuks) en Hip Hoi (S02872, 4 stuks):</p>
+<figure><img src="img/e_01_levering_6_ipv_5.jpg" alt=""><figcaption>WH/OUT/02267 van Club Coucoun: gevraagd 5,
+6 bevestigd.</figcaption></figure>
+<figure><img src="img/e_03_andere_levering_wacht.jpg" alt=""><figcaption>De levering van Hip Hoi WH/OUT/02268
+vindt nog maar 3 van de 4 in output, terwijl het vierde stuk fysiek wel in haar doos ligt.</figcaption></figure>
+<p><strong>Correctie:</strong></p>
+<figure class="schema"><svg viewBox="0 0 900 150" role="img" aria-label="Te veel gescand: correctie met een klantretour naar output" font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif"><defs><marker id="e1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5b6478"/></marker></defs><rect x="1.0" y="1" width="200.5" height="148" rx="8" fill="#ffffff" stroke="#b03a3a" stroke-width="1.5"/><circle cx="24.0" cy="26" r="13" fill="#b03a3a"/><text x="24.0" y="31" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">1</text><text x="46.0" y="31" text-anchor="start" font-size="13.5" font-weight="600" fill="#1d2433">Fout</text><text x="101.25" y="66" text-anchor="middle" font-size="12.5" fill="#1d2433">Club Coucoun:</text><text x="101.25" y="85" text-anchor="middle" font-size="12.5" fill="#5b6478">6 i.p.v. 5 bevestigd</text><text x="101.25" y="104" text-anchor="middle" font-size="12.5" fill="#5b6478">WH/OUT/02267</text><line x1="205.5" y1="75.0" x2="228.5" y2="75.0" stroke="#5b6478" stroke-width="2" marker-end="url(#e1)"/><rect x="233.5" y="1" width="200.5" height="148" rx="8" fill="#ffffff" stroke="#b03a3a" stroke-width="1.5"/><circle cx="256.5" cy="26" r="13" fill="#b03a3a"/><text x="256.5" y="31" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">2</text><text x="278.5" y="31" text-anchor="start" font-size="13.5" font-weight="600" fill="#1d2433">Gevolg</text><text x="333.75" y="66" text-anchor="middle" font-size="12.5" fill="#1d2433">Hip Hoi vindt</text><text x="333.75" y="85" text-anchor="middle" font-size="12.5" fill="#5b6478">3 van 4 in output</text><text x="333.75" y="104" text-anchor="middle" font-size="12.5" fill="#5b6478">WH/OUT/02268</text><line x1="438.0" y1="75.0" x2="461.0" y2="75.0" stroke="#5b6478" stroke-width="2" marker-end="url(#e1)"/><rect x="466.0" y="1" width="200.5" height="148" rx="8" fill="#ffffff" stroke="#b07208" stroke-width="1.5"/><circle cx="489.0" cy="26" r="13" fill="#b07208"/><text x="489.0" y="31" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">3</text><text x="511.0" y="31" text-anchor="start" font-size="13.5" font-weight="600" fill="#1d2433">Klantretour</text><text x="566.25" y="66" text-anchor="middle" font-size="12.5" fill="#1d2433">1 stuk, bestemming</text><text x="566.25" y="85" text-anchor="middle" font-size="12.5" fill="#5b6478">met de hand op output</text><text x="566.25" y="104" text-anchor="middle" font-size="12.5" fill="#5b6478">WH/KLNTRET/00008</text><line x1="670.5" y1="75.0" x2="693.5" y2="75.0" stroke="#5b6478" stroke-width="2" marker-end="url(#e1)"/><rect x="698.5" y="1" width="200.5" height="148" rx="8" fill="#ffffff" stroke="#2f7d4f" stroke-width="1.5"/><circle cx="721.5" cy="26" r="13" fill="#2f7d4f"/><text x="721.5" y="31" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">4</text><text x="743.5" y="31" text-anchor="start" font-size="13.5" font-weight="600" fill="#1d2433">Resultaat</text><text x="798.75" y="66" text-anchor="middle" font-size="12.5" fill="#1d2433">Hip Hoi:</text><text x="798.75" y="85" text-anchor="middle" font-size="12.5" fill="#5b6478">4 van 4 beschikbaar</text><text x="798.75" y="104" text-anchor="middle" font-size="12.5" fill="#5b6478">geen nieuwe pick</text></svg></figure>
+
+
+
+
+
+
+
+
+
+
+
+
+<ol>
+  <li>Retour op de leveringsbon van Club Coucoun voor 1 stuk.</li>
+  <li>Op de klantretour <strong>de bestemmingslocatie wijzigen naar <code>WH/Output</code></strong>, en pas dan
+  bevestigen. Dit is alleen een boeking: het stuk ligt al in de juiste doos, het magazijn doet niets.</li>
+  <li>De levering van Hip Hoi wordt meteen weer volledig beschikbaar.</li>
+  <li>Het order hoeft niet aangepast te worden: bij Club Coucoun staat na de retour 5 geleverd voor 5 besteld.</li>
+</ol>
+<figure><img src="img/e_05_bestemming_output.jpg" alt=""><figcaption>WH/KLNTRET/00008 met bestemmingslocatie WH/Output.</figcaption></figure>
+<figure><img src="img/e_07_andere_levering_beschikbaar.jpg" alt=""><figcaption>WH/OUT/02268 van Hip Hoi: 4 van 4
+beschikbaar.</figcaption></figure>
+<div class="kader">Blijft de bestemming op stock staan, dan komt het stuk in het rek terecht. De levering van Hip Hoi
+wacht dan op een nieuwe pick, en het magazijn haalt een stuk uit het rek dat al in de doos zit. Bij VAS/OUT/00270
+gebeurde dat: de retour ging naar stock, en voor Aphrodite werd opnieuw gepickt (VAS/PICK/00281).</div>
+<div class="kader"><strong>Voorkomen met de barcode-app.</strong> Een eigen aanpassing aan de barcode-app weigert
+een scan boven het gevraagde aantal, met een foutgeluid en de melding dat het product al volledig gescand is. Ze
+staat klaar en wordt op productie gezet na de overdracht van het odoo.sh-project (zie het kader bovenaan). Daarna wordt ze aangezet op Picken en Leveringen van Babimex en Vasa.
+Wie in het gewone scherm van Odoo met de hand een te hoog aantal invult, wordt niet tegengehouden: dit geval blijft
+dus mogelijk, maar niet meer door een scan.</div>
+
+<h3 id="t4">5.4 Leveringsbon bevestigd: goederen nog niet vertrokken</h3>
+
+<p>De leveringsbon staat op <em>Gereed</em>, maar het pakket staat nog in huis, bijvoorbeeld omdat de vervoerder het nog
+niet heeft opgehaald. Voor Odoo is het al geleverd, en in output ligt niets meer van dit order. Een correctie gaat
+dus zoals in <a href="#t3">5.3</a>, met een retour op de leveringsbon, ook als die in een batch zit
+(<a href="#t3-batch">5.3</a>). Het enige verschil: er is geen pakket om op te
+wachten. Leg de stuks terug in het rek, bij Babimex en bol.com in het vaste vak van het artikel, en bevestig de
+klantretour meteen.</p>
+<div class="kader"><strong>Geen pickretour.</strong> Een retour op de pickbon vindt in output niets meer van dit
+order. Hij blijft op <em>In afwachting</em> staan, of neemt vrije stuks van een ander order, en "Geleverd" op het order
+blijft te hoog. Nagespeeld met WH/PICK/02393 van S03194: de pickretour bleef op <em>In afwachting</em>.</div>
+
+<h4 id="t4-1">5.4.1 Klant zegt af</h4>
+<p>Voorbeeld S03194 (Bebe D'amore): 3 hekjes geleverd en gefactureerd met WH/OUT/02182. Het pakket staat nog in huis,
+en de klant wil er maar 2.</p>
+<ol>
+  <li>WH/OUT/02182 → <em>Retour</em> → aantal 1 → <em>Retour</em>.</li>
+</ol>
+<figure><img src="img/f1_01_retourvenster.jpg" alt=""><figcaption>Het retourvenster op WH/OUT/02182. 1: het aantal
+dat terug in het rek gaat. 2: <em>Retour</em> maakt de klantretour.</figcaption></figure>
+<ol start="2">
+  <li>Het hekje uit het pakket halen, terug in het vak leggen en de klantretour WH/KLNTRET/00016 meteen bevestigen.</li>
+</ol>
+<figure><img src="img/f1_02_klantretour.jpg" alt=""><figcaption>1: de klantretour WH/KLNTRET/00016. 3: 1 hekje terug,
+door Odoo in het vaste vak WH/Stock/H 04 gelegd. 4: meteen bevestigd, status <em>Gereed</em>.</figcaption></figure>
+<ol start="3">
+  <li><strong>Order afsluiten:</strong> de hoeveelheid op het order van 3 naar 2 zetten. <em>Factuur maken</em> maakt
+  dan de creditnota voor het ene hekje.</li>
+</ol>
+<figure><img src="img/f1_03_order.jpg" alt=""><figcaption>S03194 na de klantretour. 1: "Geleverd" zakte van 3 naar
+2. 2: "Gefactureerd" staat nog op 3. 3: na het verlagen van de hoeveelheid maakt <em>Factuur maken</em> de
+creditnota.</figcaption></figure>
+<p>Zegt de klant alles af, dan <em>Return All</em> in stap 1 en de hoeveelheden op het order op 0.</p>
+
+<h4 id="t4-2">5.4.2 Verkeerd of defect product in het pakket</h4>
+<p>Retour op de leveringsbon → <strong>Terugsturen voor omruiling</strong>, zoals in <a href="#s6b">5.3.2</a>. Het foute
+stuk gaat meteen terug in het rek, en de klantretour wordt meteen bevestigd. Het pakket wacht op het juiste stuk van
+de nieuwe pickbon en vertrekt met de nieuwe leveringsbon. Is het stuk defect, dan het daarna afkeuren vanuit het vak,
+zoals in <a href="#s8c">5.3.4</a>. Het order blijft zoals het is.</p>
+
+<h4 id="t4-3">5.4.3 Te veel in het pakket</h4>
+<p>Haal het teveel eruit en maak een retour op de leveringsbon voor dat aantal. Hoort het stuk in de doos van een
+ander order in output, dan gaat het naar die doos, met <code>WH/Output</code> als bestemming van de klantretour
+(<a href="#s9b">5.3.5</a>). Anders gaat het terug in het rek. Het order blijft zoals het is.</p>
+
+<h4 id="t4-4">5.4.4 Pakket vertrekt later</h4>
+<p>Gaat hetzelfde pakket later alsnog naar dezelfde klant, dan gebeurt er niets in Odoo: geen retour, en de
+leveringsbon blijft op <em>Gereed</em>.</p>
+
+<h2 id="s10">6. Samenvattende tabel</h2>
+<table>
+  <tr><th>Zie</th><th>Situatie</th><th>Wat te doen</th><th>Nieuwe bon</th><th>Van → naar</th><th>Order</th></tr>
+  <tr><td><a href="#s5v1">5.1.1</a></td><td>Te veel gepickt, pickbon niet bevestigd</td><td>teveel terugleggen, aantal aanpassen</td><td>—</td><td>—</td><td>—</td></tr>
+  <tr><td><a href="#s5w1">5.1.2</a></td><td>Te weinig gepickt, pickbon niet bevestigd</td><td>bevestigen; Babimex: backorder vanzelf, Vasa: kiezen</td><td>backorder-pick</td><td>—</td><td>verlagen als de rest niet meer komt</td></tr>
+  <tr><td><a href="#s6n">5.1.3</a></td><td>Verkeerd product, pickbon niet bevestigd</td><td>aantal fout artikel op 0, juist artikel picken</td><td>—</td><td>—</td><td>—</td></tr>
+  <tr><td><a href="#s7c">5.1.4</a></td><td>Volledig order afgezegd, pickbon niet bevestigd</td><td>order annuleren</td><td>—</td><td>—</td><td>annuleren (is de correctie)</td></tr>
+  <tr><td><a href="#s7n">5.1.5</a></td><td>Deel afgezegd, pickbon niet bevestigd</td><td>aantal op het order verlagen; pickbon volgt vanzelf</td><td>—</td><td>—</td><td>verlagen (is de correctie)</td></tr>
+  <tr><td><a href="#s5v2">5.2.1</a></td><td>Te veel gepickt, pickbon bevestigd</td><td>retour op pickbon (teveel), leveringsbon: beschikbaarheid controleren, backorder annuleren</td><td>PICKRET</td><td>output → stock</td><td>—</td></tr>
+  <tr><td><a href="#s5w2">5.2.2</a></td><td>Te weinig gepickt, pickbon bevestigd</td><td>stuk in het rek: alsnog naar output; stuk weg: retour op pickbon, leveringsbon: beschikbaarheid controleren, backorder annuleren</td><td>PICKRET</td><td>output → stock</td><td>verlagen als de rest niet meer komt</td></tr>
+  <tr><td><a href="#s6a">5.2.3</a></td><td>Verkeerd product, pickbon bevestigd</td><td>retour op pickbon (fout artikel), juist artikel via backorder-pick, backorder-levering fout artikel annuleren</td><td>PICKRET</td><td>output → stock</td><td>—</td></tr>
+  <tr><td><a href="#s7a">5.2.4</a></td><td>Volledig order afgezegd, pickbon bevestigd</td><td>order annuleren (de leveringsbon gaat vanzelf mee) + retour op pickbon (Return All)</td><td>PICKRET</td><td>output → stock</td><td>annuleren (is de correctie)</td></tr>
+  <tr><td><a href="#s7b">5.2.5</a></td><td>Deel afgezegd, pickbon bevestigd</td><td>aantal op het order verlagen</td><td>PICKRET (vanzelf)</td><td>output → stock</td><td>verlagen (is de correctie)</td></tr>
+  <tr><td><a href="#s7r">5.2.6</a></td><td>Klant wil de rest niet meer, deel in output, deel niet binnen</td><td>order annuleren (of: bonnen annuleren) + pickretour</td><td>PICKRET</td><td>output → stock</td><td>geannuleerd, of verlagen als laatste</td></tr>
+  <tr><td><a href="#s9n">5.2.7</a></td><td>Te veel gescand, leveringsbon niet bevestigd</td><td>aantal op de leveringsbon terugzetten</td><td>—</td><td>—</td><td>—</td></tr>
+  <tr><td><a href="#s8a">5.3.1</a></td><td>Klant stuurt terug, in orde</td><td>retour op leveringsbon</td><td>KLNTRET</td><td>klant → stock</td><td>verlagen + creditnota</td></tr>
+  <tr><td><a href="#s6b">5.3.2</a></td><td>Verkeerd product, leveringsbon bevestigd</td><td>retour op leveringsbon → Terugsturen voor omruiling</td><td>KLNTRET + PICK</td><td>klant → stock, stock → klant</td><td>—</td></tr>
+  <tr><td><a href="#s8c">5.3.4</a></td><td>Klant stuurt terug, defect</td><td>retour op leveringsbon + afkeuren vanuit het vak</td><td>KLNTRET + afkeuring</td><td>klant → stock → afgekeurd</td><td>verlagen + creditnota, of omruilen</td></tr>
+  <tr><td><a href="#s9b">5.3.5</a></td><td>Te veel gescand, leveringsbon bevestigd</td><td>retour op die leveringsbon, bestemming output</td><td>KLNTRET</td><td>klant → output</td><td>—</td></tr>
+  <tr><td><a href="#t4-1">5.4.1</a></td><td>Klant zegt af, pakket nog in huis</td><td>retour op leveringsbon, stuks terug in het rek, meteen bevestigen</td><td>KLNTRET</td><td>klant → stock</td><td>verlagen + creditnota</td></tr>
+  <tr><td><a href="#t4-2">5.4.2</a></td><td>Verkeerd of defect product in het pakket</td><td>retour op leveringsbon → Terugsturen voor omruiling; defect: ook afkeuren</td><td>KLNTRET + PICK</td><td>klant → stock, stock → klant</td><td>—</td></tr>
+  <tr><td><a href="#t4-3">5.4.3</a></td><td>Te veel in het pakket</td><td>retour op leveringsbon voor het teveel</td><td>KLNTRET</td><td>klant → stock, of output (5.3.5)</td><td>—</td></tr>
+  <tr><td><a href="#t4-4">5.4.4</a></td><td>Pakket vertrekt later</td><td>niets doen</td><td>—</td><td>—</td><td>—</td></tr>
+</table>
+
+<h2 id="s11">7. Valkuilen</h2>
+<ol>
+  <li><strong>Retour op een bon die niet op Gereed staat.</strong> De knop <em>Retour</em> staat vandaag altijd zichtbaar; de aanpassing uit het
+  kader bovenaan maakt dit onmogelijk.
+  Een retour op een leveringsbon die nooit vertrokken is, boekt een stuk "van de klant" in stock dat er al lag, en
+  zet het geleverde aantal op het order in het min. Daardoor komt er een negatieve regel op de volgende factuur.
+  Zo gebeurde het op 6 augustus met WH/IN/00317 op WH/OUT/02747 (S03636).</li>
+  <li><strong>Stuks die in output blijven staan.</strong> Na het annuleren van een order of een leveringsbon blijft
+  een bevestigde pickbon staan. Altijd nakijken of de pickbon op Gereed stond, en zo ja een pickretour maken
+  (<a href="#s7a">5.2.4</a>).</li>
+  <li><strong>Geen pickretour na een bevestigde leveringsbon</strong>, ook niet als het pakket nog in huis staat
+  (<a href="#t4">5.4</a>).</li>
+  <li><strong>Te veel gepickt gaat mee op de leveringsbon.</strong> De leveringsbon neemt alles over wat de
+  pickbon in output zette, ook het teveel (<a href="#s5v2">5.2.1</a>).</li>
+  <li><strong>Babimex en bol.com maken zelf backorders</strong>, zowel bij picken als bij leveren, zonder het te vragen. Een
+  backorder voor iets dat niet meer moet komen, annuleren.</li>
+  <li><strong>Een klantretour ligt in een vak.</strong> Afkeuren of verplaatsen gebeurt vanuit dat vak, niet vanuit
+  WH/Stock zelf (<a href="#s8c">5.3.4</a>).</li>
+  <li><strong>Retourbonnen pas bevestigen wanneer de goederen er zijn.</strong> Een retourbon maken mag vooraf; de
+  voorraad beweegt pas bij <em>Bevestigen</em>.</li>
+  <li><strong>Na een pickretour reserveert de leveringsbon niet vanzelf opnieuw.</strong> Eerst <em>Controleer
+  beschikbaarheid</em>, dan bevestigen.</li>
+  <li><strong>Een backorder-leveringsbon na een pickretour krijgt nooit een pickbon.</strong> Laat je hem staan, dan
+  blijft hij altijd wachten. Annuleren, en het order afsluiten of opnieuw laten picken (<a href="#s5w2">5.2.2</a>).</li>
+  <li><strong>Bij lopende Vasa-orders van vóór de 2 stappen: eerst de bonnen, dan het order.</strong> Bij de orders
+  die al liepen toen Vasa begin augustus naar 2 stappen overging, maakt een verlaagd aantal op het order een
+  klantretour voor stuks die nooit vertrokken zijn (<a href="#s7r">5.2.6</a>).</li>
+  <li><strong>Het order sluit niet vanzelf.</strong> Komt er minder bij de klant dan besteld, dan het aantal op het
+  order verlagen tot wat de klant echt krijgt (zie de kolom Order in de <a href="#s10">samenvattende tabel</a>).</li>
+</ol>
+
+<h2 id="s12">8. Namen per bedrijf</h2>
+<table>
+  <tr><th></th><th>Babimex</th><th>bol.com (Babimex)</th><th>Vasa International</th></tr>
+  <tr><td>Stock</td><td><code>WH/Stock</code></td><td><code>BOL/Stock</code></td><td><code>VAS/Voorraad</code></td></tr>
+  <tr><td>Output</td><td><code>WH/Output</code></td><td><code>BOL/Output</code></td><td><code>VAS/Uitgaand</code></td></tr>
+  <tr><td>Pickbon</td><td>Pick · <code>WH/PICK/…</code></td><td>Pick · <code>BOL/PICK/…</code></td><td>Picken · <code>VAS/PICK/…</code></td></tr>
+  <tr><td>Retour van een pickbon</td><td>Pickretour · <code>WH/PICKRET/…</code></td><td>Pickretour · <code>BOL/PICKRET/…</code></td><td>Pickretour · <code>VAS/PICKRET/…</code></td></tr>
+  <tr><td>Leveringsbon</td><td>Leveringen · <code>WH/OUT/…</code></td><td>Leveringen · <code>BOL/OUT/…</code></td><td>Leveringen · <code>VAS/OUT/…</code></td></tr>
+  <tr><td>Retour van een leveringsbon</td><td>Klantretour · <code>WH/KLNTRET/…</code></td><td>Klantretour · <code>BOL/KLNTRET/…</code></td><td>Klantretour · <code>VAS/KLNTRET/…</code></td></tr>
+</table>
+<p class="bron">De nummers in de voorbeelden komen uit de testkopie. De orders bestaan ook op productie; de bonnen
+die bij het naspelen ontstonden (zoals WH/PICKRET/00007 of WH/KLNTRET/00005) bestaan alleen in de testkopie.</p>
+
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bab18: Waarom S04409 niet reserveert uit voorraad</title>
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; color: #1d2433; }
+  h1 { font-size: 1.6rem; margin-bottom: .3rem; }
+  h1 .bestand { font-size: .55em; font-weight: normal; color: #8a93a5; white-space: nowrap; }
+  h2 { font-size: 1.15rem; margin-top: 2rem; padding-top: .8rem; border-top: 1px solid #e3e6ed; }
+  h3 { font-size: 1rem; margin: 1.4rem 0 .3rem; }
+  h2, h3 { scroll-margin-top: 1rem; }
+  p.intro { color: #5b6478; }
+  table { border-collapse: collapse; width: 100%; font-size: .9rem; margin: .5rem 0 .8rem; }
+  th, td { border: 1px solid #e3e6ed; padding: .3rem .5rem; text-align: left; vertical-align: top; }
+  th { background: #f4f5f7; }
+  td.n, th.n { text-align: right; white-space: nowrap; }
+  ol { margin: .3rem 0; }
+  .kader { background: #fff7e6; border-left: 4px solid #f0c36d; padding: .6rem .9rem; margin: .8rem 0; }
+  .stand { background: #f1f3f6; border-left: 4px solid #8a93a5; padding: .6rem .9rem; margin: .8rem 0; }
+  .vraag { background: #eef4fd; border-left: 4px solid #4a7bd0; padding: .6rem .9rem; margin: .8rem 0; }
+  nav.toc { background: #f9fafb; border: 1px solid #e3e6ed; border-radius: 6px; padding: .8rem 1rem .9rem; margin: 1.6rem 0 .5rem; }
+  nav.toc h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: #5b6478; margin: 0 0 .4rem; padding: 0; border: 0; }
+  nav.toc ol { margin: 0; padding-left: 1.3rem; }
+  nav.toc ol.sub { list-style: none; padding-left: 1rem; margin: .1rem 0 .2rem; font-size: .95em; }
+  nav.toc li { margin: .15rem 0; }
+  nav.toc a { color: #1d2433; text-decoration: none; }
+  nav.toc a:hover { text-decoration: underline; }
+  @media screen and (min-width: 1280px) {
+    body { margin-left: max(330px, calc((100vw - 900px) / 2)); }
+    nav.toc { position: fixed; top: 1rem; left: 1rem; width: 290px; max-height: calc(100vh - 2rem); overflow-y: auto; margin: 0; font-size: .85rem; box-sizing: border-box; }
+  }
+  @page { size: A4; margin: 15mm; }
+  @media print {
+    body { width: 186mm; max-width: 186mm; margin: 0; padding: 0; font-size: 10pt; line-height: 1.45; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    h1, h2, h3 { break-after: avoid; }
+    table, tr, .kader, .stand, .vraag, nav.toc { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<h1>Waarom S04409 niet reserveert uit voorraad <span class="bestand">(20261116_reservatie_uit_voorraad.html)</span></h1>
+<p class="intro">Vasa International · 16 november 2026 · Bij order S04409 (Hoogers Mode) lukt het niet om de vesten 54247 te reserveren, hoewel ze in voorraad liggen.</p>
+
+<nav class="toc">
+<h2>Inhoud</h2>
+<ol>
+  <li><a href="#s1">Wat er gebeurt bij S04409</a></li>
+  <li><a href="#s2">Waarom de voorraad genegeerd wordt</a>
+    <ol class="sub">
+      <li><a href="#s2-1">2.1 De route "Aanvullen op order (MTO)"</a></li>
+      <li><a href="#s2-2">2.2 Waar de voorraad vandaan komt</a></li>
+    </ol>
+  </li>
+  <li><a href="#s3">S04409 toch uit voorraad leveren</a></li>
+  <li><a href="#s4">Hoe dit in de toekomst te vermijden</a>
+    <ol class="sub">
+      <li><a href="#s4-1">4.1 Eerst uit voorraad, dan bijbestellen (MTS-O)</a></li>
+      <li><a href="#s4-2">4.2 De mogelijkheden naast elkaar</a></li>
+    </ol>
+  </li>
+</ol>
+</nav>
+
+<h2 id="s1">1. Wat er gebeurt bij S04409</h2>
+<p>Order S04409 werd op 10 november bevestigd met 8 vesten 54247, telkens 1 stuk per maat en kleur. Odoo maakte daarbij twee dingen aan:</p>
+<ol>
+  <li>de pickbon <strong>VAS/PICK/00850</strong>, met status <em>Wachten op een andere bewerking</em>;</li>
+  <li>de concept-inkooporder <strong>P00216</strong> bij Textil Karntner, met als bron S04409, voor dezelfde 8 stuks.</li>
+</ol>
+<p>Op hetzelfde moment liggen die vesten vrij in VAS/Voorraad, zonder reservatie:</p>
+<table>
+  <tr><th>Artikel</th><th class="n">Gevraagd op S04409</th><th class="n">Vrij in VAS/Voorraad</th></tr>
+  <tr><td>54247-13-L</td><td class="n">1</td><td class="n">2</td></tr>
+  <tr><td>54247-13-XL</td><td class="n">1</td><td class="n">2</td></tr>
+  <tr><td>54247-13-XXL</td><td class="n">1</td><td class="n">2</td></tr>
+  <tr><td>54247-11-S</td><td class="n">1</td><td class="n">1</td></tr>
+  <tr><td>54247-53-M</td><td class="n">1</td><td class="n">2</td></tr>
+  <tr><td>54247-53-L</td><td class="n">1</td><td class="n">2</td></tr>
+  <tr><td>54247-53-XL</td><td class="n">1</td><td class="n">2</td></tr>
+  <tr><td>54247-53-XXL</td><td class="n">1</td><td class="n">2</td></tr>
+</table>
+<p>De voorraad volstaat dus, maar <em>Beschikbaarheid controleren</em> op de pickbon reserveert niets.</p>
+
+<h2 id="s2">2. Waarom de voorraad genegeerd wordt</h2>
+
+<h3 id="s2-1">2.1 De route "Aanvullen op order (MTO)"</h3>
+<p>Het artikel 54247 Vest heeft, zoals de meeste Vasa-artikels, twee routes: <strong>Kopen</strong> en <strong>Aanvullen op order (MTO)</strong>. Dat laatste betekent dat <strong>elke orderlijn haar eigen inkoop krijgt</strong>. Odoo legt de pickbonlijn vast aan die inkoop en wacht tot die binnen is. De voorraad die al in het magazijn ligt, telt voor zo'n lijn niet mee. Dat is standaard Odoo: een MTO-lijn reserveert nooit uit de bestaande voorraad, ook niet met <em>Beschikbaarheid controleren</em>.</p>
+<p>Voor Vasa is dat zo opgezet omdat er per seizoen op bestelling ingekocht wordt en er normaal geen voorraad overblijft. Daarvoor werkt de route goed. Ze loopt pas vast wanneer er toch voorraad blijft liggen, zoals hier.</p>
+<div class="stand"><strong>Stand:</strong> 490 van de 780 Vasa-artikels staan op Aanvullen op order (MTO) + Kopen, waaronder 54247 Vest (label Winter 26).</div>
+
+<h3 id="s2-2">2.2 Waar de voorraad vandaan komt</h3>
+<p>Deze vesten waren besteld voor <strong>S01929</strong> (Le Clou de Paris, Winter 26). De klant wou de rest niet meer. De stuks die al in VAS/Uitgaand stonden, werden op 3 november met <strong>VAS/PICKRET/00001</strong> teruggezet naar VAS/Voorraad. Vanaf dat moment is het gewone, vrije voorraad, maar een nieuwe MTO-lijn gebruikt die niet.</p>
+
+<h2 id="s3">3. S04409 toch uit voorraad leveren</h2>
+<p>De koppeling met de inkoop wordt verbroken door de concept-inkooporder te annuleren. Odoo zet de wachtende pickbonlijnen dan om naar <em>uit voorraad</em>. P00216 hoort volledig bij S04409 en staat nog in concept. Er is niets van besteld bij Karntner. De 4 lijnen 54247-58 staan al op 0, omdat die maten van S04409 eerder geschrapt werden.</p>
+<ol>
+  <li>Open de inkooporder <strong>P00216</strong> en klik op <em>Annuleren</em>.</li>
+  <li>Open de pickbon <strong>VAS/PICK/00850</strong>. De lijnen staan nu niet meer op wachten.</li>
+  <li>Klik op <em>Beschikbaarheid controleren</em>. De 8 vesten worden gereserveerd uit VAS/Voorraad.</li>
+</ol>
+<div class="kader">Hetzelfde geldt voor elk ander order met deze vesten zolang de route op MTO staat. Er komt telkens een concept-inkoop bij, en die moet geannuleerd worden voordat de voorraad gebruikt kan worden.</div>
+
+<h2 id="s4">4. Hoe dit in de toekomst te vermijden</h2>
+
+<h3 id="s4-1">4.1 Eerst uit voorraad, dan bijbestellen (MTS-O)</h3>
+<p>Odoo heeft daarvoor een tweede soort route: <strong>eerst uit voorraad, anders bijbestellen</strong>. Is er genoeg vrije voorraad, dan reserveert de orderlijn die meteen. Er wordt enkel ingekocht voor wat ontbreekt. Bij S04409 had dat 8 stuks uit voorraad gegeven en geen inkooporder.</p>
+<div class="stand"><strong>Stand:</strong> die route bestaat al als <strong>Aanvullen per order (MTS-O)</strong> en is in gebruik bij Babimex (35 artikels). Voor het magazijn van Vasa International heeft de route geen regel, dus geen enkel Vasa-artikel kan ze nu gebruiken. Ze moet eerst voor het Vasa-magazijn ingesteld worden.</div>
+
+<h3 id="s4-2">4.2 De mogelijkheden naast elkaar</h3>
+<table>
+  <tr><th>Mogelijkheid</th><th>Voordelen</th><th>Nadelen</th></tr>
+  <tr>
+    <td>A. Zo laten (MTO), en bij overgebleven voorraad de concept-inkoop annuleren zoals in <a href="#s3">punt 3</a></td>
+    <td>Geen wijziging. Elke bestelling blijft netjes aan haar eigen inkoop gekoppeld.</td>
+    <td>Telkens een manuele stap, en het valt pas op wanneer de reservatie niet lukt. Wordt de concept-inkoop vergeten, dan wordt er opnieuw ingekocht terwijl de stuks al in voorraad liggen.</td>
+  </tr>
+  <tr>
+    <td>B. MTS-O ook voor Vasa instellen, en alleen de artikels met overgebleven voorraad (zoals 54247) omzetten van MTO naar MTS-O</td>
+    <td>Overgebleven voorraad wordt vanzelf gebruikt. Enkel het tekort wordt bijbesteld. De andere artikels blijven zoals nu.</td>
+    <td>Per artikel bijhouden welke route het heeft. Elk order dat dit artikel bevat, put uit dezelfde voorraad, ook een order voor een ander seizoen.</td>
+  </tr>
+  <tr>
+    <td>C. MTS-O ook voor Vasa instellen en alle Vasa-artikels omzetten van MTO naar MTS-O</td>
+    <td>Eén regel voor alles. Er kan nooit meer voorraad blijven liggen naast een nieuwe inkoop.</td>
+    <td>Elke voorraad, ook die van een vorig seizoen, wordt eerst gebruikt voordat er ingekocht wordt. Dat moet passen bij de manier waarop de seizoenen gescheiden worden.</td>
+  </tr>
+</table>
+<div class="vraag" id="v1"><strong>Vraag 1.</strong> Mag een order uit de bestaande voorraad leveren wanneer die voorraad voor een ander seizoen ingekocht werd (bijvoorbeeld Winter 26-stuks voor een Summer 27-order)? Het antwoord bepaalt of B of C werkbaar is. Bij S04409 speelt het niet: zowel het order als het artikel dragen het label Winter 26.</div>
+
+</body>
+</html>

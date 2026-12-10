@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bab18: Retoursoorten Pickretour en Klantretour</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; color: #1d2433; }
+  h1 { font-size: 1.6rem; margin-bottom: .3rem; }
+  h1 .bestand { font-size: .55em; font-weight: normal; color: #8a93a5; white-space: nowrap; }
+  h3 { font-size: 1rem; margin: 1.4rem 0 .3rem; }
+  h2 { font-size: 1.15rem; margin-top: 2rem; padding-top: .8rem; border-top: 1px solid #e3e6ed; }
+  html { scroll-behavior: smooth; } h2, h3 { scroll-margin-top: 1rem; }
+  p.intro { color: #5b6478; }
+  table { border-collapse: collapse; width: 100%; font-size: .9rem; margin: .5rem 0 .8rem; }
+  th, td { border: 1px solid #e3e6ed; padding: .3rem .5rem; text-align: left; vertical-align: top; }
+  th { background: #f4f5f7; }
+  ol { margin: .3rem 0; }
+  li { margin: .2rem 0; }
+  code { font-size: .9em; }
+  .kader { background: #fff7e6; border-left: 4px solid #f0c36d; padding: .6rem .9rem; margin: .8rem 0; }
+  .klaar { background: #eaf6ec; border-left: 4px solid #7ac142; padding: .6rem .9rem; margin: .8rem 0; }
+  figure { margin: .8rem 0 1.2rem; }
+  figure img { max-width: 100%; border: 1px solid #e3e6ed; border-radius: 4px; }
+  figcaption { color: #5b6478; font-size: .9rem; margin-top: .3rem; }
+  .bron { color: #5b6478; font-size: .9rem; }
+  nav.toc { background: #f9fafb; border: 1px solid #e3e6ed; border-radius: 6px; padding: .8rem 1rem .9rem; margin: 1.6rem 0 .5rem; }
+  nav.toc h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: #5b6478; margin: 0 0 .4rem; padding: 0; border: 0; }
+  nav.toc ol { margin: 0; padding-left: 1.3rem; }
+  nav.toc ol.sub { list-style: none; padding-left: 1rem; margin: .1rem 0 .2rem; font-size: .95em; }
+  nav.toc li { margin: .15rem 0; }
+  nav.toc a { color: #1d2433; text-decoration: none; }
+  nav.toc a:hover { text-decoration: underline; }
+  @media screen and (min-width: 1280px) {
+    body { margin-left: max(330px, calc((100vw - 900px) / 2)); }
+    nav.toc { position: fixed; top: 1rem; left: 1rem; width: 290px; max-height: calc(100vh - 2rem); overflow-y: auto; margin: 0; font-size: .85rem; box-sizing: border-box; }
+  }
+  @media print {
+    body { width: 186mm; max-width: 186mm; margin: 0; padding: 0; font-size: 10pt; line-height: 1.45; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    h1, h2 { break-after: avoid; }
+    table, tr, .kader, .klaar, nav.toc, figure { break-inside: avoid; }
+    table { max-width: 100%; font-size: .93em; }
+    th, td { padding: .3rem .45rem; overflow-wrap: anywhere; }
+    th { white-space: nowrap; }
+  }
+</style>
+</head>
+<body>
+
+<h1>Retoursoorten Pickretour en Klantretour <span class="bestand">(20261116_retoursoorten_pickretour_klantretour.html)</span></h1>
+<p class="intro">Babimex, bol.com en Vasa International, 16 november 2026. Een retour krijgt vanaf nu een eigen
+bewerkingssoort en een eigen nummer, zodat een retour niet meer op een gewone pickbon of een leveranciersontvangst lijkt.</p>
+
+<nav class="toc">
+  <h2>Inhoud</h2>
+  <ol>
+    <li><a href="#s1">Wat er veranderd is</a></li>
+    <li><a href="#s2">Waarom</a>
+      <ol class="sub">
+        <li><a href="#s2-1">2.1 Retour op een pickbon leek een pickbon</a></li>
+        <li><a href="#s2-2">2.2 Retour van een klant leek een leveranciersontvangst</a></li>
+      </ol>
+    </li>
+    <li><a href="#s3">Wat er in het werk verandert</a></li>
+  </ol>
+</nav>
+
+<h2 id="s1">1. Wat er veranderd is</h2>
+
+<p>In elk van de drie magazijnen zijn er twee nieuwe bewerkingssoorten. De knop <em>Retour</em> werkt zoals
+voorheen; alleen de bon die eruit komt, heeft een andere bewerkingssoort en een ander nummer.</p>
+
+<table>
+  <tr><th>Retour op</th><th>Nieuwe bewerkingssoort</th><th>Nummer</th><th>Van → naar</th></tr>
+  <tr><td>Pickbon</td><td>Pickretour</td><td><code>WH/PICKRET/…</code><br><code>BOL/PICKRET/…</code><br><code>VAS/PICKRET/…</code></td>
+      <td>output → stock (Vasa: Uitgaand → Voorraad)</td></tr>
+  <tr><td>Leveringsbon</td><td>Klantretour</td><td><code>WH/KLNTRET/…</code><br><code>BOL/KLNTRET/…</code><br><code>VAS/KLNTRET/…</code></td>
+      <td>klant → stock (Vasa: Voorraad)</td></tr>
+</table>
+
+<p>De nieuwe bewerkingssoort staat als <em>Retourtype</em> op de bewerkingssoorten <em>Pick</em> (Vasa:
+<em>Picken</em>) en <em>Leveringen</em>. Daardoor kiest de knop <em>Retour</em> ze vanzelf.</p>
+<figure><img src="img_retoursoorten/03_instelling_picken.png" alt=""><figcaption>Bewerkingssoort <em>Picken</em> van
+Vasa. 1: <em>Retourtype</em> staat op <em>Pickretour</em>.</figcaption></figure>
+<figure><img src="img_retoursoorten/04_instelling_leveringen.png" alt=""><figcaption>Bewerkingssoort <em>Leveringen</em>
+van Vasa. 1: <em>Retourtype</em> staat op <em>Klantretour</em>.</figcaption></figure>
+
+<p>Bij Vasa bestond de bewerkingssoort <em>Pick retour</em> al, maar die stond nergens als <em>Retourtype</em>. Ze
+werd hernoemd tot <em>Pickretour</em> en wordt nu vanzelf gekozen. VAS/PICKRET/00001 van 3 november houdt zijn
+nummer; de volgende wordt VAS/PICKRET/00002.</p>
+
+<div class="klaar">Ingesteld op productie op 16 november 2026, voor Babimex, bol.com en Vasa International.</div>
+
+<div class="kader"><strong>Lucati: nog niets gewijzigd.</strong> In de databank van Lucati werd hiervoor nog niets
+ingesteld. Daar verloopt een levering in 3 stappen (pick, pack, levering) in plaats van 2, dus de retoursoorten
+liggen er anders. Dat wordt later bekeken.</div>
+
+<h2 id="s2">2. Waarom</h2>
+
+<p>Tot nu kreeg een retour de bewerkingssoort van de omgekeerde beweging: een retour op een pickbon werd een
+pickbon, een retour op een leveringsbon werd een ontvangst. Odoo doet dat standaard zolang er geen
+<em>Retourtype</em> ingesteld is.</p>
+
+<h3 id="s2-1">2.1 Retour op een pickbon leek een pickbon</h3>
+
+<p>Een stuk dat van output terug naar het rek gaat, kreeg een gewoon pickbonnummer. Bij de test van 3 november
+(S04218) werd de retour op VAS/PICK/00835 de bon <strong>VAS/PICK/00848</strong>, met als bewerkingssoort
+<em>Picken</em>. Die bon kwam ook vanzelf in een batch (BATCH/04093), net als elke gewone pickbon bij Vasa.</p>
+<p>Gevolgen: een terugzetting stond tussen de te picken bonnen, zag eruit als een gewone pick en ging mee in de
+batches. Alleen aan de kolommen <em>Van</em> en <em>Brondocument</em> was te zien dat het om een retour ging. De
+nieuwe bewerkingssoort <em>Pickretour</em> komt niet in een batch.</p>
+<figure><img src="img_retoursoorten/02_voor_picks.png" alt=""><figcaption>Zo stond een retour tussen de pickbonnen.
+1: van output naar stock, de omgekeerde richting van een pick. 2: <em>Brondocument</em> „Retour van WH/PICK/…”.
+3: mee in een batch.</figcaption></figure>
+
+<h3 id="s2-2">2.2 Retour van een klant leek een leveranciersontvangst</h3>
+
+<p>Een retour op een leveringsbon kreeg de bewerkingssoort <em>Ontvangsten</em> en een ontvangstnummer, in dezelfde
+reeks als de ontvangsten van leveranciers. Zo is <strong>WH/IN/00519</strong> geen levering van een leverancier,
+maar een retour van WH/OUT/01470 (S02066). Er staan zo al ongeveer 170 klantretours tussen de ontvangsten van
+Babimex, bol.com en Vasa, en bij Babimex kwamen ze ook in batches terecht.</p>
+<p>Gevolgen: in de lijst <em>Ontvangsten</em> was een leveranciersontvangst niet te onderscheiden van een
+klantretour, en tellingen of filters op ontvangsten bevatten ook de klantretours. Met de bewerkingssoort
+<em>Klantretour</em> staan klantretours apart.</p>
+<figure><img src="img_retoursoorten/01_voor_ontvangsten.png" alt=""><figcaption>Zo stond een klantretour tussen de
+ontvangsten van leveranciers. 1: van <em>Partners/Customers</em> in plaats van <em>Partners/Vendors</em>.
+2: <em>Brondocument</em> „Retour van WH/OUT/…” in plaats van een aankoopnummer. 3: mee in een batch.</figcaption></figure>
+
+<h2 id="s3">3. Wat er in het werk verandert</h2>
+
+<ol>
+  <li><strong>Een retour maken gaat zoals voorheen:</strong> bon openen → <em>Retour</em> → aantallen invullen →
+  <em>Retour</em>. Alleen de bewerkingssoort en het nummer van de nieuwe bon zijn anders.</li>
+  <li><strong>Nieuwe tegels in het <em>Voorraadoverzicht</em>:</strong> per magazijn verschijnen <em>Pickretour</em>
+  en <em>Klantretour</em>. Daar staan de retours die nog bevestigd moeten worden.</li>
+  <li><strong>Bestaande bonnen veranderen niet.</strong> Retours van vóór 16 november houden hun PICK- of IN-nummer.</li>
+  <li><strong>Waar een klantretour in het rek landt, blijft gelijk.</strong> De opslagregels gelden ook voor de
+  nieuwe bewerkingssoort. Een andere bestemming kiezen op de bon vóór het bevestigen kan nog altijd.</li>
+</ol>
+
+<figure><img src="img_retoursoorten/05_overzicht.png" alt=""><figcaption>Het <em>Voorraadoverzicht</em>. 1: de tegels
+<em>Pickretour</em>. 2: de tegels <em>Klantretour</em>. Er is er telkens één per magazijn.</figcaption></figure>
+<figure><img src="img_retoursoorten/06_na_pickretour.png" alt=""><figcaption>Een pickretour. 1: eigen nummer
+WH/PICKRET/…. 2: <em>Bewerkingssoort</em> <em>Pickretour</em>. 3: <em>Brondocument</em> verwijst naar de
+pickbon.</figcaption></figure>
+<figure><img src="img_retoursoorten/07_na_klantretour.png" alt=""><figcaption>Een klantretour. 1: eigen nummer
+WH/KLNTRET/…. 2: <em>Bewerkingssoort</em> <em>Klantretour</em>. 3: <em>Brondocument</em> verwijst naar de
+leveringsbon.</figcaption></figure>
+
+</body>
+</html>

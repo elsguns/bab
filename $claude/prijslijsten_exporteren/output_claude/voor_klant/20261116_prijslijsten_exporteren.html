@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bab18: Prijslijsten exporteren naar Excel</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; color: #1d2433; }
+  html { scroll-behavior: smooth; }
+  h1 { font-size: 1.6rem; margin-bottom: .3rem; }
+  h1 .bestand { font-size: .55em; font-weight: normal; color: #8a93a5; white-space: nowrap; }
+  h2 { font-size: 1.15rem; margin-top: 2rem; padding-top: .8rem; border-top: 1px solid #e3e6ed; }
+  h3 { font-size: 1rem; margin: 1.4rem 0 .3rem; }
+  h2, h3 { scroll-margin-top: 1rem; }
+  p.intro { color: #5b6478; }
+  table { border-collapse: collapse; width: 100%; font-size: .9rem; margin: .5rem 0 .8rem; }
+  th, td { border: 1px solid #e3e6ed; padding: .3rem .5rem; text-align: left; vertical-align: top; }
+  th { background: #f4f5f7; }
+  td.n, th.n { text-align: right; white-space: nowrap; }
+  ol { margin: .3rem 0; }
+  ol li { margin: .2rem 0; }
+  code { background: #f4f5f7; padding: .1rem .3rem; border-radius: 3px; font-size: .92em; }
+  .kader { background: #fff7e6; border-left: 4px solid #f0c36d; padding: .6rem .9rem; margin: .8rem 0; }
+  .klaar { background: #eaf6ec; border-left: 4px solid #7ac142; padding: .6rem .9rem; margin: .8rem 0; }
+  .vraag { background: #eef4fd; border-left: 4px solid #4a7bd0; padding: .6rem .9rem; margin: .8rem 0; }
+  .bron { color: #5b6478; font-size: .9rem; }
+  nav.toc { background: #f9fafb; border: 1px solid #e3e6ed; border-radius: 6px; padding: .8rem 1rem .9rem; margin: 1.6rem 0 .5rem; }
+  nav.toc h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: #5b6478; margin: 0 0 .4rem; padding: 0; border: 0; }
+  nav.toc ol { margin: 0; padding-left: 1.3rem; }
+  nav.toc ol.sub { list-style: none; padding-left: 1rem; margin: .1rem 0 .2rem; font-size: .95em; }
+  nav.toc li { margin: .15rem 0; }
+  nav.toc a { color: #1d2433; text-decoration: none; }
+  nav.toc a:hover { text-decoration: underline; }
+  @media screen and (min-width: 1200px) {
+    body { margin-left: 300px; }
+    nav.toc { position: fixed; left: 1rem; top: 1rem; width: 260px; max-height: calc(100vh - 2rem); overflow-y: auto; margin: 0; box-sizing: border-box; }
+  }
+  @page { size: A4; margin: 12mm; }
+  @media print {
+    body { width: 186mm; max-width: 186mm; margin: 0; padding: 0; font-size: 10pt; line-height: 1.45; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    h1, h2, h3 { break-after: avoid; }
+    table, tr, .kader, .klaar, .vraag, nav.toc { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<h1>Prijslijsten exporteren naar Excel <span class="bestand">(20261116_prijslijsten_exporteren.html)</span></h1>
+<p class="intro">Babimex, 16 november 2026. Naar aanleiding van de vraag van 13 oktober: een B2B-prijslijst in Excel, per merk, in het Nederlands en het Frans, die op elk moment met actuele gegevens uit Odoo geëxporteerd kan worden.</p>
+
+<nav class="toc">
+<h2>Inhoud</h2>
+<ol>
+  <li><a href="#s1">De gevraagde lijst</a>
+    <ol class="sub">
+      <li><a href="#s1-1">1.1 Kolommen</a></li>
+      <li><a href="#s1-2">1.2 Vorm van het bestand</a></li>
+    </ol>
+  </li>
+  <li><a href="#s2">Hoe de B2B-prijzen in Odoo zitten</a>
+    <ol class="sub">
+      <li><a href="#s2-1">2.1 Min. aantal en prijs</a></li>
+      <li><a href="#s2-2">2.2 Prijs per variant</a></li>
+      <li><a href="#s2-3">2.3 Prijzen vanaf 1 januari 2027</a></li>
+      <li><a href="#s2-4">2.4 Producten zonder B2B-prijs</a></li>
+      <li><a href="#s2-5">2.5 Prijsregels om na te kijken</a></li>
+    </ol>
+  </li>
+  <li><a href="#s3">Waarom het via de prijslijstregels niet lukt</a></li>
+  <li><a href="#s4">Het prijslijstrapport</a>
+    <ol class="sub">
+      <li><a href="#s4-1">4.1 Wat het rapport kan</a></li>
+      <li><a href="#s4-2">4.2 Wat ontbreekt</a></li>
+    </ol>
+  </li>
+  <li><a href="#s5">Mogelijke aanpakken</a>
+    <ol class="sub">
+      <li><a href="#s5-1">5.1 Export via de database</a></li>
+      <li><a href="#s5-2">5.2 OCA-module met een eigen uitbreiding</a></li>
+      <li><a href="#s5-3">5.3 Prijslijstrapport uitbreiden</a></li>
+      <li><a href="#s5-4">5.4 Overzicht</a></li>
+    </ol>
+  </li>
+</ol>
+</nav>
+
+<h2 id="s1">1. De gevraagde lijst</h2>
+
+<h3 id="s1-1">1.1 Kolommen</h3>
+<p>Per product (per variant, als het product varianten heeft):</p>
+<ol>
+  <li><strong>Artikelnummer</strong>: de interne referentie.</li>
+  <li><strong>Omschrijving NL</strong> en <strong>Omschrijving FR</strong>, in twee kolommen naast elkaar.</li>
+  <li><strong>Barcode.</strong></li>
+  <li><strong>Min. aantal</strong>: het min. aantal van de prijsregel in de prijslijst als dat verschilt van 0, anders 1.</li>
+  <li><strong>Verkoopprijs</strong>: de B2B-prijs exclusief btw bij dat min. aantal.</li>
+  <li><strong>Merk</strong>, als kolom of als tabblad per merk.</li>
+</ol>
+<p>De huidige prijslijst 2026 (<code>prijslijst_listedeprix_Babimex_2026.xlsx</code>) volgt die indeling, met één tabblad per merk, een indexblad vooraan en de titels in de twee talen. Ze bevat ook een kolom <strong>Adviesprijs</strong>, die niet in de vraag staat.</p>
+
+<div class="vraag" id="v1"><strong>Vraag 1.</strong> Moet de adviesprijs (prijslijst "Adviesprijzen (incl btw.)") mee in de lijst, zoals in de prijslijst 2026?</div>
+
+<h3 id="s1-2">1.2 Vorm van het bestand</h3>
+<p>Nederlands en Frans komen samen in één bestand, met beide omschrijvingen naast elkaar, zoals in de prijslijst 2026. Een tabblad per merk is niet nodig: één doorlopende lijst met een kolom voor het merk volstaat.</p>
+
+<div class="vraag" id="v2"><strong>Vraag 2.</strong> Toch een tabblad per merk, zoals in de prijslijst 2026, of één doorlopende lijst met een kolom voor het merk?</div>
+
+<h2 id="s2">2. Hoe de B2B-prijzen in Odoo zitten</h2>
+<p>De prijslijst "Verkoopsprijzen B2B (excl.btw)" op productie werd nagekeken. Ze telt ruim 4.200 producten met een eigen prijs, goed voor zo'n 23.700 verkoopbare varianten.</p>
+
+<h3 id="s2-1">2.1 Min. aantal en prijs</h3>
+<p>Bij 459 producten staan twee prijsregels: een prijs vanaf 0 stuks en een lagere prijs vanaf een groter min. aantal. Een voorbeeld is het dubbel tetra washandje: 3,42 euro per stuk, en 3,25 euro vanaf 15 stuks. De regel uit de vraag werkt hiervoor: de lijst toont dan min. aantal 15 en prijs 3,25, net als in de prijslijst 2026.</p>
+<p>Alle andere producten hebben enkel een prijs vanaf 0 stuks en krijgen min. aantal 1.</p>
+
+<h3 id="s2-2">2.2 Prijs per variant</h3>
+<p>Bij 28 producten (vooral schoenen van Bobux) verschilt de prijs per maat, bijvoorbeeld een hogere prijs voor maat 24/25. Die prijzen staan op de variant, niet op het product. Een lijst per variant moet die prijs per maat tonen.</p>
+
+<h3 id="s2-3">2.3 Prijzen vanaf 1 januari 2027</h3>
+<p>Bij Cubo Clics staan al nieuwe prijzen klaar die vanaf 1 januari 2027 gelden. Een voorbeeld is Creative Pack 22 Pieces: nu 10,00 euro vanaf 8 stuks, vanaf 1 januari 11,00 euro. Een lijst die vandaag geëxporteerd wordt, toont dus de prijzen van 2026. Voor een prijslijst 2027 die al in december verstuurd wordt, moet een datum gekozen kunnen worden.</p>
+
+<div class="vraag" id="v3"><strong>Vraag 3.</strong> Moet er bij het exporteren een datum gekozen kunnen worden waarop de prijzen gelden? Zo kan de prijslijst 2027 al in december geëxporteerd worden, met de prijzen die vanaf 1 januari 2027 gelden. Zonder datum toont de export altijd de prijzen van de dag zelf.</div>
+
+<h3 id="s2-4">2.4 Producten zonder B2B-prijs</h3>
+<p>946 verkoopbare producten hebben geen eigen prijs in de B2B-prijslijst. De prijslijst geeft die producten een prijs van 0 euro. Slechts 15 ervan staan gepubliceerd op de webshop.</p>
+
+<div class="vraag" id="v4"><strong>Vraag 4.</strong> Welke producten horen in de lijst?
+<ol type="a">
+  <li>enkel producten met een eigen B2B-prijs;</li>
+  <li>enkel producten die op de B2B-webshop gepubliceerd staan;</li>
+  <li>een keuze per merk bij het exporteren, eventueel samen met a of b.</li>
+</ol></div>
+
+<h3 id="s2-5">2.5 Prijsregels om na te kijken</h3>
+<p>Een paar regels in de B2B-prijslijst komen eigenaardig uit in een lijst:</p>
+<table>
+  <tr><th>Product</th><th>Merk</th><th>Prijsregels</th><th>Wat opvalt</th></tr>
+  <tr><td>SU Champ Chalk White-Retro Green</td><td>Bobux</td><td>vanaf 31,67 stuks: 0,00 euro</td><td>Hoeveelheid en prijs lijken verwisseld; nu komt het product met prijs 0 in de lijst.</td></tr>
+  <tr><td>SU Champ High Chalk-Caramel-Tibitan Red</td><td>Bobux</td><td>vanaf 1 stuk: 33,33 euro</td><td>Geen prijs vanaf 0 stuks, wel vanaf 1 stuk; in de lijst min. aantal 1 en prijs 33,33.</td></tr>
+  <tr><td>Sunglasses Surf Dusty Rose</td><td>Real Shades</td><td>vanaf 4 stuks: 10,45 euro (twee keer dezelfde regel)</td><td>Geen prijs per stuk; min. aantal wordt 4.</td></tr>
+  <tr><td>Cubo Clics Builders 64 Pieces, Princess 62 Pieces</td><td>CuboClics</td><td>vanaf 1 stuk: 26,25 euro; vanaf 6 stuks: 25,00 euro</td><td>Werkt volgens de regel uit de vraag: min. aantal 6, prijs 25,00.</td></tr>
+</table>
+<div class="klaar"><strong>Ter info: dubbele prijsregels verwijderd.</strong> Bij 155 producten stond dezelfde prijsregel twee of meer keer in de B2B-prijslijst, met hetzelfde min. aantal, dezelfde prijs en dezelfde datums. Ze kwamen uit één import van 17 april 2025. Het ging om Bobux (110 producten), Plum Plum (20), Witlof for kids (12), Real Shades (10) en TiS Lifestyle (3). Op 16 november 2026 werden de 292 overbodige regels verwijderd; per product bleef telkens één regel staan. Aan de prijzen, in de webshop of op offertes, verandert daardoor niets.</div>
+
+<h2 id="s3">3. Waarom het via de prijslijstregels niet lukt</h2>
+<p>De prijsregels hangen bijna altijd aan het <strong>product</strong>, terwijl de barcode, de referentie en de maat aan de <strong>variant</strong> hangen. Een export van de prijsregels geeft daarom één regel per product, zonder barcode zodra het product meer dan één variant heeft. Een export van de varianten geeft de barcode wel, maar niet de B2B-prijs: de prijs uit een prijslijst kan niet in een gewone export.</p>
+<p>Beide exports combineren kan in Excel, met een zoekfunctie op het product, maar dat is precies het manuele werk dat vermeden moet worden. Het moet ook telkens opnieuw gebeuren.</p>
+
+<h2 id="s4">4. Het prijslijstrapport</h2>
+
+<h3 id="s4-1">4.1 Wat het rapport kan</h3>
+<p>Het rapport start vanuit de productlijst: producten selecteren, dan <em>Actie › Prijslijstrapport</em>. Daarna worden een prijslijst en een of meer hoeveelheden, bijvoorbeeld 1, 6 en 12, gekozen. Elke hoeveelheid wordt een prijskolom. Het rapport kan niet alleen naar PDF, maar ook naar <strong>Excel (xlsx)</strong> of CSV. In Excel staat dan één regel per variant, met de naam, de eenheid en een prijs per gekozen hoeveelheid.</p>
+<p>De taal volgt de taal van de gebruiker die het rapport maakt. Wie de eigen voorkeurstaal tijdelijk op Frans zet, krijgt de Franse productnamen.</p>
+
+<h3 id="s4-2">4.2 Wat ontbreekt</h3>
+<ol>
+  <li><strong>Barcode</strong> en <strong>merk</strong> staan er niet in.</li>
+  <li>De <strong>referentie</strong> staat niet in een eigen kolom, maar tussen haakjes vóór de naam: <code>[0139104] Puzzeltegels Dusty Blue 9 stuks</code>.</li>
+  <li>De hoeveelheden gelden voor <strong>alle</strong> producten tegelijk. Een eigen min. aantal per product, met de prijs die daarbij hoort, kan het rapport niet tonen.</li>
+  <li>Er is geen taalkeuze in het rapport zelf, en Nederlands en Frans kunnen niet naast elkaar.</li>
+  <li>De opmaak (kolommen, titels, logo) is niet in te stellen zonder aanpassing in de code.</li>
+</ol>
+
+<h2 id="s5">5. Mogelijke aanpakken</h2>
+<p>Het prijslijstrapport zoals het is, valt af voor deze lijst: barcode, merk, een eigen kolom voor de referentie, het min. aantal per product en NL en FR naast elkaar ontbreken (<a href="#s4-2">4.2</a>). Die gegevens elke keer in Excel aanvullen is net het manuele werk dat vermeden moet worden.</p>
+
+<h3 id="s5-1">5.1 Export via de database</h3>
+<p>Alles wordt in de database ingesteld, zonder module:</p>
+<ol>
+  <li><strong>Eigen velden op de productvariant</strong>: Franse omschrijving, min. aantal, B2B-prijs en, als <a href="#v1">vraag 1</a> dat vraagt, de adviesprijs.</li>
+  <li><strong>Een serveractie</strong> die die velden voor alle varianten invult. De serveractie rekent met de prijsberekening van Odoo zelf. Prijzen per maat (<a href="#s2-2">2.2</a>), het min. aantal volgens <a href="#s2-1">2.1</a> en, met een datumveld op de prijslijst, de prijzen op een gekozen datum (<a href="#v3">vraag 3</a>) komen er dus juist uit.</li>
+  <li><strong>Een exportsjabloon</strong> op de productvarianten met de kolommen uit <a href="#s1-1">1.1</a>. Dat is de gewone export van Odoo, die meteen een xlsx geeft. Filteren op merk of op gepubliceerde producten (<a href="#v4">vraag 4</a>) gebeurt in de lijst vóór de export.</li>
+</ol>
+<p>Voor elke export wordt eerst de serveractie gedraaid, zodat de velden de actuele prijzen bevatten. Daarna volgt de export met het sjabloon. Het resultaat is één doorlopende lijst met een kolom voor het merk, zonder indexblad of tabblad per merk.</p>
+
+<h3 id="s5-2">5.2 OCA-module met een eigen uitbreiding</h3>
+<p>De Odoo Community Association (OCA) onderhoudt een vrij beschikbare module om prijslijsten af te drukken en te exporteren, ook voor Odoo 18 (<em>product_pricelist_direct_print</em>, met een uitbreiding voor Excel). Ze doet al een groot deel van wat gevraagd is:</p>
+<ol>
+  <li>een keuze van prijslijst, taal en <strong>datum</strong> waarop de prijzen gelden (<a href="#v3">vraag 3</a>);</li>
+  <li>een keuze van producten, categorieën of enkel producten met een eigen prijs in de prijslijst (<a href="#v4">vraag 4</a>);</li>
+  <li>varianten tonen, sorteren op referentie en groeperen;</li>
+  <li>uitvoer als PDF of Excel, en de prijslijst rechtstreeks per mail naar klanten sturen.</li>
+</ol>
+<p>Wat de module niet heeft: de barcode, de referentie in een eigen kolom, het min. aantal per product met de prijs die daarbij hoort (<a href="#s2-1">2.1</a>), en NL en FR naast elkaar. Die stukken komen in een kleine eigen module bovenop de OCA-module. Desgewenst krijgt de Excel-lijst daar ook de vorm van de prijslijst 2026, met een indexblad en een tabblad per merk (<a href="#v2">vraag 2</a>).</p>
+<p>De prijs wordt berekend zoals Odoo dat bij een bestelling doet. Prijzen per maat (<a href="#s2-2">2.2</a>) en toekomstige prijzen (<a href="#s2-3">2.3</a>) komen er dus vanzelf juist in.</p>
+
+<h3 id="s5-3">5.3 Prijslijstrapport uitbreiden</h3>
+<p>Het bestaande prijslijstrapport aanvullen met barcode, referentie, taalkeuze en een prijs bij het min. aantal per product. Dat sluit aan bij de wens om het rapport op termijn als basis voor een catalogus te gebruiken. Het rapport blijft wel een scherm- en PDF-document. De Excel-export ervan is eenvoudig (één werkblad, geen opmaak) en zou mee aangepast moeten worden.</p>
+
+<h3 id="s5-4">5.4 Overzicht</h3>
+<table>
+  <tr><th></th><th>Voordelen</th><th>Nadelen</th></tr>
+  <tr><td><strong><a href="#s5-1">5.1</a> Export via de database</strong></td>
+      <td>Zonder module op productie te zetten; gewone export van Odoo, die al gekend is; NL en FR samen; min. aantal, prijs per maat en prijzen op een gekozen datum juist; kolommen in het exportsjabloon zelf aan te passen.</td>
+      <td>Twee stappen per export (eerst de serveractie, dan de export); de velden tonen de prijzen van de laatste keer dat de serveractie draaide; geen indexblad, tabblad per merk of opmaak zoals de prijslijst 2026; de berekening staat als code in de database, buiten versiebeheer.</td></tr>
+  <tr><td><strong><a href="#s5-2">5.2</a> OCA-module met een eigen uitbreiding</strong></td>
+      <td>Eén stap voor een volledige lijst in de gevraagde vorm; NL en FR samen; min. aantal, prijs per maat en prijzen op een gekozen datum juist; taalkeuze, productselectie, PDF, Excel en verzending per mail komen uit een module die door OCA onderhouden wordt; enkel de ontbrekende kolommen zijn eigen code.</td>
+      <td>Twee modules op productie te zetten (de OCA-module en de eigen uitbreiding) via een module-update; de eigen uitbreiding hangt af van hoe de OCA-module opgebouwd is.</td></tr>
+  <tr><td><strong><a href="#s5-3">5.3</a> Rapport uitbreiden</strong></td>
+      <td>Eén document voor scherm, PDF en Excel; basis voor een latere catalogus.</td>
+      <td>Maatwerk op een standaardrapport; de Excel-uitvoer blijft eenvoudig; NL en FR naast elkaar past niet in de opbouw van het rapport.</td></tr>
+</table>
+<p><a href="#s5-1">5.1</a> of <a href="#s5-2">5.2</a> sluit <a href="#s5-3">5.3</a> niet uit: 5.1 of 5.2 dekt de Excel-lijst voor klanten, 5.3 kan later volgen als de catalogus aan de orde is. 5.1 kan ook later nog vervangen worden door 5.2. Omdat de OCA-module ook PDF maakt, kan ze bovendien een basis zijn voor de catalogus.</p>
+
+<div class="vraag" id="v5"><strong>Vraag 5.</strong> Welke aanpak heeft de voorkeur voor de Excel-prijslijst: <a href="#s5-1">5.1</a> of <a href="#s5-2">5.2</a>?</div>
+
+</body>
+</html>

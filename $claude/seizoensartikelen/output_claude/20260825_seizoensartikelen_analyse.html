@@ -1,0 +1,486 @@
+<!doctype html><html lang="nl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seizoensartikelen — analyse</title>
+<style>
+:root{--fg:#1d2433;--muted:#5b6478;--accent:#875a7b;--accent-soft:#f3e8ee;
+--rule:#e3e6ed;--code-bg:#f4f5f7;--ok:#eef7ee;--ok-bd:#bcdfbc;--warn:#fff7e6;--warn-bd:#f0c36d;
+--bad:#fdecea;--bad-bd:#f0b3ac;--info:#eef4fb;--info-bd:#b8d0eb;}
+*,*::before,*::after{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+color:var(--fg);background:#fff;display:grid;grid-template-columns:320px minmax(0,1fr);min-height:100vh;}
+aside.toc{position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto;padding:1.4rem 1.2rem 2rem;
+border-right:1px solid var(--rule);background:#fafbfd;font-size:14px;}
+aside.toc h2{margin:0 0 .6rem;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);}
+aside.toc ol{list-style:none;padding:0;margin:0 0 1.2rem;}
+aside.toc ol ol{padding-left:.9rem;margin:.15rem 0 .35rem;border-left:2px solid var(--rule);}
+aside.toc a{display:block;padding:.2rem .4rem;color:var(--fg);text-decoration:none;border-radius:4px;}
+aside.toc a:hover{background:var(--accent-soft);color:var(--accent);}
+main{padding:2rem 2.4rem 4rem;max-width:1040px;}
+h1{margin:0 0 .3rem;font-size:26px;}
+.sub{color:var(--muted);margin:0 0 1.6rem;}
+h2{margin:2.2rem 0 .5rem;padding-bottom:.3rem;border-bottom:2px solid var(--accent);color:var(--accent);font-size:20px;}
+h3{margin:1.6rem 0 .4rem;font-size:16px;}
+p{margin:.5rem 0;}
+table{border-collapse:collapse;width:100%;margin:.6rem 0 1rem;font-size:14px;}
+th,td{text-align:left;vertical-align:top;padding:.5rem .6rem;border-bottom:1px solid var(--rule);}
+th{background:#fafbfd;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);}
+td.num{text-align:right;white-space:nowrap;}
+code{background:var(--code-bg);padding:.05em .35em;border-radius:4px;font-size:13px;
+font-family:ui-monospace,Menlo,Consolas,monospace;}
+pre{background:var(--code-bg);border:1px solid var(--rule);border-radius:8px;padding:.8rem 1rem;
+overflow-x:auto;font-size:13px;line-height:1.45;font-family:ui-monospace,Menlo,Consolas,monospace;}
+.box{border-radius:8px;padding:.8rem 1rem;margin:1rem 0;font-size:13.5px;border:1px solid;}
+.box-info{background:var(--info);border-color:var(--info-bd);}
+.box-ok{background:var(--ok);border-color:var(--ok-bd);}
+.box-warn{background:var(--warn);border-color:var(--warn-bd);}
+.box-bad{background:var(--bad);border-color:var(--bad-bd);}
+.box h3{margin:0 0 .35rem;}
+.muted{color:var(--muted);}
+ol.steps{list-style:none;counter-reset:step;padding:0;margin:1rem 0;}
+ol.steps>li{position:relative;padding:.55rem .6rem .55rem 2.4rem;border-bottom:1px solid var(--rule);}
+ol.steps>li::before{content:"";position:absolute;left:.55rem;top:.62rem;width:1.05rem;height:1.05rem;
+border:1.5px solid var(--accent);border-radius:4px;}
+ol.steps input{position:absolute;left:.5rem;top:.55rem;width:1.2rem;height:1.2rem;margin:0;opacity:0;cursor:pointer;}
+ol.steps input:checked+span::before{content:"\2713";position:absolute;left:.7rem;top:.5rem;color:var(--accent);font-weight:700;}
+ol.steps ul{margin:.4rem 0 0;padding-left:1.1rem;}
+ol.steps .stapnr{display:inline-block;min-width:2.6rem;font-weight:700;color:var(--accent);}
+.o_code{position:relative;}
+.o_code>button.o_copy{position:absolute;top:.5rem;right:.5rem;font:inherit;font-size:12px;line-height:1;
+padding:.3rem .6rem;cursor:pointer;color:var(--accent);background:#fff;border:1px solid var(--rule);
+border-radius:4px;opacity:.55;transition:opacity .15s;}
+.o_code:hover>button.o_copy{opacity:1;}
+.o_code>button.o_copy:hover{background:var(--accent-soft);}
+.o_code>button.o_copy.done{color:#198754;border-color:#9dcda3;opacity:1;}
+.o_code>pre{margin-top:0;}
+@media print{
+/* Op papier valt de zijbalk weg als kolom: de inhoudsopgave komt op een eigen
+   eerste blad, daarna loopt de tekst over de volle breedte. */
+body{display:block;font-size:10.5pt;print-color-adjust:exact;-webkit-print-color-adjust:exact;}
+aside.toc{position:static;height:auto;overflow:visible;border-right:none;background:#fff;
+  padding:0 0 1rem;break-after:page;}
+aside.toc ol{margin-bottom:.6rem;}
+aside.toc a{padding:.1rem 0;}
+main{padding:0;max-width:none;}
+h1{font-size:22px;}
+h2{margin-top:1.6rem;font-size:17px;break-after:avoid;}
+h3{font-size:14.5px;break-after:avoid;}
+/* Een kader of een tabelrij die over twee bladen valt, leest niet. */
+.box,tr,li{break-inside:avoid;}
+table{break-inside:auto;font-size:12px;}
+thead{display:table-header-group;}
+pre{white-space:pre-wrap;word-break:break-word;font-size:10px;}
+.o_code>button.o_copy{display:none;}
+ol.steps input{display:none;}
+ol.steps>li{padding-left:2.4rem;}
+}
+@media (max-width:800px){body{grid-template-columns:1fr;}
+aside.toc{position:relative;height:auto;border-right:0;border-bottom:1px solid var(--rule);}}
+</style></head>
+<body><aside class="toc"><h2>Inhoud</h2><ol>
+<li><a href="#vraag">De vraag</a></li>
+<li><a href="#nu">Hoe het er vandaag in staat</a>
+  <ol>
+    <li><a href="#nu-label">Het seizoenslabel, twee keer</a></li>
+    <li><a href="#nu-route">Routes</a></li>
+    <li><a href="#nu-prijs">Prijzen</a></li>
+    <li><a href="#nu-luc">Lucati</a></li>
+  </ol>
+</li>
+<li><a href="#kern">De vaststelling die alles stuurt</a></li>
+<li><a href="#mis">Waar het misloopt</a>
+  <ol>
+    <li><a href="#mis-route">Het product kan maar één routekeuze hebben</a></li>
+    <li><a href="#mis-prijs">Het product kan maar één prijs hebben</a></li>
+    <li><a href="#mis-voorraad">De voorraad kent geen seizoen</a></li>
+  </ol>
+</li>
+<li><a href="#route">Voorstellen voor de route</a>
+  <ol>
+    <li><a href="#route-a">A. De route op de orderlijn</a></li>
+    <li><a href="#route-b">B. Uit voorraad, en de rest bijbestellen</a></li>
+    <li><a href="#route-c">C. Niets automatiseren</a></li>
+  </ol>
+</li>
+<li><a href="#prijs">Voorstellen voor de prijs</a>
+  <ol>
+    <li><a href="#prijs-datum">Waarom van/tot hier niet werkt</a></li>
+    <li><a href="#prijs-a">A. Een prijslijst per seizoen</a></li>
+    <li><a href="#prijs-b">B. Het seizoen op de prijsregel</a></li>
+    <li><a href="#prijs-c">C. De prijs op de orderlijn</a></li>
+  </ol>
+</li>
+<li><a href="#splitsen">De weg die niet kan: splitsen per seizoen</a></li>
+<li><a href="#combinatie">Wat ik zou voorstellen</a></li>
+<li><a href="#vragen">Wat ik van de klant nodig heb</a></li>
+</ol></aside>
+<main>
+<h1>Seizoensartikelen</h1>
+<p class="sub">BAB &middot; Odoo 18.0 &middot; bedrijf Vasa International, en Lucati &middot; analyse, 25 augustus 2026</p>
+
+<h2 id="vraag">De vraag</h2>
+<p>Bij Vasa &mdash; en bij Lucati net zo &mdash; loopt hetzelfde artikel over meerdere collecties. Artikel
+<strong>175 Broek</strong> hoort bij Winter 26 én bij Summer 27. Het is één product in Odoo, met beide
+labels erop.</p>
+<p>Commercieel zijn het twee verschillende dingen:</p>
+<table>
+<thead><tr><th>Bij een bestelling voor&hellip;</th><th>moet er&hellip;</th><th>en kost het&hellip;</th></tr></thead>
+<tbody>
+<tr><td>het <strong>oude</strong> seizoen</td><td>enkel geleverd worden wat er in voorraad ligt &mdash; niets
+bijbestellen</td><td>de oude prijs</td></tr>
+<tr><td>het <strong>nieuwe</strong> seizoen</td><td>de bestelling doorlopen naar de leverancier
+(MTO)</td><td>de nieuwe prijs</td></tr>
+</tbody></table>
+<p>Op de verkooporder is het onderscheid er al: daar staat een seizoenslabel op. Maar route en prijs hangen
+in Odoo aan het <em>product</em>, en dat product is er maar één. Dat is de knoop.</p>
+
+<h2 id="nu">Hoe het er vandaag in staat</h2>
+<p>Nagekeken in de databankkopie van 18 juni 2026, waarin de Summer 27-oplading al staat, en in die van
+7 augustus voor de productiestand.</p>
+
+<h3 id="nu-label">Het seizoenslabel, twee keer</h3>
+<p>Er zijn twee losse labelsystemen in gebruik, en dat is geen fout &mdash; ze doen elk iets anders.</p>
+<table>
+<thead><tr><th>Waar</th><th>Model</th><th>Waarden</th><th>Wat het doet</th></tr></thead>
+<tbody>
+<tr><td>Op het product</td><td><code>product.tag</code></td>
+<td>Spring/Summer 26, Winter 26, Spring/Summer 27</td>
+<td>Zegt tot welke collecties een artikel behoort. Een artikel kan er meerdere dragen</td></tr>
+<tr><td>Op de verkooporder</td><td><code>crm.tag</code></td>
+<td>Spring/Summer 26, Winter 26, Spring/Summer 2027, Direct</td>
+<td>Zegt voor welk seizoen déze bestelling is</td></tr>
+</tbody></table>
+<p>Het orderlabel loopt door naar beneden, via twee velden die met Studio zijn toegevoegd:</p>
+<table>
+<thead><tr><th>Model</th><th>Veld</th><th>Soort</th></tr></thead>
+<tbody>
+<tr><td><code>sale.order.line</code></td><td><code>x_studio_order_tag_ids</code></td>
+<td>gerelateerd aan <code>order_id.tag_ids</code>, niet opgeslagen</td></tr>
+<tr><td><code>stock.move</code></td><td><code>x_sale_order_tag_ids</code></td>
+<td>gerelateerd aan <code>sale_line_id.order_id.tag_ids</code>, <strong>wel opgeslagen</strong></td></tr>
+</tbody></table>
+<div class="box box-ok">
+<h3>Dat het label op de voorraadbeweging staat, is winst</h3>
+<p>Omdat <code>x_sale_order_tag_ids</code> opgeslagen is en niet berekend, kan er op gefilterd en
+gegroepeerd worden in de voorraadlijsten en in de rapportage. Wat er per seizoen verkocht en geleverd is,
+is dus nu al uit te lezen. Die basis hoeft niet te veranderen; alles hieronder bouwt erop verder.</p>
+</div>
+<p class="muted">Eén kleinigheid: het orderlabel heet <em>Spring/Summer 2027</em> met vier cijfers, het
+productlabel <em>Spring/Summer 27</em> met twee. Nergens storend, maar bij het filteren en in rapporten
+leest het slordig. Bij gelegenheid gelijktrekken.</p>
+
+<h3 id="nu-route">Routes</h3>
+<p>Artikel 175 draagt vandaag de routes <em>Kopen</em> en <em>Aanvullen per order (MTO)</em>. Die MTO-route
+bevat voor Vasa één regel:</p>
+<table>
+<thead><tr><th>Regel</th><th>Van</th><th>Naar</th><th>Bevoorradingsmethode</th></tr></thead>
+<tbody>
+<tr><td>VAS: Voorraad &rarr; Customers (MTO)</td><td>VAS/Voorraad</td><td>Partners/Customers</td>
+<td><code>make_to_order</code></td></tr>
+</tbody></table>
+<p>Wat die methode doet: de leveringsbeweging wordt <strong>niet</strong> uit de voorraad gereserveerd, maar
+zet een nieuwe vraag door naar VAS/Voorraad. De route <em>Kopen</em> vangt die op en maakt er een
+aankooporder van. Zo komt de bestelling bij Karntner terecht.</p>
+<p>Er bestaat in Odoo 18 nog een derde methode, <code>mts_else_mto</code> &mdash; <em>uit voorraad nemen, en
+als het er niet is, een andere regel aanspreken</em>. Bij Babimex is daar een route voor
+(<em>Aanvullen per order (MTS-O)</em>, op WH/Stock). <strong>Bij Vasa niet.</strong> Die methode komt
+hieronder terug, want ze past mogelijk beter bij wat er gevraagd wordt.</p>
+
+<h3 id="nu-prijs">Prijzen</h3>
+<p>Vasa heeft drie prijslijsten:</p>
+<table>
+<thead><tr><th class="num">Id</th><th>Naam</th><th class="num">Regels</th><th class="num">Klanten</th><th>Opbouw</th></tr></thead>
+<tbody>
+<tr><td class="num">58</td><td>Verkoopsprijzen B2B (excl.btw) Vasa</td><td class="num">504</td><td class="num">68</td>
+<td>Vaste prijs per product</td></tr>
+<tr><td class="num">21</td><td>Adviesprijzen (incl. btw) Vasa</td><td class="num">505</td><td class="num">&mdash;</td>
+<td>Vaste prijs per product</td></tr>
+<tr><td class="num">59</td><td>Verkoopprijzen -10%</td><td class="num">1</td><td class="num">6</td>
+<td>Eén globale regel: 10&nbsp;% korting <em>op prijslijst 58</em></td></tr>
+</tbody></table>
+<p>Alle 1&nbsp;008 productregels zijn <em>vaste prijs</em> op productniveau, en <strong>geen enkele draagt een
+van- of tot-datum</strong>. De prijslijst zelf staat per klant ingesteld.</p>
+<p>Dat prijslijst 59 een percentage op 58 is, is belangrijk voor wat verderop volgt: de kortingsprijslijst
+heeft geen eigen prijzen, ze rekent door op de basis.</p>
+
+<h3 id="nu-luc">Lucati</h3>
+<p>Lucati heeft <strong>exact dezelfde opzet</strong> &mdash; dezelfde twee Studio-velden op de orderlijn en de
+voorraadbeweging &mdash; maar staat nog aan het begin: één seizoen, <em>Summer 27</em>, als producttag én als
+ordertag. Er is daar dus nog niets fout gelopen, en er is nog geen bestaande gegevensberg om door te
+worstelen.</p>
+<div class="box box-info">
+<p>Dat maakt Lucati de betere plek om een oplossing eerst uit te proberen. Wat daar bedacht wordt, is
+één op één over te zetten naar Vasa; omgekeerd zit Vasa met 452 Karntner-artikelen en lopende orders.</p>
+</div>
+
+<h2 id="kern">De vaststelling die alles stuurt</h2>
+<div class="box box-warn">
+<h3>Hetzelfde artikel houdt over de seizoenen heen dezelfde streepjescodes</h3>
+<p>Nagemeten op artikel 175: het heeft 126 varianten, alle 126 met een barcode. De 126 EAN-codes die
+Karntner in de Summer 27-lijst opgeeft zijn <strong>tot op het cijfer dezelfde</strong> als die al sinds
+Winter 26 in Odoo staan. Geen enkele afwijking.</p>
+</div>
+<p>Dat is geen detail. Odoo bewaakt de uniciteit van barcodes binnen een bedrijf: in
+<code>product.product</code> weigert <code>_check_barcode_uniqueness()</code> een code die al bij een ander
+product of een andere verpakking in gebruik is. Alle Karntner-artikelen staan op hetzelfde bedrijf, Vasa
+International.</p>
+<p>Daaruit volgt iets dwingends: <strong>Winter 26 en Summer 27 kunnen van artikel 175 geen twee aparte
+producten worden, en ook geen twee aparte varianten.</strong> De tweede zou dezelfde barcode nodig hebben en
+Odoo laat dat niet toe.</p>
+<p>Het is trouwens ook inhoudelijk juist dat het één artikel is: de leverancier stuurt dezelfde codes omdat
+het fysiek dezelfde broek is. Wat verschilt, is niet het artikel maar de <em>afspraak</em> waaronder het
+verkocht wordt &mdash; de prijs en de belofte over levering. En een afspraak hoort bij een order, niet bij
+een product.</p>
+<p>Die zin is de rode draad van de rest van dit document.</p>
+
+<h2 id="mis">Waar het misloopt</h2>
+
+<h3 id="mis-route">Het product kan maar één routekeuze hebben</h3>
+<p><code>route_ids</code> staat op <code>product.template</code>. Artikel 175 heeft MTO aan staan, want
+Summer 27 heeft dat nodig. Gevolg: een bestelling met het label <em>Winter 26</em> triggert diezelfde MTO en
+zet een aankooporder bij Karntner klaar &mdash; voor een collectie die niet meer bijbesteld hoort te worden.</p>
+<p>Zet men MTO uit, dan slaat het naar de andere kant om: Summer 27 vult niet meer aan en blijft wachten op
+voorraad die nooit komt. Er is geen instelling op het product die beide tegelijk kan.</p>
+
+<h3 id="mis-prijs">Het product kan maar één prijs hebben</h3>
+<p>Een prijslijstregel wijst naar een product en geeft een prijs. Twee regels voor hetzelfde product op
+dezelfde prijslijst kan wel, maar Odoo heeft dan geen enkel gegeven om te kiezen welke van de twee &mdash;
+het seizoen van de order speelt in de prijsberekening geen rol.</p>
+<p>Bij de Summer 27-oplading is dat al concreet geworden: artikel 175 stond op 13,19 en is naar 13,09
+gegaan. De oude prijs is daarmee weg. Een klant die vandaag nog Winter 26 bestelt, krijgt de Summer
+27-prijs.</p>
+
+<h3 id="mis-voorraad">De voorraad kent geen seizoen</h3>
+<p>Dit punt komt in de vraag niet voor, maar het zit eronder. In het magazijn ligt geen <em>Winter
+26-voorraad</em> en geen <em>Summer 27-voorraad</em> &mdash; er liggen stuks van artikel 175, in maat 38,
+kleur 10. Fysiek niet te onderscheiden, en met dezelfde barcode ook niet te scannen als verschillend.</p>
+<p>Zolang het oude seizoen enkel uit voorraad geleverd wordt en het nieuwe altijd bijbestelt, is dat geen
+probleem: het nieuwe seizoen raakt de bestaande stuks niet aan. Maar het roept wel een vraag op die de klant
+moet beantwoorden, en die staat <a href="#vragen">achteraan</a>.</p>
+
+<h2 id="route">Voorstellen voor de route</h2>
+<p>Alle drie gaan uit van hetzelfde vertrekpunt: <strong>het seizoenslabel op de order bepaalt wat er
+gebeurt</strong>, niet de instelling op het product.</p>
+
+<h3 id="route-a">A. De route op de orderlijn</h3>
+<p>Odoo heeft hier een standaardveld voor. <code>sale.order.line</code> draagt een veld
+<code>route_id</code>, uit de module <code>sale_stock</code>, dat per lijn een route kan opleggen. In de
+berekening van <code>is_mto</code> staat het zo:</p>
+<div class="o_code"><pre>product_routes = line.route_id or (product.route_ids + product.categ_id.total_route_ids)</pre></div>
+<p>De route op de lijn <strong>vervangt</strong> de routes van het product, ze komt er niet bij. Dezelfde
+voorrang geldt bij het zoeken naar de bevoorradingsregel: in <code>stock.rule._search_rule()</code> worden de
+meegegeven <code>route_ids</code> als eerste geprobeerd, en pas als die niets opleveren wordt er naar de
+productroutes gekeken.</p>
+<p>Dat maakt één kant van de ingreep overbodig. Het product houdt gewoon zijn normale route, en er wordt
+alléén iets op de lijn gezet wanneer er nabesteld moet worden:</p>
+<table>
+<thead><tr><th>Orderlabel</th><th>Route op de lijn</th><th>Gevolg</th></tr></thead>
+<tbody>
+<tr><td>oud seizoen</td><td><strong>niets</strong> &mdash; de lijn blijft leeg</td>
+<td>Valt terug op de productroute. Reserveert uit voorraad; is er niets, dan blijft de lijn wachten en wordt
+er niets besteld</td></tr>
+<tr><td>nieuw seizoen</td><td>Aanvullen per order (MTO)</td><td>Zet de vraag door naar de leverancier</td></tr>
+</tbody></table>
+<div class="box box-ok">
+<h3>Waarom dit de veilige kant is om op te falen</h3>
+<p>Alleen het nieuwe seizoen wordt overschreven, en de standaardtoestand is de onschuldige: niets
+bestellen. Slaat de automatisering een lijn over, dan levert die lijn uit voorraad &mdash; vervelend, maar
+zichtbaar en te herstellen. In de omgekeerde opzet, met MTO op het product en het oude seizoen dat
+overschreven moet worden, betekent een vergeten lijn een aankooporder bij Karntner voor een collectie die
+niet meer besteld hoort te worden. Dat merkt niemand tot de goederen binnenkomen.</p>
+<p>Er is nog een praktisch voordeel: de gewone leverroute hoeft niet selecteerbaar te zijn op de
+verkooporder. Ze wordt immers nooit expliciet gekozen. Het vinkje <code>sale_selectable</code>, dat bij Vasa
+alleen aan staat voor MTO en Cross-docking, blijft dus zoals het is.</p>
+</div>
+<div class="box box-warn">
+<h3>Wat er wél moet gebeuren</h3>
+<p><strong>MTO moet van het product af.</strong> Dat is de enige wijziging aan de stamgegevens, en ze is
+onvermijdelijk: een lijn zonder route valt terug op de productroutes, en staat MTO daar nog bij, dan bestelt
+het oude seizoen alsnog bij. De route <em>Kopen</em> blijft wel staan &mdash; die is nodig, zie
+hieronder.</p>
+</div>
+<p><strong>Volgt de aankoop dan nog?</strong> Ja, en dat is niet vanzelfsprekend, dus nagekeken in de code.
+Wanneer de MTO-regel afgaat, komen de <code>route_ids</code> van de lijn op de voorraadbeweging terecht
+(<code>stock.rule._get_stock_move_values()</code>) en gaan ze mee naar de vervolgvraag
+(<code>stock.move._prepare_procurement_values()</code>, sleutel <code>route_ids</code>). Die vervolgvraag
+zoekt een regel voor VAS/Voorraad <em>binnen de MTO-route</em> &mdash; en de MTO-route heeft er geen: haar
+enige Vasa-regel loopt van VAS/Voorraad naar Partners/Customers. Dus valt hij terug op de productroutes,
+vindt daar <em>Kopen</em>, en maakt het aankooporder. Precies zoals nu.</p>
+<div class="box box-ok">
+<h3>En de picking-keten blijft dezelfde</h3>
+<p>Een zorg die ik had en die niet blijkt te kloppen: MTO levert niet in minder stappen dan een gewone
+verkoop. De MTO-regel voor Vasa (regel&nbsp;20) start met bewerkingstype <em>Picken</em> vanuit
+VAS/Voorraad, net als de gewone leverregel (regel&nbsp;27), en de push-regel naar <em>Leveringen</em> pakt
+daarna in beide gevallen over. Oud en nieuw seizoen doorlopen dus dezelfde twee stappen; voor het magazijn
+verandert er niets.</p>
+</div>
+<p>Het invullen van die route hoort niet met de hand te gebeuren. Dat kan met een automatisering op de
+verkooporder die bij het bevestigen &mdash; of bij het wijzigen van het label &mdash; MTO op de lijnen zet
+waar het label om het nieuwe seizoen gaat. Bij BAB mogen modules, dus dat kan netjes in code; bij Lucati
+ook.</p>
+<p class="muted">Voordeel van deze weg: één veld op het product uit, verder geen wijziging aan de
+stamgegevens, geen nieuwe producten, geen nieuwe varianten. Het product blijft één product, precies zoals de
+barcodes vereisen.</p>
+
+<h3 id="route-b">B. Uit voorraad, en de rest bijbestellen</h3>
+<p>Een variant op A, voor het nieuwe seizoen. In plaats van kale MTO krijgt de lijn een route met
+bevoorradingsmethode <code>mts_else_mto</code>: <em>neem uit voorraad wat er ligt, en trigger voor de rest
+een andere regel</em>. Dat is standaard Odoo 18, en bij Babimex bestaat er al een route mee.</p>
+<p>Of dit beter is dan A hangt volledig af van één antwoord: <strong>mag een bestelling voor het nieuwe
+seizoen stuks meenemen die er al liggen?</strong> Zijn die stuks fysiek identiek &mdash; en dat zijn ze, zie
+de barcodes &mdash; dan is bijbestellen terwijl de kast vol staat zonde. Maar mogelijk is de bestaande
+voorraad al toegezegd aan lopende orders van het oude seizoen, en dan moet het nieuwe seizoen er
+afblijven.</p>
+<p>Deze route bestaat bij Vasa nog niet en zou aangemaakt moeten worden, naar het model van die bij
+Babimex.</p>
+
+<h3 id="route-c">C. Niets automatiseren</h3>
+<p>Het product op <em>Kopen</em> alleen zetten, geen MTO, en de aankopen voor het nieuwe seizoen apart
+plannen &mdash; met de bestaande lijst van openstaande verkooporders per seizoenslabel als vertrekpunt.</p>
+<p>Dat vraagt geen enkele aanpassing en geen module. Het legt het werk bij de aankoper, en het risico is dat
+een order over het hoofd gezien wordt. Voor een handvol artikelen werkt het; voor 452 niet. Ik zet het erbij
+omdat het de nulmeting is waartegen A en B afgewogen horen te worden.</p>
+
+<h2 id="prijs">Voorstellen voor de prijs</h2>
+
+<h3 id="prijs-datum">Waarom van/tot hier niet werkt</h3>
+<p>De vaststelling in de vraag klopt, en het is nuttig om precies te weten waaróm. De velden
+<code>date_start</code> en <code>date_end</code> op een prijslijstregel worden vergeleken met de
+<strong>datum van de order</strong>. Ze zeggen "deze prijs geldt in deze periode", niet "deze prijs hoort bij
+deze collectie".</p>
+<p>Zolang beide seizoenen tegelijk verkocht worden, overlappen de twee perioden en zijn beide regels op
+dezelfde dag geldig. Odoo neemt er dan één &mdash; de eerste op volgorde &mdash; en dat is niet te sturen
+met het seizoen. Van/tot is dus geen halve oplossing die verder opgerekt kan worden; het meet gewoon iets anders.</p>
+<p class="muted">Ter zijde: vandaag draagt geen enkele van de 1&nbsp;008 prijsregels een van- of tot-datum,
+dus er gaat ook niets verloren door deze weg te laten vallen.</p>
+
+<h3 id="prijs-a">A. Een prijslijst per seizoen</h3>
+<p>De prijs komt uit een prijslijst, en welke prijslijst een order gebruikt is per order te bepalen. Dus:
+één set prijslijsten per seizoen, en het seizoenslabel kiest de juiste.</p>
+<table>
+<thead><tr><th>Vandaag</th><th>Wordt</th></tr></thead>
+<tbody>
+<tr><td>Verkoopsprijzen B2B (excl.btw) Vasa</td><td>&hellip; Winter 26 &nbsp;+&nbsp; &hellip; Summer 27</td></tr>
+<tr><td>Adviesprijzen (incl. btw) Vasa</td><td>&hellip; Winter 26 &nbsp;+&nbsp; &hellip; Summer 27</td></tr>
+<tr><td>Verkoopprijzen -10%</td><td>&hellip; Winter 26 &nbsp;+&nbsp; &hellip; Summer 27</td></tr>
+</tbody></table>
+<p>Drie prijslijsten worden er zes. Dat valt mee, en het aantal groeit niet onbeperkt: een collectie die
+uitverkocht is, wordt gearchiveerd.</p>
+<p>De kortingsprijslijst vraagt wel aandacht. <em>Verkoopprijzen -10%</em> heeft geen eigen prijzen; ze rekent
+10&nbsp;% korting op prijslijst 58. Die verwijzing wijst naar één vaste basis, dus ook die prijslijst moet
+per seizoen bestaan en naar de juiste basis wijzen. Zes prijslijsten, waarvan twee met één regel.</p>
+<div class="box box-warn">
+<h3>Waar deze weg schuurt</h3>
+<p>De prijslijst is in Odoo een <strong>eigenschap van de klant</strong>: ze staat op de klantfiche en komt
+vandaar op de order. Het seizoen is een eigenschap van de <strong>order</strong>. Die twee in één veld
+proppen betekent dat de prijslijst op de order gaat afwijken van die op de klantfiche, en dat is verwarrend
+voor wie het niet weet.</p>
+<p>Het betekent ook dat de keuze automatisch moet: dezelfde automatisering die de route zet, zet ook de
+prijslijst. Gebeurt dat met de hand, dan is het een kwestie van tijd voor er een order met de verkeerde
+prijslijst doorgaat &mdash; en dat merkt niemand, want er komt gewoon een prijs uit.</p>
+<p>En: klanten met een eigen afwijkende prijslijst vermenigvuldigen mee. Bij Vasa zijn dat er nu twee soorten
+(68 klanten op de gewone, 6 op de -10%), dus het blijft klein. Groeit dat aantal, dan groeit deze oplossing
+mee in de verkeerde richting.</p>
+</div>
+
+<h3 id="prijs-b">B. Het seizoen op de prijsregel</h3>
+<p>De nettere vorm van hetzelfde idee: niet de prijslijst splitsen, maar de <em>regel</em> een seizoen geven.
+Een veld op <code>product.pricelist.item</code> &mdash; leeg betekent "geldt altijd" &mdash; en de
+prijsberekening laten overslaan wat niet bij het seizoen van de order past.</p>
+<p>Voordelen: één prijslijst per klantsoort, zoals nu; de klantfiche blijft kloppen; een nieuw seizoen is een
+extra regel en geen extra prijslijst; en een artikel dat maar in één collectie zit heeft gewoon één regel
+zonder seizoen.</p>
+<p>Nadeel: het is maatwerk, en het raakt de prijsberekening &mdash; het stuk dat op elke offerte, elke order
+en elke webshoppagina draait. Dat is te doen en te testen, maar het is geen vinkje.</p>
+<p>Deze weg is de moeite als het aantal seizoenen blijft groeien of als er meer klantprijslijsten bijkomen.
+Voor twee seizoenen en drie prijslijsten is voorstel A sneller klaar.</p>
+
+<h3 id="prijs-c">C. De prijs op de orderlijn</h3>
+<p>De prijs helemaal buiten de prijslijst houden en op de orderlijn laten invullen vanuit een
+seizoenstabel. Ik zet het erbij voor de volledigheid, maar ik zou het afraden: de prijslijst is de plek waar
+Odoo prijzen verwacht, en alles wat eromheen loopt &mdash; kortingen, de webshop, de rapportage over
+marges &mdash; werkt dan niet meer mee.</p>
+
+<h2 id="splitsen">De weg die niet kan: splitsen per seizoen</h2>
+<p>De eerste ingeving bij dit soort vragen is: maak er twee producten van, <em>175 Broek W26</em> en
+<em>175 Broek S27</em>. Dan lost alles zich vanzelf op &mdash; eigen prijs, eigen routes, eigen voorraad,
+eigen historiek.</p>
+<p>Dat kan hier niet, en het is goed om te weten waarom, want de vraag komt anders bij elk gesprek terug.</p>
+<table>
+<thead><tr><th>Bezwaar</th><th>Wat het betekent</th></tr></thead>
+<tbody>
+<tr><td><strong>De barcodes botsen</strong></td><td>Beide zouden dezelfde 126 EAN-codes nodig hebben en Odoo
+weigert een dubbele barcode binnen een bedrijf. Dit is een harde grens, geen ongemak</td></tr>
+<tr><td>De voorraad splitst mee</td><td>Fysiek identieke stuks komen in twee tellingen terecht. Wie het
+magazijn inloopt kan niet zien welke stuks bij welk product horen</td></tr>
+<tr><td>Scannen wordt onmogelijk</td><td>Eén streepje, twee producten &mdash; de scanner kan niet kiezen</td></tr>
+<tr><td>De stamgegevens verdubbelen</td><td>452 Karntner-artikelen worden er 452 per seizoen, met alle
+kenmerkwaarden, prijzen en leveranciersgegevens erbij</td></tr>
+</tbody></table>
+<p>Dezelfde bezwaren gelden voor de tussenvorm waarin het seizoen een <em>kenmerk</em> wordt, met waarden
+W26 en S27. Dan verdubbelt de variantenmatrix, en elke variant heeft nog steeds die ene barcode nodig.</p>
+<div class="box box-info">
+<p>De uitzondering die dit zou omkeren: als Karntner ooit <strong>wél</strong> nieuwe EAN-codes uitgeeft
+voor een nieuwe collectie van hetzelfde artikelnummer. Dan zijn het ook voor de buitenwereld twee artikelen
+en is splitsen niet alleen mogelijk maar juist. Bij artikel 175 is dat niet gebeurd; of dat een regel is of
+toeval, weet de klant beter dan ik.</p>
+</div>
+
+<h2 id="combinatie">Wat ik zou voorstellen</h2>
+<p>Als vertrekpunt voor het gesprek, niet als beslissing:</p>
+<table>
+<thead><tr><th>Onderdeel</th><th>Voorstel</th><th>Waarom</th></tr></thead>
+<tbody>
+<tr><td>Route</td><td><a href="#route-a">A</a>, met <a href="#route-b">B</a> als het antwoord op de
+voorraadvraag "ja" is</td>
+<td>Gebruikt een standaardveld dat Odoo al voor dit doel heeft. Enige wijziging aan de stamgegevens: MTO van
+het product af. Alleen het nieuwe seizoen wordt overschreven, dus een gemiste lijn levert uit voorraad in
+plaats van onterecht bij te bestellen</td></tr>
+<tr><td>Prijs</td><td><a href="#prijs-a">A</a> om te beginnen, <a href="#prijs-b">B</a> als het aantal
+seizoenen of prijslijsten groeit</td>
+<td>Zes prijslijsten zijn te overzien. B is netter maar raakt de prijsberekening, en dat is een zwaardere
+ingreep voor hetzelfde resultaat</td></tr>
+<tr><td>Product</td><td>Niets splitsen</td><td>De barcodes laten het niet toe, en het is inhoudelijk
+hetzelfde artikel</td></tr>
+<tr><td>Waar eerst</td><td>Lucati</td><td>Eén seizoen, geen bestaande gegevens, dezelfde opzet. Wat daar
+werkt, gaat naar Vasa</td></tr>
+</tbody></table>
+<p>Route en prijs komen dan uit dezelfde bron: het seizoenslabel op de order. Eén automatisering zet beide,
+op hetzelfde moment. Dat is meteen ook de enige plek waar het fout kan gaan, wat het testen overzichtelijk
+houdt.</p>
+<div class="box box-info">
+<h3>Artikel 175 loopt niet meer fout</h3>
+<p>Zolang MTO nog aan het product hangt, triggert élke bestelling van artikel 175 een aankoop &mdash; ook
+een met label Winter 26. In de praktijk kan dat nu niets meer aanrichten: <strong>er is geen voorraad meer
+van 175 en er staat geen enkele orderlijn open.</strong> Nagekeken in de kopieën van 18&nbsp;juni en
+7&nbsp;augustus, beide keren nul en nul, en dat strookt met de productiestand.</p>
+<p>Het is dus geen brandje dat geblust moet worden vóór het gesprek. Wel het bewijs dat de opzet niet
+schaalt: bij het volgende artikel dat in twee collecties valt én voorraad heeft, gebeurt het wel.</p>
+</div>
+
+<h2 id="vragen">Wat ik van de klant nodig heb</h2>
+<p>Dit zijn de vragen waarop de keuze hierboven staat of valt. Ze gaan geen van alle over Odoo.</p>
+<ol class="steps">
+<li><label><input type="checkbox"><span></span><span class="stapnr">1</span><strong>Kan één bestelling twee
+seizoenen bevatten?</strong> Zo ja, dan valt de prijslijst-per-order weg en blijft alleen het seizoen op de
+<em>lijn</em> over &mdash; dat verandert het voorstel wezenlijk. Het orderlabel is technisch een
+meervoudig veld, dus het kan vandaag al.</label></li>
+<li><label><input type="checkbox"><span></span><span class="stapnr">2</span><strong>Mag een bestelling voor
+het nieuwe seizoen stuks meenemen die al in voorraad liggen?</strong> Ja &rarr; voorstel B voor de route
+(uit voorraad, rest bijbestellen). Nee &rarr; voorstel A, altijd bijbestellen.</label></li>
+<li><label><input type="checkbox"><span></span><span class="stapnr">3</span><strong>Wat gebeurt er met een
+bestelling voor het oude seizoen als de voorraad op is?</strong> Blijft ze open staan, wordt ze geannuleerd,
+of wordt er in dat geval tóch besteld? Vandaag blijft ze wachten.</label></li>
+<li><label><input type="checkbox"><span></span><span class="stapnr">4</span><strong>Hoe lang blijft een oude
+collectie verkoopbaar?</strong> Dat bepaalt hoeveel seizoenen er tegelijk actief zijn, en dus of de
+prijslijsten hanteerbaar blijven of dat het veld op de prijsregel nodig is.</label></li>
+<li><label><input type="checkbox"><span></span><span class="stapnr">5</span><strong>Geeft Karntner ooit nieuwe
+EAN-codes voor hetzelfde artikelnummer in een nieuwe collectie?</strong> Bij artikel 175 niet &mdash; de 126
+codes zijn identiek. Als dat een vaste gewoonte is, ligt de hele analyse vast. Als het per collectie
+verschilt, moet het per artikel bekeken worden.</label></li>
+<li><label><input type="checkbox"><span></span><span class="stapnr">6</span><strong>Moet de klant op de
+webshop of in een klantenportaal het onderscheid zien?</strong> Zo ja, dan komt er een vraag bij die hier
+niet behandeld is: één product met twee prijzen is op een webshoppagina niet uit te leggen.</label></li>
+</ol>
+</main>
+</body></html>

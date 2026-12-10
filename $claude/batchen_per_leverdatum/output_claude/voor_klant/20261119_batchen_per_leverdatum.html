@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bab18: Batchen per leverdatum</title>
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; color: #1d2433; }
+  h1 { font-size: 1.6rem; margin-bottom: .3rem; }
+  h1 .bestand { font-size: .55em; font-weight: normal; color: #8a93a5; white-space: nowrap; }
+  h2 { font-size: 1.15rem; margin-top: 2rem; padding-top: .8rem; border-top: 1px solid #e3e6ed; }
+  h3 { font-size: 1rem; margin: 1.4rem 0 .3rem; }
+  h2, h3 { scroll-margin-top: 1rem; }
+  p.intro { color: #5b6478; }
+  table { border-collapse: collapse; width: 100%; font-size: .9rem; margin: .5rem 0 .8rem; }
+  th, td { border: 1px solid #e3e6ed; padding: .3rem .5rem; text-align: left; vertical-align: top; }
+  th { background: #f4f5f7; }
+  td.n, th.n { text-align: right; white-space: nowrap; }
+  ol { margin: .3rem 0; }
+  ol[type="a"] > li { margin: .2rem 0; }
+  .kader { background: #fff7e6; border-left: 4px solid #f0c36d; padding: .6rem .9rem; margin: .8rem 0; }
+  .stand { background: #f1f3f6; border-left: 4px solid #8a93a5; padding: .6rem .9rem; margin: .8rem 0; }
+  .vraag { background: #eef4fd; border-left: 4px solid #4a7bd0; padding: .6rem .9rem; margin: .8rem 0; }
+  nav.toc { background: #f9fafb; border: 1px solid #e3e6ed; border-radius: 6px; padding: .8rem 1rem .9rem; margin: 1.6rem 0 .5rem; }
+  nav.toc h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: #5b6478; margin: 0 0 .4rem; padding: 0; border: 0; }
+  nav.toc ol { margin: 0; padding-left: 1.3rem; }
+  nav.toc ol.sub { list-style: none; padding-left: 1rem; margin: .1rem 0 .2rem; font-size: .95em; }
+  nav.toc li { margin: .15rem 0; }
+  nav.toc a { color: #1d2433; text-decoration: none; }
+  nav.toc a:hover { text-decoration: underline; }
+  @media screen and (min-width: 1280px) {
+    body { margin-left: max(330px, calc((100vw - 900px) / 2)); }
+    nav.toc { position: fixed; top: 1rem; left: 1rem; width: 290px; max-height: calc(100vh - 2rem); overflow-y: auto; margin: 0; font-size: .85rem; box-sizing: border-box; }
+  }
+  @page { size: A4; margin: 15mm; }
+  @media print {
+    body { width: 186mm; max-width: 186mm; margin: 0; padding: 0; font-size: 10pt; line-height: 1.45; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    h1, h2, h3 { break-after: avoid; }
+      table, tr, .kader, .stand, .vraag, nav.toc { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<h1>Batchen per leverdatum <span class="bestand">(20261119_batchen_per_leverdatum.html)</span></h1>
+<p class="intro">Vasa International · 19 november 2026 · Pickbonnen van orders met een later seizoen, zoals Spring/Summer 2027, mogen niet in de batches terechtkomen van wat nu eerst geleverd moet worden.</p>
+
+<nav class="toc">
+<h2>Inhoud</h2>
+<ol>
+  <li><a href="#s1">Hoe een pickbon vandaag in een batch komt</a>
+    <ol class="sub">
+      <li><a href="#s1-1">1.1 Eén batch per contact</a></li>
+      <li><a href="#s1-2">1.2 Wat dat betekent voor Spring/Summer 2027</a></li>
+    </ol>
+  </li>
+  <li><a href="#s2">De leverdatum in Odoo</a></li>
+  <li><a href="#s3">Mogelijkheden</a>
+    <ol class="sub">
+      <li><a href="#s3-1">3.1 Reserveren voor de geplande datum</a></li>
+      <li><a href="#s3-2">3.2 Batchen vanaf de leverdatum</a></li>
+      <li><a href="#s3-3">3.3 Batches met de hand maken</a></li>
+      <li><a href="#s3-4">3.4 De mogelijkheden naast elkaar</a></li>
+    </ol>
+  </li>
+  <li><a href="#s4">Uitwerking van 3.2</a>
+    <ol class="sub">
+      <li><a href="#s4-1">4.1 Wat er verandert</a></li>
+      <li><a href="#s4-2">4.2 Wanneer een pickbon in een batch komt</a></li>
+      <li><a href="#s4-3">4.3 Samen of apart per leverdatum</a></li>
+      <li><a href="#s4-4">4.4 Waar de datum vandaan komt</a></li>
+      <li><a href="#s4-5">4.5 Wat hetzelfde blijft</a></li>
+    </ol>
+  </li>
+</ol>
+</nav>
+
+<h2 id="s1">1. Hoe een pickbon vandaag in een batch komt</h2>
+
+<h3 id="s1-1">1.1 Eén batch per contact</h3>
+<p>Op de bewerkingsoorten <em>Picken</em> en <em>Leveringen</em> van Vasa International staat <em>Automatische batches</em> aan, gegroepeerd op <em>Contact</em>. Odoo zoekt een batch voor een pickbon op het moment dat die op <em>Beschikbaar</em> komt, dus zodra de goederen gereserveerd zijn. Heeft die klant al een open batch, in concept of in uitvoering, dan komt de pickbon daarbij. Anders opent Odoo een nieuwe batch.</p>
+<p>Odoo 18 kan de automatische batches op vijf manieren groeperen: per contact, land, bronlocatie, bestemmingslocatie of vervoerder. Groeperen op datum of op label kan niet. Odoo houdt dus geen rekening met het moment waarop een order geleverd moet worden: elke pickbon die beschikbaar wordt, komt in de batch van die klant.</p>
+<div class="stand"><strong>Stand:</strong> <em>Picken</em> en <em>Leveringen</em> groeperen alleen op <em>Contact</em>, zonder maximum aantal lijnen of bonnen. Hetzelfde geldt voor <em>Pick</em> en <em>Delivery Orders</em> bij Babimex.</div>
+
+<h3 id="s1-2">1.2 Wat dat betekent voor Spring/Summer 2027</h3>
+<p>Alle artikels op deze pickbonnen lopen via <em>Aanvullen op order (MTO)</em>. Bij zo'n lijn reserveert Odoo de pickbon meteen wanneer de inkoop binnenkomt. Komen de goederen van Spring/Summer 2027 binnen, dan worden die pickbonnen dus in één keer beschikbaar. Ze komen dan in de batch van de klant, naast alles wat er voor die klant nog openstaat van Winter 26 of Direct, ook als ze pas later geleverd mogen worden.</p>
+<div class="stand"><strong>Stand:</strong> bij Vasa International staan 32 pickbonnen open. Ze horen allemaal bij een order met het label Spring/Summer 2027, staan op <em>In afwachting van een andere bewerking</em> en zitten nog in geen enkele batch. De inkooporders ervoor zijn bevestigd en worden vanaf 1 februari 2027 verwacht. Op dit moment staat er bij Vasa geen enkele batch open.</div>
+
+<h2 id="s2">2. De leverdatum in Odoo</h2>
+<p>Het verkooporder heeft een standaardveld <em>Leverdatum</em>. Odoo neemt die datum over als <em>Deadline</em> op de pickbon en de levering. Wordt de leverdatum later nog aangepast, dan past Odoo de deadline mee aan.</p>
+<p>Alle mogelijkheden hieronder werken op die datum. Een order zonder leverdatum blijft lopen zoals nu.</p>
+<div class="stand"><strong>Stand:</strong> op geen enkel bevestigd order van Vasa International is de <em>Leverdatum</em> ingevuld, ook niet op de 32 orders van Spring/Summer 2027.</div>
+
+<h2 id="s3">3. Mogelijkheden</h2>
+
+<h3 id="s3-1">3.1 Reserveren voor de geplande datum</h3>
+<p>Op een bewerkingsoort kan de <em>Reserveringsmethode</em> van <em>Bij bevestiging</em> naar <em>Voor geplande datum</em> gezet worden, met een aantal <em>Dagen</em>. Odoo reserveert dan pas zoveel dagen vóór de datum. Een pickbon die nog niet gereserveerd is, wordt niet beschikbaar en gaat dus ook niet in een batch.</p>
+<p>Voor MTO-lijnen werkt dat niet. Komt de inkoop binnen, dan reserveert Odoo de gekoppelde pickbon meteen en negeert het die datum. Bij Vasa lopen de openstaande pickbonnen volledig via MTO. Deze instelling helpt dus alleen voor artikels die uit voorraad komen, zoals bij <em>Aanvullen per order (MTS-O)</em>.</p>
+
+<h3 id="s3-2">3.2 Batchen vanaf de leverdatum</h3>
+<p>Een kleine module laat een pickbon pas in een batch gaan wanneer zijn leverdatum dichtbij komt. Tot dan is hij gereserveerd en beschikbaar, maar staat hij buiten de batches. Elke ochtend zet Odoo de pickbonnen waarvan de dag aangebroken is in een batch, volgens dezelfde regels als nu. Het werkt ook voor MTO, omdat niet de reservatie maar de batch wacht. Het staat uitgewerkt in <a href="#s4">4</a>.</p>
+
+<h3 id="s3-3">3.3 Batches met de hand maken</h3>
+<p><em>Automatische batches</em> gaat uit op <em>Picken</em>. De batches worden dan zelf gemaakt vanuit de lijst met pickbonnen: filteren op deadline of label, de bonnen aanvinken en <em>Toevoegen aan batch</em>.</p>
+
+<h3 id="s3-4">3.4 De mogelijkheden naast elkaar</h3>
+<table>
+  <tr><th>Mogelijkheid</th><th>Voordelen</th><th>Nadelen</th></tr>
+  <tr><td><a href="#s3-1">3.1 Reserveren voor de geplande datum</a></td><td>Standaard Odoo, alleen een instelling. Voorraad wordt niet te vroeg vastgelegd voor een later order.</td><td>Geen effect op MTO-lijnen, dus vandaag op geen enkele openstaande pickbon van Vasa. Werkt op de geplande datum, niet rechtstreeks op de leverdatum.</td></tr>
+  <tr><td><a href="#s3-2">3.2 Batchen vanaf de leverdatum</a></td><td>Werkt ook voor MTO. De batches blijven automatisch; het magazijn ziet alleen wat nu geleverd moet worden. Orders zonder leverdatum lopen zoals nu.</td><td>Maatwerk, dat bij een overstap naar een volgende versie mee nagekeken moet worden. Werkt alleen als de leverdatum ingevuld is (of de labeldatum, zie <a href="#s4-4">4.4</a>).</td></tr>
+  <tr><td><a href="#s3-3">3.3 Batches met de hand maken</a></td><td>Standaard Odoo. Volledige controle over wat samen gaat.</td><td>Dagelijks handwerk voor elke klant, en een pickbon die vergeten wordt, staat op geen enkel briefje. Dat is net wat de automatische batches moesten voorkomen.</td></tr>
+</table>
+<p>3.1 en 3.2 sluiten elkaar niet uit. Gaat Vasa voor sommige artikels naar MTS-O, dan voorkomt 3.1 dat een order van een later seizoen nu al voorraad vastlegt die een order van vandaag nodig heeft.</p>
+
+<h2 id="s4">4. Uitwerking van 3.2</h2>
+
+<h3 id="s4-1">4.1 Wat er verandert</h3>
+<ol type="a">
+  <li>Op de bewerkingsoort komt bij <em>Automatische batches</em> een veld bij: <em>Batchen vanaf … dagen voor de leverdatum</em>. Staat er niets in, dan werkt die bewerkingsoort zoals nu. Zo kan het eerst bij Vasa aangezet worden en bij Babimex later of niet.</li>
+  <li>Een pickbon waarvan de leverdatum verder weg ligt dan dat aantal dagen, gaat nog niet in een batch, ook niet als hij al beschikbaar is.</li>
+  <li>In de lijst met verplaatsingen komt een filter <em>Wacht op leverdatum</em>. Zo is in één oogopslag te zien wat al klaarligt voor later.</li>
+  <li>Elke ochtend zet een geplande actie de pickbonnen waarvan de dag gekomen is in een batch, op dezelfde manier als Odoo dat nu doet: bij de open batch van die klant, of in een nieuwe.</li>
+  <li>Hetzelfde geldt voor <em>Leveringen</em>. Een levering wacht toch al op haar pickbon, dus daar verandert in de praktijk weinig.</li>
+</ol>
+
+<h3 id="s4-2">4.2 Wanneer een pickbon in een batch komt</h3>
+<p>Voorbeeld met 7 dagen:</p>
+<table>
+  <tr><th>Order</th><th>Leverdatum</th><th>Goederen beschikbaar</th><th>In een batch op</th></tr>
+  <tr><td>Winter 26, zonder leverdatum</td><td>—</td><td>vandaag</td><td>vandaag, zoals nu</td></tr>
+  <tr><td>Spring/Summer 2027</td><td>1 maart 2027</td><td>1 februari 2027</td><td>22 februari 2027</td></tr>
+  <tr><td>Spring/Summer 2027</td><td>10 februari 2027</td><td>15 februari 2027</td><td>15 februari 2027, meteen bij ontvangst</td></tr>
+</table>
+<p>Een leverdatum die al voorbij is, telt als "nu": de pickbon gaat meteen in een batch.</p>
+<div class="vraag" id="v1"><strong>Vraag 1.</strong> Hoeveel dagen vóór de leverdatum mag een pickbon in een batch komen? Dat is de tijd die het magazijn nodig heeft om te picken, in te pakken en te verzenden.</div>
+
+<h3 id="s4-3">4.3 Samen of apart per leverdatum</h3>
+<p>Met <a href="#s4-2">4.2</a> alleen komen alle pickbonnen van een klant die binnen de marge vallen samen in één batch, ook als hun leverdatum enkele dagen verschilt. Daarnaast kan de leverdatum ook een tweede groepering worden, naast <em>Contact</em>: een klant krijgt dan een aparte batch per leverdatum, met die datum in de omschrijving van de batch (bijvoorbeeld "<em>naam klant</em>, levering vanaf 01/03/2027").</p>
+<table>
+  <tr><th></th><th>Voordelen</th><th>Nadelen</th></tr>
+  <tr><td>Samen per klant</td><td>Eén batch per klant, één zending, zoals nu.</td><td>De orders in een batch hebben niet allemaal dezelfde leverdatum.</td></tr>
+  <tr><td>Apart per leverdatum</td><td>Elke batch hoort bij precies één leverdatum.</td><td>Een klant kan tegelijk meerdere batches hebben die samen vertrekken, en dus meer briefjes en meer scanwerk.</td></tr>
+</table>
+<div class="vraag" id="v2"><strong>Vraag 2.</strong> Moeten de pickbonnen van een klant binnen de marge samen in één batch, of apart per leverdatum?</div>
+
+<h3 id="s4-4">4.4 Waar de datum vandaan komt</h3>
+<p>Er zijn twee manieren om aan de datum te komen:</p>
+<ol type="a">
+  <li><strong>Per order.</strong> Het standaardveld <em>Leverdatum</em> op het verkooporder (zie <a href="#s2">2</a>). Elk order kan een eigen datum krijgen. Wie het order invoert, moet de datum wel telkens invullen. Voor de 32 bestaande orders van Spring/Summer 2027 moet de datum achteraf nog ingevuld worden; dat kan in één keer.</li>
+  <li><strong>Per label.</strong> Het label (bijvoorbeeld Spring/Summer 2027) krijgt een veld <em>Leveren vanaf</em>. Elk order met dat label krijgt die datum automatisch, ook de bestaande. Er moet niets per order ingevuld worden, maar alle orders van een seizoen krijgen dan dezelfde datum. Een order met een eigen leverdatum houdt die van het order.</li>
+</ol>
+<div class="vraag" id="v3"><strong>Vraag 3.</strong> Moet de datum per order ingevuld worden, of mag ze van het label komen (met de leverdatum van het order als uitzondering)?</div>
+
+<h3 id="s4-5">4.5 Wat hetzelfde blijft</h3>
+<ol type="a">
+  <li>De reservatie verandert niet. Een MTO-lijn wordt nog altijd gereserveerd zodra haar inkoop binnenkomt. Die goederen zijn voor dat order ingekocht, dus ze kunnen geen order van vandaag in de weg zitten.</li>
+  <li>Met de hand een pickbon aan een batch toevoegen blijft altijd mogelijk, ook vóór zijn dag. Zo kan een order toch vroeger vertrekken als de klant dat wil.</li>
+  <li>Orders zonder leverdatum, en zonder label met een datum als <a href="#s4-4">4.4</a> per label wordt, lopen zoals vandaag.</li>
+  <li>Bewerkingsoorten zonder <em>Automatische batches</em> blijven onaangeroerd.</li>
+</ol>
+
+</body>
+</html>

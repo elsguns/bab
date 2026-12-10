@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bab18: Twee losse stuks in output</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; color: #1d2433; }
+  html { scroll-behavior: smooth; }
+  h1 { font-size: 1.6rem; margin-bottom: .3rem; }
+  h1 .bestand { font-size: .55em; font-weight: normal; color: #8a93a5; white-space: nowrap; }
+  h3 { font-size: 1rem; margin: 1.4rem 0 .3rem; }
+  h2 { font-size: 1.15rem; margin-top: 2rem; padding-top: .8rem; border-top: 1px solid #e3e6ed; }
+  h2, h3 { scroll-margin-top: 1rem; }
+  p.intro { color: #5b6478; }
+  table { border-collapse: collapse; width: 100%; font-size: .9rem; margin: .5rem 0 .8rem; }
+  th, td { border: 1px solid #e3e6ed; padding: .3rem .5rem; text-align: left; vertical-align: top; }
+  th { background: #f4f5f7; }
+  td.n, th.n { text-align: right; white-space: nowrap; }
+  ul, ol { margin: .3rem 0; }
+  .kader { background: #fff7e6; border-left: 4px solid #f0c36d; padding: .6rem .9rem; margin: .8rem 0; }
+  .klaar { background: #eaf6ec; border-left: 4px solid #7ac142; padding: .6rem .9rem; margin: .8rem 0; }
+  .bron { color: #5b6478; font-size: .9rem; }
+  .ja { color: #2e7d32; font-weight: 600; }
+  .nee { color: #b3261e; font-weight: 600; }
+  nav.toc { background: #f9fafb; border: 1px solid #e3e6ed; border-radius: 6px; padding: .8rem 1rem .9rem; margin: 1.6rem 0 .5rem; }
+  nav.toc h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: #5b6478; margin: 0 0 .4rem; padding: 0; border: 0; }
+  nav.toc ol { margin: 0; padding-left: 1.3rem; }
+  nav.toc ol.sub { list-style: none; padding-left: 1rem; margin: .1rem 0 .2rem; font-size: .95em; }
+  nav.toc li { margin: .15rem 0; }
+  nav.toc a { color: #1d2433; text-decoration: none; }
+  nav.toc a:hover { text-decoration: underline; }
+  @media screen and (min-width: 1100px) {
+    nav.toc { position: fixed; top: 0; left: 0; bottom: 0; width: 280px; margin: 0; border-radius: 0; border: 0; border-right: 1px solid #e3e6ed; overflow-y: auto; box-sizing: border-box; padding: 1rem 1rem 1.5rem; font-size: .9rem; z-index: 10; }
+    body { margin-left: 320px; margin-right: 1.5rem; }
+  }
+  @media print {
+    body { width: 186mm; max-width: 186mm; margin: 0; padding: 0; font-size: 10pt; line-height: 1.45; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    h1, h2 { break-after: avoid; }
+    table, tr, .kader, .klaar, nav.toc { break-inside: avoid; }
+    table { max-width: 100%; font-size: .93em; }
+    th, td { padding: .3rem .45rem; overflow-wrap: anywhere; }
+    th { white-space: nowrap; }
+  }
+</style>
+</head>
+<body>
+
+<h1>Twee losse stuks in output <span class="bestand">(20261009_losse_stuks_in_output.html)</span></h1>
+<p class="intro">Babimex, 9 oktober 2026. In <code>WH/Output</code> staan twee stuks waar geen enkele
+levering op wacht. Deze nota legt uit hoe ze daar terechtkwamen en welke correctie nodig is. Er gebeurt
+pas iets in Odoo na afstemming.</p>
+
+<nav class="toc">
+<h2>Inhoud</h2>
+<ol>
+  <li><a href="#s1">Wat er in output staat</a></li>
+  <li><a href="#s2">Hoe ze daar kwamen</a>
+    <ol class="sub">
+      <li><a href="#s2a">2a. Nautic Navy/White — S02575</a></li>
+      <li><a href="#s2b">2b. XP Marvel Warm Taupe — S03636</a></li>
+    </ol>
+  </li>
+  <li><a href="#s3">Waarom dit een probleem is</a></li>
+  <li><a href="#s4">Correctie</a></li>
+  <li><a href="#s5">Hoe het voortaan te vermijden</a></li>
+  <li><a href="#s6">Af te stemmen</a></li>
+</ol>
+</nav>
+
+<h2 id="s1">1. Wat er in output staat</h2>
+<p>Van alles wat in <code>WH/Output</code> staat, is alles voorbehouden voor een levering, behalve deze
+twee stuks:</p>
+<table>
+  <tr><th>Artikel</th><th class="n">Aantal</th><th>In output sinds</th><th>Order</th><th>Klant</th></tr>
+  <tr><td>[10005-01] Nautic Navy/White</td><td class="n">1</td><td>27-04-2026 (WH/PICK/01825)</td><td>S02575</td><td>Personeel</td></tr>
+  <tr><td>[BQ10114N3DLE220] XP Marvel Warm Taupe</td><td class="n">1</td><td>05-08-2026 (WH/PICK/03016)</td><td>S03636</td><td>Tibou &amp; Tiloulou</td></tr>
+</table>
+<p>Bij Vasa International (<code>VAS/Uitgaand</code>) is alles voorbehouden. Daar is niets te doen.</p>
+
+<h2 id="s2">2. Hoe ze daar kwamen</h2>
+<p>Beide gevallen volgen hetzelfde patroon. De pickbon werd gevalideerd, het stuk stond in output, en
+daarna werd de leveringsbon geannuleerd. Op die geannuleerde leveringsbon werd vervolgens een retour
+gemaakt. De pickbon zelf is nooit teruggedraaid.</p>
+
+<h3 id="s2a">2a. Nautic Navy/White — S02575</h3>
+<table>
+  <tr><th>Datum</th><th>Bon</th><th>Wat er gebeurde</th></tr>
+  <tr><td>27-04</td><td>WH/PICK/01825</td><td>1 stuk van stock naar output</td></tr>
+  <tr><td>05-05</td><td>WH/OUT/01800</td><td>leveringsbon geannuleerd; het stuk blijft in output</td></tr>
+  <tr><td>05-05</td><td>WH/IN/00176</td><td>retour van de geannuleerde WH/OUT/01800: 1 stuk "van de klant" in stock</td></tr>
+  <tr><td>18-05</td><td>WH/PICK/01976</td><td>opnieuw 1 stuk van stock naar output</td></tr>
+  <tr><td>18-05</td><td>WH/OUT/01957</td><td>dat stuk geleverd</td></tr>
+</table>
+<p>Gevolg: de retour bracht een stuk in stock dat nooit bij de klant geweest is, en het eerste stuk staat
+nog altijd in output. Op S02575 staat het geleverde aantal op 0, terwijl er wel degelijk 1 stuk
+geleverd is (WH/OUT/01957 min de retour WH/IN/00176). Het artikel is daardoor niet gefactureerd. Voor
+een personeelsorder kan dat de bedoeling zijn.</p>
+
+<h3 id="s2b">2b. XP Marvel Warm Taupe — S03636</h3>
+<table>
+  <tr><th>Datum</th><th>Bon</th><th>Wat er gebeurde</th></tr>
+  <tr><td>05-08</td><td>WH/PICK/03016</td><td>1 stuk van stock naar output</td></tr>
+  <tr><td>06-08</td><td>WH/OUT/02747</td><td>leveringsbon geannuleerd; het stuk blijft in output</td></tr>
+  <tr><td>06-08</td><td>WH/IN/00317</td><td>retour van de geannuleerde WH/OUT/02747: 1 stuk "van de klant" in stock</td></tr>
+  <tr><td>27-08</td><td>INV/2026/01081</td><td>factuur met een lijn <strong>−1 × XP Marvel Warm Taupe, −29,17 EUR</strong></td></tr>
+</table>
+<p>Gevolg: hetzelfde als bij 2a, en daarbovenop staat het geleverde aantal op S03636 op −1. Odoo
+factureert op geleverde aantallen, dus kreeg Tibou &amp; Tiloulou op INV/2026/01081 een
+negatieve lijn van 29,17 EUR (excl. btw) voor een schoen die nooit vertrokken is.</p>
+
+<h2 id="s3">3. Waarom dit een probleem is</h2>
+<ol>
+  <li><strong>Er staat in Odoo één stuk te veel.</strong> Per artikel telt Odoo het stuk in output én het
+  stuk dat de retour in stock zette. Fysiek is er maar één.</li>
+  <li><strong>Het stuk in output is voor geen enkele order bruikbaar.</strong> Een levering neemt alleen
+  wat haar eigen pickbon in output gezet heeft. Een nieuwe order haalt dus altijd opnieuw uit stock.</li>
+  <li><strong>Het telt wel mee als voorraad</strong>, ook op de webshop.</li>
+</ol>
+
+<h2 id="s4">4. Correctie</h2>
+<p>Eerst fysiek nakijken, per artikel: hoeveel stuks liggen er in het rek, en ligt er nog iets in de
+outputzone?</p>
+<p><strong>4.1 Voorraad.</strong> De eenvoudigste correctie is een voorraadaanpassing op
+<code>WH/Output</code> naar 0 voor beide artikelen. Ligt het stuk fysiek toch nog in output, dan eerst
+terug in het rek leggen en daarna dezelfde correctie doen. In beide gevallen klopt stock daarna met de
+telling. Wijkt de telling in het rek af, dan stock in dezelfde beweging op het getelde aantal zetten.</p>
+<p><strong>4.2 S03636 en de factuur.</strong> De lijn −29,17 EUR op INV/2026/01081 is een korting die
+niet bedoeld was. Twee mogelijkheden:</p>
+<ol>
+  <li>laten zoals het is en het als commerciële korting beschouwen, of</li>
+  <li>het bedrag opnieuw aanrekenen met een factuur van 1 × XP Marvel Warm Taupe aan 29,17 EUR.</li>
+</ol>
+<p>Het geleverde aantal −1 op S03636 blijft in beide gevallen staan. Het zegt dat de order per saldo één
+stuk terugkreeg. Voor de voorraad heeft dat geen gevolg meer na 4.1.</p>
+<p><strong>4.3 S02575.</strong> Op het geleverde aantal en de facturatie is alleen iets te doen als
+een personeelsorder wel gefactureerd moet worden.</p>
+
+<h2 id="s5">5. Hoe het voortaan te vermijden</h2>
+<p>Wordt een order afgezegd terwijl de pickbon al gevalideerd is, dan:</p>
+<ol>
+  <li>de leveringsbon annuleren, en</li>
+  <li>een <strong>retour op de pickbon</strong> maken (van output terug naar stock), niet op de
+  leveringsbon.</li>
+</ol>
+<p>Een retour hoort alleen op een leveringsbon die gevalideerd is, dus als het pakket echt vertrokken
+is. Dit staat ook in de handleiding voor het corrigeren van uitleveringen.</p>
+<p class="bron">Het blokkeren van "meer scannen dan gevraagd" in de barcode-app, dat er binnenkort bijkomt,
+voorkomt een ander soort fout (een stuk te veel scannen op een levering). Het verandert niets aan dit
+patroon.</p>
+
+<h2 id="s6">6. Af te stemmen</h2>
+<ol>
+  <li>De fysieke telling van beide artikelen (rek en output).</li>
+  <li>Mag ik de voorraadaanpassing uit 4.1 uitvoeren, of gebeurt dat in het magazijn?</li>
+  <li>S03636: de −29,17 EUR laten of opnieuw aanrekenen (4.2)?</li>
+  <li>S02575: moet een personeelsorder gefactureerd worden (4.3)?</li>
+</ol>
+
+</body>
+</html>

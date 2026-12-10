@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bab18: Alle artikels naar MTS-O</title>
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; color: #1d2433; }
+  h1 { font-size: 1.6rem; margin-bottom: .3rem; }
+  h1 .bestand { font-size: .55em; font-weight: normal; color: #8a93a5; white-space: nowrap; }
+  h2 { font-size: 1.15rem; margin-top: 2rem; padding-top: .8rem; border-top: 1px solid #e3e6ed; }
+  h3 { font-size: 1rem; margin: 1.4rem 0 .3rem; }
+  h2, h3 { scroll-margin-top: 1rem; }
+  p.intro { color: #5b6478; }
+  table { border-collapse: collapse; width: 100%; font-size: .9rem; margin: .5rem 0 .8rem; }
+  th, td { border: 1px solid #e3e6ed; padding: .3rem .5rem; text-align: left; vertical-align: top; }
+  th { background: #f4f5f7; }
+  td.n, th.n { text-align: right; white-space: nowrap; }
+  ol { margin: .3rem 0; }
+  .kader { background: #fff7e6; border-left: 4px solid #f0c36d; padding: .6rem .9rem; margin: .8rem 0; }
+  .stand { background: #f1f3f6; border-left: 4px solid #8a93a5; padding: .6rem .9rem; margin: .8rem 0; }
+  .vraag { background: #eef4fd; border-left: 4px solid #4a7bd0; padding: .6rem .9rem; margin: .8rem 0; }
+  nav.toc { background: #f9fafb; border: 1px solid #e3e6ed; border-radius: 6px; padding: .8rem 1rem .9rem; margin: 1.6rem 0 .5rem; }
+  nav.toc h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: #5b6478; margin: 0 0 .4rem; padding: 0; border: 0; }
+  nav.toc ol { margin: 0; padding-left: 1.3rem; }
+  nav.toc ol.sub { list-style: none; padding-left: 1rem; margin: .1rem 0 .2rem; font-size: .95em; }
+  nav.toc li { margin: .15rem 0; }
+  nav.toc a { color: #1d2433; text-decoration: none; }
+  nav.toc a:hover { text-decoration: underline; }
+  @media screen and (min-width: 1280px) {
+    body { margin-left: max(330px, calc((100vw - 900px) / 2)); }
+    nav.toc { position: fixed; top: 1rem; left: 1rem; width: 290px; max-height: calc(100vh - 2rem); overflow-y: auto; margin: 0; font-size: .85rem; box-sizing: border-box; }
+  }
+  @page { size: A4; margin: 15mm; }
+  @media print {
+    body { width: 186mm; max-width: 186mm; margin: 0; padding: 0; font-size: 10pt; line-height: 1.45; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    h1, h2, h3 { break-after: avoid; }
+    table, tr, .kader, .stand, .vraag, nav.toc { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<h1>Alle artikels naar MTS-O <span class="bestand">(20261119_alles_naar_mts_o.html)</span></h1>
+<p class="intro">Babimex en Vasa International · 19 november 2026 · Wens om alle artikels van beide bedrijven op de route <em>Aanvullen per order (MTS-O)</em> te zetten: eerst uit voorraad leveren, enkel het tekort bestellen.</p>
+
+<nav class="toc">
+  <h2>Inhoud</h2>
+  <ol>
+    <li><a href="#s1">MTO en MTS-O</a>
+      <ol class="sub">
+        <li><a href="#s1-1">1.1 Aanvullen op order (MTO)</a></li>
+        <li><a href="#s1-2">1.2 Aanvullen per order (MTS-O)</a></li>
+        <li><a href="#s1-3">1.3 Wanneer de inkoop binnenkomt</a></li>
+      </ol>
+    </li>
+    <li><a href="#s2">Stand op productie</a></li>
+    <li><a href="#s3">Wat de omzetting vraagt</a>
+      <ol class="sub">
+        <li><a href="#s3-1">3.1 Een regel voor elk magazijn</a></li>
+        <li><a href="#s3-2">3.2 Kopen en een leverancier op het artikel</a></li>
+        <li><a href="#s3-3">3.3 MTO van het artikel af</a></li>
+        <li><a href="#s3-4">3.4 Lopende orders</a></li>
+      </ol>
+    </li>
+    <li><a href="#s4">Gevolgen per bedrijf</a>
+      <ol class="sub">
+        <li><a href="#s4-1">4.1 Vasa International</a></li>
+        <li><a href="#s4-2">4.2 Babimex</a></li>
+      </ol>
+    </li>
+  </ol>
+</nav>
+
+<h2 id="s1">1. MTO en MTS-O</h2>
+
+<h3 id="s1-1">1.1 Aanvullen op order (MTO)</h3>
+<p>Elke orderlijn krijgt haar eigen inkoop, ook als het artikel in voorraad ligt. De pickbonlijn wordt vastgelegd aan die inkoop en wacht tot ze binnen is. Voorraad die al in het magazijn ligt, telt voor zo'n lijn niet mee.</p>
+
+<h3 id="s1-2">1.2 Aanvullen per order (MTS-O)</h3>
+<p>Bij het bevestigen van het order kijkt Odoo eerst naar de vrije voorraad. Wat er vrij ligt, wordt gereserveerd. Enkel voor het tekort komt er een concept-inkooporder bij de leverancier van het artikel. Is er genoeg vrije voorraad, dan komt er geen inkoop.</p>
+
+<h3 id="s1-3">1.3 Wanneer de inkoop binnenkomt</h3>
+<p>Bij MTO hoort de binnengekomen ontvangst bij één bepaalde pickbon, en gaat ze ook daarheen. Bij MTS-O is de inkoop voor het tekort niet aan het order gekoppeld. De goederen komen in de gewone voorraad en worden gereserveerd door de pickbon die het eerst aan de beurt is, volgens prioriteit en geplande datum. Dat kan een ander order zijn dan het order waarvoor besteld werd.</p>
+
+<h2 id="s2">2. Stand op productie</h2>
+<p>Telling van de actieve opslagbare artikels op 19 november 2026. Op de productcategorieën staan geen routes.</p>
+<table>
+  <tr><th></th><th class="n">Vasa International</th><th class="n">Babimex</th></tr>
+  <tr><td>Artikels</td><td class="n">780</td><td class="n">3.503</td></tr>
+  <tr><td>Op MTO</td><td class="n">490</td><td class="n">0</td></tr>
+  <tr><td>Op MTS-O</td><td class="n">0</td><td class="n">35</td></tr>
+  <tr><td>Op geen van beide</td><td class="n">290</td><td class="n">3.468</td></tr>
+  <tr><td>Met voorraad</td><td class="n">112</td><td class="n">2.650</td></tr>
+</table>
+<p>De 490 Vasa-artikels op MTO dragen het label Winter 26 (214), Spring/Summer 27 (275) of beide (1). Van de 290 andere zijn er 233 Spring/Summer 26 en 57 zonder label. Spring/Summer 26 werd nog via de AS400 ingekocht en kreeg daarom geen MTO.</p>
+
+<h2 id="s3">3. Wat de omzetting vraagt</h2>
+
+<h3 id="s3-1">3.1 Een regel voor elk magazijn</h3>
+<p>De route MTS-O heeft nu enkel een regel voor het magazijn Babimex (WH). Voor de magazijnen Vasa International (VAS) en bol.com (BOL) moet er een regel bij, met dezelfde opbouw als de bestaande MTO-regel van dat magazijn: van de voorraad naar Partners/Customers, via de pickbon. Zonder die regel kan geen enkel artikel van die magazijnen de route gebruiken.</p>
+
+<h3 id="s3-2">3.2 Kopen en een leverancier op het artikel</h3>
+<p>Ligt er te weinig vrije voorraad, dan moet Odoo het tekort kunnen bestellen. Daarvoor heeft het artikel de route <em>Kopen</em> nodig en een leverancier op het tabblad Inkoop. Ontbreekt een van beide, dan weigert Odoo het verkooporder te bevestigen zodra er een tekort is. De foutmelding zegt dan dat er geen regel of geen leveranciersprijs gevonden werd. Bij genoeg voorraad speelt dat niet.</p>
+<table>
+  <tr><th></th><th class="n">Vasa International</th><th class="n">Babimex</th></tr>
+  <tr><td>Zonder route Kopen</td><td class="n">0</td><td class="n">1.972</td></tr>
+  <tr><td>Zonder leverancier</td><td class="n">57</td><td class="n">1.591</td></tr>
+  <tr><td>Met Kopen én leverancier</td><td class="n">723</td><td class="n">1.502</td></tr>
+</table>
+<p>Kopen kan in één beweging op alle artikels gezet worden. De leveranciers moeten per artikel bekend zijn.</p>
+<div class="vraag" id="v1"><strong>Vraag 1.</strong> Bij de Babimex-artikels zonder leverancier: bij welke leverancier wordt er besteld, en kan dat per merk of per productcategorie vastgelegd worden?</div>
+
+<h3 id="s3-3">3.3 MTO van het artikel af</h3>
+<p>Een artikel met zowel MTO als MTS-O volgt de route die het eerst in de volgorde staat. Bij de 490 Vasa-artikels op MTO moet MTO er dus af, en MTS-O erop. De route Kopen blijft staan.</p>
+
+<h3 id="s3-4">3.4 Lopende orders</h3>
+<p>Een wijziging van de route geldt voor orders die daarna bevestigd worden. Bevestigde orders op MTO blijven aan hun inkoop vastgelegd. Ligt er voor zo'n order intussen vrije voorraad, dan blijft de werkwijze dezelfde als vandaag: de concept-inkooporder annuleren en daarna <em>Beschikbaarheid controleren</em> op de pickbon.</p>
+
+<h2 id="s4">4. Gevolgen per bedrijf</h2>
+
+<h3 id="s4-1">4.1 Vasa International</h3>
+<p>Op MTS-O wordt eerst de vrije voorraad van dezelfde variant gebruikt, ongeacht het seizoen waarvoor ze besteld werd. Een order voor Spring/Summer 27 neemt dus ook stuks die van Winter 26 overbleven, zolang het om hetzelfde artikel, dezelfde kleur en dezelfde maat gaat. Er wordt enkel ingekocht wat ontbreekt.</p>
+<table>
+  <tr><th>Voordelen</th><th>Nadelen</th></tr>
+  <tr><td>Overgebleven voorraad raakt verkocht, zonder concept-inkoop die eerst geannuleerd moet worden.</td><td>De koppeling tussen order en inkoop valt weg (<a href="#s1-3">1.3</a>): een binnengekomen levering kan naar een ander order gaan.</td></tr>
+  <tr><td>Geen dubbele inkoop voor stuks die al in het magazijn liggen.</td><td>Een order kan stuks van een ouder seizoen meekrijgen.</td></tr>
+</table>
+<div class="vraag" id="v2"><strong>Vraag 2.</strong> Mag een order uit voorraad van een ander seizoen geleverd worden?</div>
+<div class="vraag" id="v3"><strong>Vraag 3.</strong> Moeten de 233 artikels van Spring/Summer 26 ook naar MTS-O? Ze hebben Kopen en een leverancier, dus bij een tekort maakt Odoo dan een concept-inkooporder aan, terwijl dat seizoen via de AS400 ingekocht werd.</div>
+
+<h3 id="s4-2">4.2 Babimex</h3>
+<p>Bij Babimex staan de artikels vandaag op geen enkele aanvulroute. Een order wordt uit voorraad geleverd. Is er te weinig, dan wacht de pickbon tot er voorraad is, en komt er geen inkoop. Op MTS-O maakt Odoo bij elk tekort een concept-inkooporder aan bij de leverancier. Lopen er voor dezelfde leverancier al concept-inkooporders, dan worden de lijnen daaraan toegevoegd.</p>
+<table>
+  <tr><th>Voordelen</th><th>Nadelen</th></tr>
+  <tr><td>Geen enkel tekort blijft onopgemerkt: elk tekort staat als concept-inkoop klaar.</td><td>Bij veel kleine tekorten ontstaan veel concept-inkooplijnen, die naast de gewone bijbestelling van Babimex komen te staan.</td></tr>
+  <tr><td>Bij genoeg voorraad verandert er niets aan het leveren.</td><td>Zonder Kopen en leverancier kan een order met een tekort niet bevestigd worden (<a href="#s3-2">3.2</a>).</td></tr>
+</table>
+<div class="vraag" id="v4"><strong>Vraag 4.</strong> Hoe wordt de voorraad van Babimex vandaag bijbesteld: per tekort op een order, of op basis van een minimumvoorraad of een eigen planning? Moet een tekort op een order bij Babimex een concept-inkoop opleveren?</div>
+
+</body>
+</html>

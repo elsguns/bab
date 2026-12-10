@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bab18: Levering bij Vasa in één of twee stappen</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; color: #1d2433; }
+  html { scroll-behavior: smooth; }
+  h1 { font-size: 1.6rem; margin-bottom: .3rem; }
+  h1 .bestand { font-size: .55em; font-weight: normal; color: #8a93a5; white-space: nowrap; }
+  h4 { font-size: .95rem; margin: 1.2rem 0 .3rem; }
+  h5 { font-size: .9rem; font-style: italic; margin: 1rem 0 .3rem; }
+  h2, h3, h4, h5 { scroll-margin-top: 1rem; }
+  nav.toc ol.sub2 { padding-left: 1rem; }
+  h3 { font-size: 1.05rem; margin: 1.4rem 0 .3rem; }
+  h2 { font-size: 1.15rem; margin-top: 2rem; padding-top: .8rem; border-top: 1px solid #e3e6ed; }
+  h2, h3 { scroll-margin-top: 1rem; }
+  p.intro { color: #5b6478; }
+  table { border-collapse: collapse; width: 100%; font-size: .9rem; margin: .5rem 0 .8rem; }
+  th, td { border: 1px solid #e3e6ed; padding: .3rem .5rem; text-align: left; vertical-align: top; }
+  th { background: #f4f5f7; }
+  td.n, th.n { text-align: right; white-space: nowrap; }
+  ul, ol { margin: .3rem 0; }
+  .kader { background: #fff7e6; border-left: 4px solid #f0c36d; padding: .6rem .9rem; margin: .8rem 0; }
+  .klaar { background: #eaf6ec; border-left: 4px solid #7ac142; padding: .6rem .9rem; margin: .8rem 0; }
+  .bron { color: #5b6478; font-size: .9rem; }
+  .ja { color: #2e7d32; font-weight: 600; }
+  .nee { color: #b3261e; font-weight: 600; }
+  nav.toc { background: #f9fafb; border: 1px solid #e3e6ed; border-radius: 6px; padding: .8rem 1rem .9rem; margin: 1.6rem 0 .5rem; }
+  nav.toc h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: #5b6478; margin: 0 0 .4rem; padding: 0; border: 0; }
+  nav.toc ol { margin: 0; padding-left: 1.3rem; }
+  nav.toc ol.sub { list-style: none; padding-left: 1rem; margin: .1rem 0 .2rem; font-size: .95em; }
+  nav.toc li { margin: .15rem 0; }
+  nav.toc p.toc0 { margin: 0 0 .2rem; }
+  nav.toc p.toc0 a { color: #1d2433; text-decoration: none; }
+  nav.toc a { color: #1d2433; text-decoration: none; }
+  nav.toc a:hover { text-decoration: underline; }
+  @media screen and (min-width: 1100px) {
+    nav.toc { position: fixed; top: 0; left: 0; bottom: 0; width: 280px; margin: 0; border-radius: 0; border: 0; border-right: 1px solid #e3e6ed; overflow-y: auto; box-sizing: border-box; padding: 1rem 1rem 1.5rem; font-size: .9rem; z-index: 10; }
+    body { margin-left: 320px; margin-right: 1.5rem; }
+  }
+  @media print {
+    body { width: 186mm; max-width: 186mm; margin: 0; padding: 0; font-size: 10pt; line-height: 1.45; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    h1, h2 { break-after: avoid; }
+    table, tr, .kader, .klaar, nav.toc { break-inside: avoid; }
+    table { max-width: 100%; font-size: .93em; }
+    th, td { padding: .3rem .45rem; overflow-wrap: anywhere; }
+    th { white-space: nowrap; }
+  }
+  td:first-child > a[href^="#s"] { white-space: nowrap; }
+  figure { margin: .8rem 0 1.2rem; }
+  figure img { width: 100%; height: auto; border: 1px solid #e3e6ed; border-radius: 4px; }
+  figcaption { color: #5b6478; font-size: .9rem; margin-top: .3rem; }
+  @media print { figure { break-inside: avoid; } table.breek { break-inside: auto; } table.breek tr { break-inside: avoid; } table.breek td, table.breek th { overflow-wrap: normal; white-space: normal; } }
+
+  .vraag { background: #eef4fd; border-left: 4px solid #4a7bd0; padding: .6rem .9rem; margin: .8rem 0; }
+  @media print { .vraag { break-inside: avoid; } }
+  figure.schema svg { width: 100%; height: auto; display: block; }
+  figure.schema { border: 1px solid #e3e6ed; border-radius: 6px; padding: .6rem; }
+  td.neg { color: #b3261e; font-weight: 600; }
+</style>
+</head>
+<body>
+<h1>Levering bij Vasa in één of twee stappen <span class="bestand">(20261119_levering_vasa_een_of_twee_stappen.html)</span></h1>
+<p class="intro">Babimex · Vasa International · Odoo 18 · 19/11/2026. Correcties op de uitgaande beweging zijn moeilijk zolang de
+goederen in VAS/Uitgaand staan. Daarom de vraag: mogen de briefjes vroeger geprint worden, en kan de uitgaande beweging terug in
+één stap?</p>
+
+<div class="kader" id="conclusie"><strong>Conclusie.</strong> Een briefje van een pickbon die nog niet <em>Gereed</em> is,
+toont de reservatie van dat moment, niet wat er verdeeld werd. Dat geeft dubbels op papier, klanten die van de afdruk vallen en
+papier dat niet meer klopt met Odoo (<a href="#s2">2</a>). Eén stap lost dat niet op: het briefje moet dan altijd op een open
+leveringsbon (<a href="#s3">3</a>). Bij twee stappen gaat een gewijzigde bestelling eenvoudig via de verkooporder, maar pickfouten hangen af van de oorzaak (<a href="#s4-1">4.1</a>), of een
+briefje dat enkel toont wat nieuw is, waarmee één stap wel kan (<a href="#s4-2">4.2</a>).</div>
+
+<nav class="toc">
+<h2>Inhoud</h2>
+<ol>
+  <li><a href="#s1">De flow vandaag</a>
+    <ol class="sub"><li><a href="#s1-1">Voorbeeld</a></li></ol>
+  </li>
+  <li><a href="#s2">Briefjes vóór de pickbon klaar is</a></li>
+  <li><a href="#s3">De uitgaande beweging in één stap</a></li>
+  <li><a href="#s4">Andere aanpakken</a>
+    <ol class="sub">
+      <li><a href="#s4-1">4.1 Twee stappen: wat kan en wat niet</a>
+        <ol class="sub sub2"><li><a href="#s4-1-pickfouten">Pickfouten</a></li><li><a href="#s4-1-minder">Klant wil minder</a></li></ol></li>
+      <li><a href="#s4-2">4.2 Eén stap, briefje met enkel wat nieuw is</a>
+        <ol class="sub sub2"><li><a href="#s4-2-correcties">Correcties bij één stap</a></li></ol></li>
+    </ol>
+  </li>
+  <li><a href="#s5">Voor- en nadelen</a></li>
+</ol>
+</nav>
+
+<h2 id="s1">1. De flow vandaag</h2>
+<figure class="schema">
+<svg viewBox="0 0 1100 235" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif" font-size="13">
+  <defs><marker id="p1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b6478"/></marker></defs>
+  <g fill="#f4f5f7" stroke="#5b6478"><rect x="10" y="30" width="130" height="50" rx="6"/><rect x="480" y="30" width="130" height="50" rx="6"/><rect x="955" y="30" width="135" height="50" rx="6"/></g>
+  <g text-anchor="middle" fill="#1d2433" font-weight="600"><text x="75" y="52">VAS/Voorraad</text><text x="545" y="52">VAS/Uitgaand</text><text x="1022" y="60">Klant</text></g>
+  <g text-anchor="middle" fill="#5b6478"><text x="75" y="70">in het rek</text><text x="545" y="70">op de klantlocatie</text></g>
+  <g stroke="#5b6478" stroke-width="2" marker-end="url(#p1)"><line x1="142" y1="55" x2="477" y2="55"/><line x1="612" y1="55" x2="952" y2="55"/></g>
+  <g text-anchor="middle"><text x="310" y="18" fill="#1d2433">Uitgaand, stap 1</text><text x="310" y="44" fill="#5b6478">pickbon VAS/PICK</text>
+    <text x="782" y="18" fill="#1d2433">Uitgaand, stap 2</text><text x="782" y="44" fill="#5b6478">leveringsbon VAS/OUT</text></g>
+  <g stroke="#5b6478" fill="#ffffff"><rect x="155" y="92" width="100" height="32"/><rect x="260" y="92" width="100" height="32"/>
+    <rect x="627" y="92" width="100" height="32"/><rect x="732" y="92" width="100" height="32"/><rect x="837" y="92" width="100" height="32"/></g>
+  <rect x="365" y="92" width="100" height="32" fill="#eaf6ec" stroke="#7ac142" stroke-width="2"/>
+  <g text-anchor="middle" fill="#1d2433">
+    <text x="205" y="113">In afwachting</text><text x="310" y="113">Beschikbaar</text><text x="415" y="113" font-weight="600">Gereed</text>
+    <text x="677" y="113">In afwachting</text><text x="782" y="113">Beschikbaar</text><text x="887" y="113">Gereed</text>
+  </g>
+  <g text-anchor="middle" fill="#5b6478" font-size="12">
+    <text x="205" y="140">wacht op goederen</text><text x="310" y="140">gereserveerd</text><text x="415" y="140">verdeeld</text>
+    <text x="677" y="140">wacht op pickbon</text><text x="782" y="140">klaar op klantlocatie</text><text x="887" y="140">vertrokken</text>
+  </g>
+  <line x1="415" y1="146" x2="415" y2="168" stroke="#7ac142" stroke-width="2"/>
+  <rect x="345" y="168" width="140" height="50" rx="4" fill="#eaf6ec" stroke="#7ac142"/>
+  <text x="415" y="189" text-anchor="middle" font-weight="600">Briefje</text><text x="415" y="207" text-anchor="middle" fill="#5b6478">enkel bij Gereed</text>
+</svg>
+</figure>
+<p>De ontvangst reserveert de goederen op de wachtende pickbonnen. Het valideren van de pickbon legt in Odoo vast
+dat de goederen verdeeld zijn. Pas dan kan het briefje geprint worden, en daarmee verdeelt het magazijn de ontvangst over de
+klantlocaties. Sinds 1 oktober werden 220 pickbonnen en 69 leveringsbonnen gevalideerd. Er zijn er meer omdat per product
+ontvangen wordt, waardoor elke ontvangst een uitgaande (backorder-)pickbon geeft. Tussen de laatste pickbon en de
+leveringsbon zit gemiddeld 17 uur (mediaan; bij 1 op 10 meer dan 69 uur). Een correctie in die periode vraagt een pickretour.</p>
+
+<h3 id="s1-1">Voorbeeld</h3>
+<p>Voorbeeldklant C (stocklocatie 200) bestelt 10 T-shirts 24573 (order S03390). De leverancier levert eerst 6 stuks
+(VAS/IN/00089), daarna 4 (VAS/IN/00090). Na elke ontvangst wordt de pickbon gevalideerd: eerst VAS/PICK/00080 met 6 stuks,
+daarna de backorder VAS/PICK/00081 met 4.</p>
+<figure><img src="img/A_pick1_gereed.png" alt=""><figcaption>Briefje 1, op VAS/PICK/00080 (Gereed): de 6 stuks van de eerste
+ontvangst.</figcaption></figure>
+<figure><img src="img/A_pick2_gereed.png" alt=""><figcaption>Briefje 2, op VAS/PICK/00081 (Gereed): enkel de 4 stuks van de tweede
+ontvangst.</figcaption></figure>
+
+<h2 id="s2">2. Briefjes vóór de pickbon klaar is</h2>
+<p>Het briefje neemt de aantallen uit de pickbon. Is die <em>Gereed</em>, dan is dat wat verplaatst is, en dat verandert niet
+meer. Is die nog open, dan is het wat er op dat moment gereserveerd is, en dat kan nog verschuiven.</p>
+<figure class="schema">
+<svg viewBox="0 0 860 200" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif" font-size="13">
+  <g text-anchor="middle" fill="#5b6478" font-weight="600"><text x="330" y="18">Ontvangst 1: 6 stuks</text><text x="560" y="18">Ontvangst 2: 4 stuks</text><text x="780" y="18">Op papier</text></g>
+  <g font-weight="600" fill="#1d2433"><text x="5" y="62">Nu: pickbon Gereed</text><text x="5" y="122">Briefje op open pickbon</text><text x="5" y="182">Verschilbriefje (4.2)</text></g>
+  <g stroke="#e3e6ed"><line x1="0" y1="85" x2="860" y2="85"/><line x1="0" y1="145" x2="860" y2="145"/></g>
+  <g fill="#eaf6ec" stroke="#7ac142"><rect x="270" y="38" width="120" height="36" rx="4"/><rect x="500" y="38" width="120" height="36" rx="4"/><rect x="720" y="38" width="120" height="36" rx="4"/></g>
+  <g fill="#fdecea" stroke="#b3261e"><rect x="270" y="98" width="120" height="36" rx="4"/><rect x="500" y="98" width="120" height="36" rx="4"/><rect x="720" y="98" width="120" height="36" rx="4"/></g>
+  <g fill="#eef4fd" stroke="#4a7bd0"><rect x="270" y="158" width="120" height="36" rx="4"/><rect x="500" y="158" width="120" height="36" rx="4"/><rect x="720" y="158" width="120" height="36" rx="4"/></g>
+  <g text-anchor="middle" fill="#1d2433">
+    <text x="330" y="61">briefje 6</text><text x="560" y="61">briefje 4</text><text x="780" y="61" font-weight="600">10 = juist</text>
+    <text x="330" y="121">briefje 6</text><text x="560" y="121">herdruk 10</text><text x="780" y="121" font-weight="600" fill="#b3261e">16 = 6 dubbel</text>
+    <text x="330" y="181">briefje 6</text><text x="560" y="181">briefje +4</text><text x="780" y="181" font-weight="600">10 = juist</text>
+  </g>
+</svg>
+</figure>
+<p>Wat er misloopt als de beperking wegvalt:</p>
+<table>
+  <tr><th>Geval</th><th>Gevolg</th></tr>
+  <tr><td>Tweede ontvangst op dezelfde open pickbon</td><td>De herdruk toont het totaal, ook wat al verdeeld was (zie schema en
+      voorbeeld hieronder).</td></tr>
+  <tr><td>Pickbon zonder reservatie (er wachten er nu 32)</td><td>Leeg blad: de klant valt van de afdruk.</td></tr>
+  <tr><td>Op de pickbon minder gevalideerd dan geprint</td><td>De backorder-pickbon krijgt een eigen briefje met
+      stuks die al op het eerste stonden.</td></tr>
+  <tr><td>Orderaantal verlaagd, reservering geannuleerd, of te veel gescand op een andere bon</td><td>De reservatie verschuift na het
+      printen, zoals bij batch 02473. Het briefje klopt niet meer met Odoo.</td></tr>
+</table>
+<p>Voorbeeld: dezelfde bestelling voor Voorbeeldklant D (stocklocatie 201, S03391), met de pickbon VAS/PICK/00082 open tot
+alles binnen is.</p>
+<figure><img src="img/B1_open_pick_na_ontvangst_1.png" alt=""><figcaption>Briefje 1, na de eerste ontvangst: 6 stuks.</figcaption></figure>
+<figure><img src="img/B2_open_pick_na_ontvangst_2.png" alt=""><figcaption>Herdruk na de tweede ontvangst: 10 stuks. De 6 van briefje 1
+zitten er opnieuw in, en niets toont welke 4 nieuw zijn. Na <em>Reservering annuleren</em> geeft dezelfde pickbon een leeg
+blad, terwijl de 10 stuks op stocklocatie 201 liggen.</figcaption></figure>
+<div class="vraag" id="v1"><strong>Vraag 1.</strong> Wordt een pickbon soms gevalideerd vóór de goederen fysiek verdeeld zijn,
+alleen om te kunnen printen? Dan ontstaan de correcties eigenlijk op de leveringsbon.</div>
+
+<h2 id="s3">3. De uitgaande beweging in één stap</h2>
+<figure class="schema">
+<svg viewBox="0 0 1100 235" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif" font-size="13">
+  <defs><marker id="p3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b6478"/></marker></defs>
+  <g fill="#f4f5f7" stroke="#5b6478"><rect x="10" y="30" width="230" height="50" rx="6"/><rect x="955" y="30" width="135" height="50" rx="6"/></g>
+  <g text-anchor="middle" fill="#1d2433" font-weight="600"><text x="125" y="52">VAS/Voorraad</text><text x="1022" y="60">Klant</text></g>
+  <text x="125" y="70" text-anchor="middle" fill="#5b6478">gereserveerd, ligt al op de klantlocatie</text>
+  <line x1="242" y1="55" x2="952" y2="55" stroke="#5b6478" stroke-width="2" marker-end="url(#p3)"/>
+  <g text-anchor="middle"><text x="600" y="18" fill="#1d2433">Uitgaand, enige stap</text><text x="600" y="44" fill="#5b6478">leveringsbon VAS/OUT</text></g>
+  <g stroke="#5b6478" fill="#ffffff"><rect x="360" y="92" width="160" height="32"/><rect x="680" y="92" width="160" height="32"/></g>
+  <rect x="520" y="92" width="160" height="32" fill="#fdecea" stroke="#b3261e" stroke-width="2"/>
+  <g text-anchor="middle" fill="#1d2433"><text x="440" y="113">In afwachting</text><text x="600" y="113" font-weight="600">Beschikbaar</text><text x="760" y="113">Gereed</text></g>
+  <g text-anchor="middle" fill="#5b6478" font-size="12"><text x="440" y="140">wacht op ontvangst</text><text x="600" y="140">reservatie, kan verschuiven</text><text x="760" y="140">vertrokken: te laat</text></g>
+  <line x1="600" y1="146" x2="600" y2="168" stroke="#b3261e" stroke-width="2"/>
+  <rect x="530" y="168" width="140" height="50" rx="4" fill="#fdecea" stroke="#b3261e"/>
+  <text x="600" y="189" text-anchor="middle" font-weight="600">Briefje</text><text x="600" y="207" text-anchor="middle" fill="#5b6478">altijd op open bon</text>
+</svg>
+</figure>
+<table>
+  <tr><th>Eenvoudiger</th><th>Moeilijker</th></tr>
+  <tr><td>Eén uitgaande bon per order. Een correctie vóór het vertrek is een aanpassing van de leveringsbon, zonder pickretour.</td>
+      <td>Het briefje staat altijd op een open bon: alle gevallen uit <a href="#s2">2</a> gelden bij elke afdruk. Odoo weet niet wat al
+      op een klantlocatie ligt.</td></tr>
+</table>
+<p>De omschakeling vraagt een nieuwe versie van <code>bab_stock_delivery</code>, want het briefje weigert nu alles behalve een afgewerkte
+pickbon. De 32 wachtende pickbonnen blijven in twee stappen lopen tot ze afgewerkt zijn. Odoo laat het magazijn pas omzetten als VAS/Uitgaand leeg is (nagespeeld).</p>
+<div class="vraag" id="v2"><strong>Vraag 2.</strong> Welke correcties komen het vaakst voor bij Hilde: een verkeerd aantal op de
+pickbon, een verkeerd product, of een verlaagd of geannuleerd order? Niet elke correctie wordt eenvoudiger met één
+stap.</div>
+
+<h2 id="s4">4. Andere aanpakken</h2>
+<p>Het probleem zit niet in het aantal stappen, maar in wat het briefje toont: de verdeling van één ontvangst, of een reservatie die nog
+verschuift.</p>
+
+<h3 id="s4-1">4.1 Twee stappen: wat kan en wat niet</h3>
+<p><strong>De fase.</strong> De pickbon staat op <em>Gereed</em> en het briefje is geprint. De goederen liggen in VAS/Uitgaand,
+op de klantlocatie. De leveringsbon staat op <em>Beschikbaar</em>, want het vertrek is nog niet gebeurd. Nu blijkt dat er iets niet klopt,
+meestal een interne pickfout.</p>
+<p><strong>Welke aantallen.</strong> Drie velden op twee soorten documenten:</p>
+<table>
+  <tr><th>Document</th><th>Veld</th><th>Betekenis</th></tr>
+  <tr><td>Verkooporder, orderregel</td><td><em>Hoeveelheid</em></td><td>wat de klant besteld heeft</td></tr>
+  <tr><td>Leveringsbon, regel</td><td><em>Gevraagd</em></td><td>wat er moet vertrekken (volgt de Hoeveelheid van de verkooporder)</td></tr>
+  <tr><td>Leveringsbon, regel</td><td><em>Aantal</em></td><td>wat er gereserveerd of gescand is en bij het valideren vertrekt</td></tr>
+</table>
+<h4 id="s4-1-pickfouten">Pickfouten</h4>
+<div class="kader">Bij twee stappen hangt de juiste correctie van een pickfout af van wat er misliep. Werd de pickbon met te weinig
+gevalideerd, met te veel, of ligt er een beschadigd stuk? Telkens is er een andere route over twee bonnen, en voor een vervangstuk is
+er zelfs geen standaardpad. Dat is net wat het in gebruik te ingewikkeld maakt. Een eenvoudige vaste werkwijze voor pickfouten is er bij
+twee stappen dus niet. Bij één stap wel (<a href="#s4-2-correcties">4.2</a>).</div>
+
+<h4 id="s4-1-minder">Klant wil minder</h4>
+<p>Wijzigt de bestelling zelf, dan loopt de correctie via de verkooporder en doet Odoo de rest.</p>
+<figure class="schema">
+<svg viewBox="0 0 1100 425" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif" font-size="13">
+  <defs><marker id="p41" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b6478"/></marker>
+    <marker id="p41r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b3261e"/></marker>
+    <marker id="p41v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker></defs>
+  <g fill="#f4f5f7" stroke="#5b6478"><rect x="10" y="30" width="130" height="50" rx="6"/><rect x="480" y="30" width="130" height="50" rx="6"/><rect x="955" y="30" width="135" height="50" rx="6"/></g>
+  <g text-anchor="middle" fill="#1d2433" font-weight="600"><text x="75" y="52">VAS/Voorraad</text><text x="545" y="52">VAS/Uitgaand</text><text x="1022" y="60">Klant</text></g>
+  <g text-anchor="middle" fill="#5b6478"><text x="75" y="70">in het rek</text><text x="545" y="70">op de klantlocatie</text></g>
+  <g stroke="#5b6478" stroke-width="2" marker-end="url(#p41)"><line x1="142" y1="55" x2="477" y2="55"/><line x1="612" y1="55" x2="952" y2="55"/></g>
+  <g text-anchor="middle"><text x="310" y="18" fill="#1d2433">Uitgaand, stap 1</text><text x="310" y="44" fill="#5b6478">pickbon VAS/PICK</text>
+    <text x="782" y="18" fill="#1d2433">Uitgaand, stap 2</text><text x="782" y="44" fill="#5b6478">leveringsbon VAS/OUT</text></g>
+  <g stroke="#5b6478" fill="#ffffff"><rect x="155" y="92" width="100" height="32"/><rect x="260" y="92" width="100" height="32"/><rect x="627" y="92" width="100" height="32"/><rect x="837" y="92" width="100" height="32"/></g>
+  <rect x="365" y="92" width="100" height="32" fill="#5b6478" stroke="#5b6478"/>
+  <rect x="732" y="92" width="100" height="32" fill="#fff7e6" stroke="#f0c36d" stroke-width="2"/>
+  <g text-anchor="middle" fill="#1d2433"><text x="205" y="113">In afwachting</text><text x="310" y="113">Beschikbaar</text><text x="415" y="113" fill="#fff" font-weight="600">Gereed</text>
+    <text x="677" y="113">In afwachting</text><text x="782" y="113" font-weight="600">Beschikbaar</text><text x="887" y="113">Gereed</text></g>
+  <text x="415" y="140" text-anchor="middle" fill="#5b6478" font-size="12">briefje geprint</text>
+  <text x="782" y="140" text-anchor="middle" fill="#b07d12" font-size="12" font-weight="600">hier staan we</text>
+  <line x1="0" y1="155" x2="1100" y2="155" stroke="#e3e6ed"/><line x1="0" y1="262" x2="1100" y2="262" stroke="#e3e6ed"/>
+  <g font-weight="600" fill="#1d2433"><text x="10" y="200">Vandaag</text><text x="10" y="216" font-weight="normal" fill="#5b6478">met de hand</text>
+    <text x="10" y="300">Met 4.1</text><text x="10" y="316" font-weight="normal" fill="#5b6478">standaard Odoo</text></g>
+  <!-- vandaag -->
+  <g fill="#fdecea" stroke="#b3261e"><rect x="300" y="172" width="230" height="54" rx="5"/></g>
+  <g text-anchor="middle" fill="#1d2433"><text x="415" y="194">1. de juiste pickbon zoeken</text><text x="415" y="213">2. Retour → pickretour 1 stuk</text></g>
+  <g fill="#f4f5f7" stroke="#5b6478"><rect x="820" y="172" width="200" height="54" rx="5"/></g>
+  <g text-anchor="middle" fill="#1d2433"><text x="920" y="194">3. bij vertrek: Gevraagd 10,</text><text x="920" y="213">Aantal 9 → Geen backorder</text></g>
+  <g stroke="#8a93a5" stroke-dasharray="3 3"><line x1="415" y1="146" x2="415" y2="172"/></g>
+  <!-- met 4.1 -->
+  <defs><marker id="p41b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a7bd0"/></marker></defs>
+  <g fill="#eaf6ec" stroke="#7ac142"><rect x="120" y="280" width="200" height="54" rx="5"/><rect x="682" y="280" width="200" height="54" rx="5"/></g>
+  <g text-anchor="middle" fill="#1d2433"><text x="220" y="302" font-weight="600">1. Verkooporder</text><text x="220" y="321">Hoeveelheid 10 → 9</text>
+    <text x="782" y="302">2. Odoo zet vanzelf</text><text x="782" y="321">Gevraagd en Aantal 10 → 9</text></g>
+  <g fill="#eef4fd" stroke="#4a7bd0"><rect x="375" y="350" width="340" height="62" rx="5"/></g>
+  <g text-anchor="middle" fill="#1d2433"><text x="545" y="370">3. Odoo maakt pickretour VAS/PICKRET (1 stuk)</text><text x="545" y="388" fill="#5b6478">VAS/Uitgaand → VAS/Voorraad; als het stuk terug is:</text><text x="545" y="405" fill="#5b6478">Controleer beschikbaarheid + Bevestigen</text></g>
+  <g fill="#f4f5f7" stroke="#5b6478"><rect x="900" y="280" width="150" height="54" rx="5"/></g>
+  <g text-anchor="middle" fill="#1d2433"><text x="975" y="302">bij vertrek</text><text x="975" y="321" fill="#5b6478">niets extra</text></g>
+  <g stroke="#8a93a5" stroke-dasharray="3 3"><line x1="782" y1="146" x2="782" y2="280"/><line x1="920" y1="124" x2="920" y2="172"/><line x1="920" y1="226" x2="920" y2="280"/></g>
+  <line x1="322" y1="300" x2="679" y2="300" stroke="#2e7d32" stroke-width="2" marker-end="url(#p41v)"/>
+  <path d="M260,334 L260,381 L372,381" fill="none" stroke="#4a7bd0" stroke-width="2" marker-end="url(#p41b)"/>
+</svg>
+</figure>
+<p><strong>Vandaag</strong> wordt de correctie met de hand gedaan op de pickbon. Die moet eerst gevonden worden, en bij een order
+dat in delen ontvangen werd zijn dat er meerdere (VAS/PICK/00080 en de backorder 00081 in <a href="#s1-1">1</a>). Met <em>Retour</em>
+komt er een pickretour. De leveringsbon blijft op <em>Gevraagd</em> 10 staan, en bij het vertrek moet wie valideert nog
+<em>Geen backorder</em> kiezen.</p>
+<p><strong>Met 4.1</strong> wordt de verkooporder aangepast, en doet Odoo de rest. Nagespeeld op order S03395 van Voorbeeldklant H, met de
+orderregel 104/110 van 4 naar 3:</p>
+<figure><img src="img/E1_verkooporder_hoeveelheid.png" alt=""><figcaption>Stap 1, verkooporder S03395: <em>Hoeveelheid</em> van 104/110
+van 4 naar 3 (1), en opslaan. De pickbon is op dat moment al Gereed.</figcaption></figure>
+<figure><img src="img/E2_leveringsbon_gevraagd.png" alt=""><figcaption>Stap 2, leveringsbon VAS/OUT/00297 (Beschikbaar): Odoo zette
+<em>Gevraagd</em> (2) en <em>Aantal</em> vanzelf op 3. Bij het vertrek komt er geen vraag naar een backorder meer.</figcaption></figure>
+<figure><img src="img/E3_pickretour_wachtend.png" alt=""><figcaption>Stap 3, pickretour VAS/PICKRET/00016 die Odoo zelf maakte:
+1 stuk van VAS/Uitgaand naar VAS/Voorraad, in status <em>In afwachting van een andere bewerking</em>. Ligt het stuk terug in het rek, dan
+<em>Controleer beschikbaarheid</em> (3) en <em>Bevestigen</em>.</figcaption></figure>
+<figure><img src="img/E4_pickretour_gereed.png" alt=""><figcaption>De pickretour staat op <em>Gereed</em>: het stuk staat in
+Odoo terug in VAS/Voorraad en kan voor een andere klant gereserveerd worden.</figcaption></figure>
+<p><strong>Aandachtspunten.</strong></p>
+<ol>
+  <li><strong>Enkel de Hoeveelheid op de verkooporder wijzigen.</strong> <em>Gevraagd</em> op de leveringsbon met de hand verlagen laat de
+      reservatie van die regel op 0 vallen, waarna de leveringsbon de stuks niet meer terugkrijgt (nagespeeld).</li>
+  <li><strong>De pickretour bevestigen als het stuk fysiek terug is.</strong> Tot dan staat hij in afwachting en ligt het stuk in Odoo nog
+      in VAS/Uitgaand. Een lijst van openstaande pickretouren toont wat nog terug in het rek moet.</li>
+  <li><strong>Het werkt ook als het vertrek pas veel later is.</strong> De leveringsbon blijft gewoon open met het nieuwe aantal, want er
+      wordt niets vroeger gevalideerd.</li>
+  <li><strong>Wat het kost.</strong> Niets: dit is standaard Odoo. Wel een afspraak dat een gewijzigde bestelling vóór het vertrek op de
+      verkooporder aangepast wordt.</li>
+</ol>
+
+<h3 id="s4-2">4.2 Eén stap, briefje met enkel wat nieuw is</h3>
+<p>Het briefje onthoudt per verkooporderregel (<code>sale.order.line</code>) wat al geprint is, en toont bij een nieuwe afdruk enkel het verschil (derde rij in het schema
+van <a href="#s2">2</a>). Daalt de reservatie na het printen, dan komt er een negatief aantal: zoveel stuks weghalen van die
+klantlocatie. De teller staat op de verkooporderregel en niet op de verplaatsing (<code>stock.move</code>), want een verplaatsing splitst bij een
+backorder en een nieuwe verplaatsing zou opnieuw bij 0 beginnen. Een verloren briefje kan opnieuw geprint worden zonder dat de teller
+verandert. Zo kan het briefje op een open leveringsbon,
+en de uitgaande beweging in één stap.</p>
+<figure><img src="img/D1_verschil_na_ontvangst_2.png" alt=""><figcaption>Ontwerp: na de tweede ontvangst enkel de 4 nieuwe stuks, in
+plaats van de herdruk van 10 uit <a href="#s2">2</a>.</figcaption></figure>
+<figure><img src="img/D2_verschil_negatief.png" alt=""><figcaption>Ontwerp: na <em>Reservering annuleren</em> een briefje om de 10 stuks
+weg te halen, in plaats van een leeg blad.</figcaption></figure>
+<p>Odoo weet ook dan niet waar de goederen liggen, enkel wat geprint is. Dit vraagt de grootste aanpassing van
+<code>bab_stock_delivery</code>, plus de omschakeling uit <a href="#s3">3</a>.</p>
+<p>De technische uitwerking staat in <a href="20261119_verschilbriefje_technisch.html">20261119_verschilbriefje_technisch.html</a>.</p>
+<h4 id="s4-2-correcties">Correcties bij één stap: één regel</h4>
+<p>Bij één stap wordt er vóór het vertrek niets gevalideerd. Een pickfout is dan altijd enkel een fysieke fout: Odoo houdt de reservatie
+op de leveringsbon bij, en het magazijn legt het verkeerde op de klantlocatie.</p>
+<ol>
+  <li><strong>Klopt de klantlocatie niet met het briefje</strong> (te veel, te weinig of de verkeerde maat): enkel fysiek rechtzetten. In
+      Odoo verandert er niets.</li>
+  <li><strong>Beschadigd stuk</strong>: <em>Afkeuren</em> op de leveringsbon. Odoo neemt een ander vrij stuk uit VAS/Voorraad, en de
+      leveringsbon blijft volledig gereserveerd (nagespeeld). Fysiek een vervangstuk uit het rek nemen.</li>
+  <li><strong>Gewijzigde bestelling</strong>: de Hoeveelheid op de verkooporder aanpassen, zoals bij twee stappen.</li>
+  <li><strong>Bij het vertrek</strong>: de leveringsbon valideren met wat er werkelijk vertrekt.</li>
+</ol>
+<div class="vraag" id="v3"><strong>Vraag 3.</strong> Wordt het briefje per ontvangst geprint, of per batch of klant? Dat bepaalt of het
+verschilbriefje vanuit de ontvangst of vanuit de leveringsbon moet starten.</div>
+
+<h2 id="s5">5. Voor- en nadelen</h2>
+<table>
+  <tr><th>Aanpak</th><th>Voordelen</th><th>Nadelen</th></tr>
+  <tr><td><strong>A.</strong> Zoals nu: twee stappen, briefje op een pickbon die Gereed is</td>
+      <td>Briefje juist. Odoo weet wat verdeeld is. Geen aanpassing.</td>
+      <td>Correctie na de pickbon vraagt een pickretour.</td></tr>
+  <tr><td><strong>B.</strong> Twee stappen, briefje altijd printbaar</td>
+      <td>Printen zonder valideren.</td>
+      <td>Alle gevallen uit <a href="#s2">2</a>. Correcties even moeilijk. Moduleaanpassing.</td></tr>
+  <tr><td><strong>C.</strong> Eén stap, briefje op een open leveringsbon</td>
+      <td>Eén uitgaande bon. Corrigeren zonder retour.</td>
+      <td>Alle gevallen uit <a href="#s2">2</a>, bij elke afdruk. Moduleaanpassing en overgang.</td></tr>
+  <tr><td><strong>D.</strong> Twee stappen, gewijzigde bestelling via de verkooporder (<a href="#s4-1">4.1</a>)</td>
+      <td>Briefje juist. Een gewijzigde bestelling gaat met standaard Odoo.</td>
+      <td>Twee uitgaande bonnen. Pickfouten blijven per oorzaak verschillend.</td></tr>
+  <tr><td><strong>E.</strong> Eén stap, verschilbriefje (<a href="#s4-2">4.2</a>)</td>
+      <td>Eén uitgaande bon. Geen dubbels. Verschuivingen zichtbaar als negatief aantal. Pickfouten zijn enkel fysiek: één regel.</td>
+      <td>Odoo ziet niet wat verdeeld is. Grootste moduleaanpassing en overgang.</td></tr>
+</table>
+<p class="bron">Voorbeelden nagespeeld met voorbeeldorders. De ontvangst blijft in elke aanpak één stap.</p>
+</body>
+</html>

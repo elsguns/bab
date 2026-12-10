@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bab18: Loonboekingen Partena</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; color: #1d2433; }
+  h1 { font-size: 1.6rem; margin-bottom: .3rem; }
+  h1 .bestand { font-size: .55em; font-weight: normal; color: #8a93a5; white-space: nowrap; }
+  h3 { font-size: 1rem; margin: 1.4rem 0 .3rem; }
+  h2 { font-size: 1.15rem; margin-top: 2rem; padding-top: .8rem; border-top: 1px solid #e3e6ed; }
+  p.intro { color: #5b6478; }
+  table { border-collapse: collapse; width: 100%; font-size: .9rem; margin: .5rem 0 .8rem; }
+  th, td { border: 1px solid #e3e6ed; padding: .3rem .5rem; text-align: left; vertical-align: top; }
+  th { background: #f4f5f7; }
+  td.n, th.n { text-align: right; white-space: nowrap; }
+  ol { margin: .3rem 0; }
+  .kader { background: #fff7e6; border-left: 4px solid #f0c36d; padding: .6rem .9rem; margin: .8rem 0; }
+  .klaar { background: #eaf6ec; border-left: 4px solid #7ac142; padding: .6rem .9rem; margin: .8rem 0; }
+  .vraag { background: #eef4fd; border-left: 4px solid #4a7bd0; padding: .6rem .9rem; margin: .8rem 0; }
+  .bron { color: #5b6478; font-size: .9rem; }
+  nav.toc { background: #f9fafb; border: 1px solid #e3e6ed; border-radius: 6px; padding: .8rem 1rem .9rem; margin: 1.6rem 0 .5rem; }
+  nav.toc h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: #5b6478; margin: 0 0 .4rem; padding: 0; border: 0; }
+  nav.toc ol { margin: 0; padding-left: 1.3rem; }
+  nav.toc ol.sub { list-style: none; padding-left: 1rem; margin: .1rem 0 .2rem; font-size: .95em; }
+  nav.toc li { margin: .15rem 0; }
+  nav.toc a { color: #1d2433; text-decoration: none; }
+  nav.toc a:hover { text-decoration: underline; }
+  @media screen and (min-width: 1280px) {
+    body { margin-left: max(330px, calc((100vw - 900px) / 2)); }
+    nav.toc { position: fixed; top: 1rem; left: 1rem; width: 290px; max-height: calc(100vh - 2rem); overflow-y: auto; margin: 0; font-size: .85rem; box-sizing: border-box; }
+  }
+  @media print {
+    body { width: 186mm; max-width: 186mm; margin: 0; padding: 0; font-size: 10pt; line-height: 1.45; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    h1, h2 { break-after: avoid; }
+    table, tr, .kader, .klaar, .vraag, nav.toc { break-inside: avoid; }
+    table { max-width: 100%; font-size: .93em; }
+    th, td { padding: .3rem .45rem; overflow-wrap: anywhere; }
+    th { white-space: nowrap; }
+  }
+</style>
+</head>
+<body>
+
+<h1>Loonboekingen Partena <span class="bestand">(20261110_loonboekingen_partena.html)</span></h1>
+<p class="intro">Babimex en Vasa International, 10 november 2026. Nota naar aanleiding van de dubbele boekingen
+in de dagboeken Lonen na het opladen van de Partena-bestanden (SODA) op 3 november.</p>
+
+<nav class="toc">
+  <h2>Inhoud</h2>
+  <ol>
+    <li><a href="#s1">Wat er misliep</a></li>
+    <li><a href="#s2">Herstel</a></li>
+    <li><a href="#s3">Voortaan opladen</a>
+      <ol class="sub">
+        <li><a href="#s3-1">3.1 Eén bestand per keer</a></li>
+        <li><a href="#s3-2">3.2 Correctie in Odoo 18</a></li>
+      </ol>
+    </li>
+    <li><a href="#s4">Automatisch ontvangen per mail</a>
+      <ol class="sub">
+        <li><a href="#s4-1">4.1 Kant Odoo: mailadres op het dagboek Lonen</a></li>
+        <li><a href="#s4-2">4.2 Kant Partena: automatisch versturen</a></li>
+        <li><a href="#s4-3">4.3 Alternatief: CodaBox</a></li>
+      </ol>
+    </li>
+  </ol>
+</nav>
+
+<h2 id="s1">1. Wat er misliep</h2>
+<p>Er werd niets dubbel ingelezen. De oorzaak is een fout in de SODA-import van Odoo 18: worden meerdere
+xml-bestanden in één keer opgeladen, dan krijgt elke boeking ook alle regels van de bestanden die vóór haar
+in dezelfde upload zaten. De tweede boeking bevatte zo de regels van bestand 1 en 2, de derde die van 1, 2
+en 3, enzovoort. Elke boeking bleef in evenwicht, waardoor Odoo geen melding gaf. In Odoo 19 is deze fout
+opgelost.</p>
+
+<table>
+  <tr><th></th><th class="n">Babimex</th><th class="n">Vasa International</th></tr>
+  <tr><td>Boekingen in Lonen</td><td class="n">22 (één upload)</td><td class="n">32 (drie uploads)</td></tr>
+  <tr><td>Regels vóór het herstel</td><td class="n">2.981</td><td class="n">2.395</td></tr>
+  <tr><td>Waarvan juist</td><td class="n">270</td><td class="n">233</td></tr>
+  <tr><td>Totaal debet vóór het herstel</td><td class="n">2.059.761,63</td><td class="n">1.526.852,74</td></tr>
+  <tr><td>Totaal debet na het herstel</td><td class="n">172.538,29</td><td class="n">139.088,90</td></tr>
+</table>
+
+<h2 id="s2">2. Herstel</h2>
+<p>Terugdraaien en opnieuw inlezen was niet nodig. Per boeking werden de overgenomen regels van de vorige
+bestanden verwijderd; wat bleef, werd regel per regel vergeleken met het eigen Partena-bestand dat aan de
+boeking hangt. Het herstel werd eerst op een kopie getest.</p>
+<div class="klaar"><strong>Stand op productie (10/11).</strong> Hersteld. Alle 54 boekingen staan geboekt
+met hun oorspronkelijke boekstuknummer en bijlage, en bevatten precies de regels uit hun eigen
+Partena-bestand. Geen van de regels was afgepunt; er stond niets op de wachtrekening 499000.</div>
+
+<h2 id="s3">3. Voortaan opladen</h2>
+
+<h3 id="s3-1">3.1 Eén bestand per keer</h3>
+<p>Zolang Babimex en Vasa International op Odoo 18 werken, wordt elk SODA-bestand apart opgeladen in het
+dagboek Lonen. Zo krijgt elke boeking enkel haar eigen regels. Na de overstap naar Odoo 19 mogen ze weer samen.</p>
+
+<h3 id="s3-2">3.2 Correctie in Odoo 18</h3>
+<p>Met een kleine module kan het probleem al in Odoo 18 verdwijnen. Worden meerdere bestanden tegelijk
+opgeladen, dan verwerkt de module ze één voor één, alsof ze apart opgeladen waren. Het resultaat is
+hetzelfde als in Odoo 19. De module neemt geen Odoo-code over maar roept de standaardverwerking per bestand
+aan, en vervalt bij de overstap naar Odoo 19.</p>
+<table>
+  <tr><th>Voordelen</th><th>Nadelen</th></tr>
+  <tr>
+    <td>Het kan niet meer misgaan, ook niet als iemand vergeet om per bestand op te laden. Partena levert
+    meerdere bestanden per maand, dus de kans is reëel.</td>
+    <td>Maatwerk voor iets wat ook met een werkafspraak (3.1) op te vangen is. De uitrol loopt via de partij
+    die het odoo.sh-project beheert.</td>
+  </tr>
+</table>
+<div class="vraag" id="v1"><strong>Vraag 1.</strong> Wordt de correctie gebouwd, of volstaat de werkafspraak
+uit 3.1 tot de overstap naar Odoo 19?</div>
+
+<h2 id="s4">4. Automatisch ontvangen per mail</h2>
+
+<h3 id="s4-1">4.1 Kant Odoo: mailadres op het dagboek Lonen</h3>
+<p>Odoo 18 kan een dagboek Lonen een eigen mailadres geven (in de instellingen van het dagboek: "Invoer op e-mails maken"). Een mail met
+een SODA-bestand in bijlage wordt dan meteen een boeking in dat dagboek, met dezelfde rekeningkoppeling als
+bij het opladen. Langs deze weg wordt elk bestand apart verwerkt, dus de fout uit hoofdstuk 1 speelt daar niet.</p>
+<ol>
+  <li>Elk bedrijf heeft een eigen dagboek Lonen en krijgt dus een eigen adres, net zoals de bestaande adressen
+  voor aankoopfacturen.</li>
+  <li>De bestaande adressen gebruiken het domein <code>dear-digital-babimex.odoo.com</code>. Een adres op
+  babimex.be of vasainternational.be kan ook, op voorwaarde dat de mailserver van dat domein het doorstuurt
+  naar Odoo.</li>
+  <li>Momenteel heeft geen van beide dagboeken Lonen een mailadres. Instellen gebeurt in de interface en vraagt
+  geen module.</li>
+  <li>Bij de eerste mails wordt gecontroleerd of een mail met meerdere bestanden in bijlage ook per bestand een
+  aparte boeking oplevert.</li>
+</ol>
+<div class="vraag" id="v2"><strong>Vraag 2.</strong> Mogen de dagboeken Lonen van Babimex en Vasa International
+elk een mailadres krijgen, en zo ja, op het odoo.com-domein of op het eigen domein?</div>
+
+<h3 id="s4-2">4.2 Kant Partena: automatisch versturen</h3>
+<p>Of het Partena-portaal de SODA-bestanden zelf automatisch naar een vast mailadres kan sturen, staat
+niet in de publieke informatie van Partena die gevonden werd. Dat moet de payrollconsultant van
+Partena bevestigen: of verzending per mail mogelijk is, naar welk adres, en of er één mail per bestand
+vertrekt.</p>
+<div class="vraag" id="v3"><strong>Vraag 3.</strong> Kan dit bij de payrollconsultant van Partena nagevraagd
+worden, voor beide bedrijven?</div>
+
+<h3 id="s4-3">4.3 Alternatief: CodaBox</h3>
+<p>Odoo 18 heeft ook een koppeling met CodaBox, die de SODA-bestanden één keer per dag ophaalt en als
+conceptboekingen klaarzet. Dat vraagt een CodaBox-abonnement, meestal via de boekhouder, en een sociaal
+secretariaat dat aan CodaBox levert. Die koppeling is nu niet geïnstalleerd. Ze is alleen het overwegen waard
+als er al een CodaBox-abonnement is, bijvoorbeeld voor de bankuittreksels.</p>
+<table>
+  <tr><th></th><th>Mailadres (4.1 + 4.2)</th><th>CodaBox (4.3)</th></tr>
+  <tr><td>Kosten</td><td>geen</td><td>CodaBox-abonnement</td></tr>
+  <tr><td>Boekingen</td><td>meteen aangemaakt</td><td>als concept, nog na te kijken en te boeken</td></tr>
+  <tr><td>Hangt af van</td><td>of Partena automatisch mailt</td><td>of Partena aan CodaBox levert</td></tr>
+</table>
+
+</body>
+</html>

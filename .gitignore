@@ -206,6 +206,22 @@ marimo/_static/
 marimo/_lsp/
 __marimo__/
 
-# Werkdossiers gaan naar de aparte repo cld, niet hierin. De gerenderde
-# $claude gaat naar de cld-repo; IMPLEMENTATIE.pdf staat naast de .html.
-$claude/*
+# $claude gaat mee in de klantrepo, zodat Bart dezelfde nota's en klantinput ziet
+# (2026-12-10). Enkel rommel blijft buiten: browserprofielen voor screenshots,
+# databankback-ups, zips en lock-/reservebestanden.
+$claude/$backups/
+.prof*/
+.chromeprof*/
+.~lock.*#
+*.bak-*
+*.zip
+*.dump
+# Klantdata uit $claude blijft buiten git (Els, 2026-12-10): de nota's gaan mee, de data niet.
+$claude/**/input_klant/
+$claude/**/*.json
+$claude/**/*.eml
+$claude/**/*.docx
+$claude/**/*.xlsx
+$claude/**/*.xls
+$claude/**/*.csv
+$claude/opladen_producten/output_claude/afbeeldingen_s27/
